@@ -31,7 +31,7 @@ export enum AdamPos
     P3
 }
 
-annotation { "Feature Type Name" : "ADAM Anlagen-Layout", "Feature Type Description" : "Ganze Greifer-Werkstatt, detailliert, mit einstellbaren offenen Maßen und Portal-Position" }
+annotation { "Feature Type Name" : "ADAM Anlagen-Layout", "Feature Type Description" : "Ganze Greifer-Werkstatt, detailliert, mit einstellbaren offenen Massen und Portal-Position" }
 export const adamAnlage = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

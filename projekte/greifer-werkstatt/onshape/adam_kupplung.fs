@@ -13,7 +13,7 @@
 
 // ===== AB HIER EINFÜGEN =====
 
-annotation { "Feature Type Name" : "ADAM Schnellkupplung", "Feature Type Description" : "Kupplung P01–P08 und Greiferflansch P05 der ADAM Greifer-Werkstatt" }
+annotation { "Feature Type Name" : "ADAM Schnellkupplung", "Feature Type Description" : "Kupplung P01 bis P08 und Greiferflansch P05 der ADAM Greifer-Werkstatt" }
 export const adamKupplung = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
