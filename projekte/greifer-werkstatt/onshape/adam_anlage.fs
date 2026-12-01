@@ -601,8 +601,6 @@ function pipe(ctx is Context, id is Id, n is string, pts is array, r is number, 
     {
         if (norm(pts[i + 1] - pts[i]) > 0.1)
             Cp(ctx, pid, "s" ~ i, pts[i], pts[i + 1], r);
-        if (i > 0)
-            fSphere(ctx, pid + ("k" ~ i), { "center" : pts[i] * millimeter, "radius" : r * millimeter });
     }
     nm(ctx, qCreatedBy(pid, EntityType.BODY), name, col);
 }
