@@ -60,3 +60,39 @@ Wenn etwas klemmt: `SP` (Druckspiel, 0,2 mm) in `kupplung.py` auf 0,25 setzen un
 Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolver. Die lange Seite liegt deshalb in Y.
 - Abstand zum Zapfen des nächsten Nachbargreifers: **8,9 mm** ✔
 - Abstand der Seitenleiste (+X) zum Revolvermotor: **ca. 14 mm** ✔
+
+## Testpaket 1: alles, was du für den ersten Test brauchst
+
+### Druckteile
+| Teil | Datei | Druckausrichtung |
+|---|---|---|
+| P01–P04b, P07, P08 Kupplung | `cad/kupplung/P0*.stl` | siehe Tabelle oben |
+| P06 Testflansch | `P06_testflansch.stl` | stehend |
+| P05 Greiferflansch (1×) | `P05_greiferflansch_hals65.stl` | stehend auf dem Pad, Stützen unter dem Flansch |
+| **P61T Test-Gabel** | `P61T_testgabel.stl` | **auf der Rückwand liegend** (dann braucht die Gabelplatte keine Stützen) |
+
+### Zubehör aus dem Bestand
+| Teil | Menge | wofür |
+|---|---|---|
+| Einschmelzmutter M5 | 3 | V5 seitlich, V4 im Kolbendeckel, Prüfanschluss im Testflansch |
+| Einschmelzmutter M3 | 6 | Kolbendeckel 2, Federdeckel 2, Seitenleiste 2 (die 4 oben erst für den Anbau an die Schwenkeinheit) |
+| Schraube M3 × 10 | 6 | Deckel und Seitenleiste |
+| O-Ring 6 × 1,5 | 1 | Stirndichtung (Luftübergabe) |
+| O-Ring 7 × 1,5 | 1 | Entriegelungskolben |
+| Druckfeder ca. Ø 5 × 15 mm | 1 | Riegel. Eine Kugelschreiberfeder geht auch |
+| Steckverbinder M5 → 4 mm | 3 | Druckluft V4, V5, Prüfanschluss |
+| Schlauch 4 mm + Druckluft (3–5 bar) | | Zum Testen von Hand Schlauch einfach aufstecken bzw. abziehen |
+| Vaseline / Fett | etwas | Kolben-O-Ring |
+| Kit-Taster + 2 Kabel | 1 | optional, für den Taster-Test |
+| Holzschrauben | 2 | Test-Gabel aufs Brett |
+| Gewicht 300–500 g | | Haltetest |
+| Seifenwasser | | Dichtheit |
+
+**Andere O-Ring-Größen?** In `cad/kupplung.py` oben `OR_STIRN` und `OR_KOLBEN` ändern und neu erzeugen. Oder die Maße schicken, dann mache ich das.
+
+### Test-Gabel (zusätzlich zur Tabelle oben)
+| Test | Erwartung |
+|---|---|
+| Greiferflansch P05 waagerecht in die Gabel schieben | Hals gleitet über die Einführschrägen hinein, der Flansch liegt plan auf |
+| Flansch in der Gabel verdrehen | dreht nur ca. ±3° (Spiel der Schlüsselfläche). Die Passstifte der Kupplung richten den Rest aus |
+| Greifer senkrecht 50 mm herausheben | Hals rutscht frei durch die Gabel, nichts hakt |

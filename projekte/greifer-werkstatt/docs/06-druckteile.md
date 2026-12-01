@@ -34,6 +34,7 @@ Details, Druckausrichtung und Montage: [11-kupplung.md](11-kupplung.md) · Datei
 | ☐ | P06 | Testflansch mit M5-Prüfanschluss | 1 | D | M5-Einschmelzmutter |
 | ☐ | P07 | Taststift | 2 | T | |
 | ☐ | P08 | Seitenleiste | 1 | F | 2× M3 × 10 |
+| ☐ | P61T | Test-Revolvergabel mit Ständer (nur für den Test) | 1 | S | 2 Holzschrauben |
 
 ## 2 · Greifer (T1 in Etappe 2, Rest in Etappe 7)
 
