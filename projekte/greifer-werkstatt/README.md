@@ -23,6 +23,7 @@ Pneumatisches Portal mit **automatischem Greiferwechsel**. Die Kamera erkennt da
 | 08 | [Inbetriebnahme](docs/08-inbetriebnahme.md) | Reihenfolge vom ersten Zylinder bis zum Automatikbetrieb |
 | 09 | [Maße CMPG 16/25](docs/09-masse-cmpg16-25.md) | Datenblattmaße der Führungszylinder für die Adapterteile |
 | 10 | [Kollisionsprüfung](docs/10-kollisionspruefung.md) | Alle Positionen nachgerechnet, gefundene Kollisionen und Behebung, Prüfskript in werkzeug/ |
+| 11 | [Schnellkupplung](docs/11-kupplung.md) | ✔ CAD fertig (STEP/STL), Druck, Montage, Handtest |
 | – | [ESP32-Firmware](firmware/greifer_esp32/) | Kamera mit Teach-in, Revolver, Schlitten, Signalsäule, Web-HMI, Modbus TCP |
 
 ## Aufbau in Kürze

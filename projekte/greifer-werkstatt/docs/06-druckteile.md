@@ -18,16 +18,22 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 ---
 
-## 1 · Schnellkupplung und Wechsler (Etappe 2, zuerst drucken)
+## 1 · Schnellkupplung und Wechsler (Etappe 2, zuerst drucken) ✔ CAD fertig
+
+Details, Druckausrichtung und Montage: [11-kupplung.md](11-kupplung.md) · Dateien: `cad/kupplung/`
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P01 | Kupplung Portalseite (Gehäuse mit Zentrierkegel, Luftkanal, Reed-Tasche) | 1 | D | M5-Einsatz ×2 oder Klemmhülsen, Kit-Taster (I13), O-Ring |
-| ☐ | P02 | Riegelkolben | 1 | F | Feder, O-Ring (Bestand) |
-| ☐ | P03 | Riegel / Kugelkäfig | 1 | F | |
-| ☐ | P04 | Deckel Kupplung | 1 | S | M3-Schrauben |
-| ☐ | P05 | Greiferflansch 8 mm mit schlankem Hals **Ø 14 × 65 mm** (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
-| ☐ | P06 | Prüflehre Flansch (Test von Hand vor dem Einbau) | 1 | F | |
+| ☐ | P01 | Kupplungsgehäuse | 1 | D | Einschmelzmuttern 4× M3 oben, 4× M3 ±Y, 2× M3 +X, 1× M5; O-Ring 6 × 1,5; Kit-Taster |
+| ☐ | P02 | Entriegelungskolben Ø 10 | 1 (+1 Ersatz) | F | O-Ring 7 × 1,5 |
+| ☐ | P03 | Riegelschieber (Schlüsselloch) | 1 (+1 Ersatz) | F | |
+| ☐ | P03b | Druckstück für die Feder | 1 | F | Druckfeder Ø 5 × 15 |
+| ☐ | P04 | Kolbendeckel mit M5 (V4) | 1 | D | M5-Einschmelzmutter, 2× M3 × 10, Dichtscheibe |
+| ☐ | P04b | Federdeckel | 1 | S | 2× M3 × 10 |
+| ☐ | P05 | Greiferflansch, Hals Ø 14 SW 12 × 65 mm | 7 (6 + 1 Ersatz) | D | 3× M3 zum Greiferkörper |
+| ☐ | P06 | Testflansch mit M5-Prüfanschluss | 1 | D | M5-Einschmelzmutter |
+| ☐ | P07 | Taststift | 2 | T | |
+| ☐ | P08 | Seitenleiste | 1 | F | 2× M3 × 10 |
 
 ## 2 · Greifer (T1 in Etappe 2, Rest in Etappe 7)
 
@@ -151,7 +157,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 | | Teile gesamt | davon TPU |
 |---|---|---|
-| Positionen | 87 | 11 |
+| Positionen | 91 | 12 |
 | Stückzahl (inkl. Ersatz, Energiekette, Clips) | ca. 260 | ca. 40 |
 | Filament | **ca. 1,6 kg PLA + 0,3 kg TPU + 0,1 kg PLA weiß** | |
 

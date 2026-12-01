@@ -54,6 +54,15 @@ Alle Positionen und Bewegungen wurden mit festen Koordinaten nachgerechnet. Das 
 | **Schrittmotor unter der Revolverscheibe** | Er läge im Bereich der hängenden Greifer | Motor **oberhalb** der Nabe |
 | Motor unter Z-Bewegung | Revolver dreht weiter, wenn Z absinkt | ESP stoppt den Revolver sofort, wenn „Z oben“ wegfällt |
 
+## Nachtrag Kupplung (aus dem CAD)
+
+| Situation | Abstand |
+|---|---|
+| Kupplungsgehäuse (Z unten am Revolver) ↔ Zapfen des Nachbargreifers | 8,9 mm ✔ |
+| Seitenleiste der Kupplung (+X) ↔ Revolvermotor über der Nabe | ca. 14 mm ✔ |
+
+Voraussetzung: Die lange Seite der Kupplung (Riegel/Kolben) liegt in Y, und der Greiferwechsel läuft nur bei Schwenk 0°.
+
 ## Verriegelungen
 
 Die Liste der Verriegelungen, die immer aktiv sind (auch im Handbetrieb), steht in [03-schrittkette.md](03-schrittkette.md#verriegelungen-gegen-kollision-immer-aktiv-auch-im-handbetrieb).

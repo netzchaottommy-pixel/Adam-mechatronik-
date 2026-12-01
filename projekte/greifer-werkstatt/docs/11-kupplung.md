@@ -1,0 +1,62 @@
+# 11 · Schnellkupplung: Konstruktion, Druck, Montage, Test
+
+CAD (parametrisch, CadQuery): [`cad/kupplung.py`](../cad/kupplung.py). Die STEP- und STL-Dateien liegen in [`cad/kupplung/`](../cad/kupplung/).
+Neu erzeugen: `pip install cadquery` und `python3 cad/kupplung.py`. Am Ende läuft automatisch die Prüfung auf Überschneidungen und Riegeleingriff.
+
+![Schnitte](../cad/kupplung/schnitte_kupplung.png)
+
+## So funktioniert sie
+
+- **Greiferseite (P05):** Flansch Ø 40 mit **Zapfen Ø 14**, Zentrierkegel Ø 20 und **Riegelnut** (Kern Ø 10). Durch die Mitte läuft der Luftkanal Ø 3 bis unten zum Greifer.
+- **Portalseite (P01):** Gehäuse 46 × 72,5 × 24 mm. Der Zapfen fährt in die Bohrung, der Kegel zentriert, und zwei Passstifte (Ø 4 und Ø 5, unterschiedlich) erlauben **nur eine Lage**.
+- **Riegel:** Ein flacher **Schlüssellochschieber** (P03) wird von einer Feder in die Nut gedrückt. **Stromlos = verriegelt.**
+- **Lösen:** V4 gibt Druck auf den **Kolben Ø 10** (P02). Er schiebt den Schieber 6,5 mm zurück, das große Loch Ø 15 kommt über den Zapfen, und der Greifer ist frei.
+- **Luft zum Greifer:** V5 → M5-Anschluss seitlich → Bohrungsgrund → **Stirn-O-Ring 6 × 1,5** → Zapfen → Hals → Greifer.
+- **Erkennung „gekuppelt“ (I13):** Der Flansch drückt den TPU-Taststift (P07) 1 mm hoch auf den Kit-Taster.
+
+## Teile
+
+| Nr | Teil | Material / Profil | Druckausrichtung | Zubehör |
+|---|---|---|---|---|
+| P01 | Kupplungsgehäuse | PLA, Profil D (100 %) | **auf dem Kopf** (Oberseite aufs Bett), Passstifte zeigen nach oben | 4× M3-Einschmelzmutter oben, 4× M3 an ±Y, 2× M3 an +X, 1× M5 seitlich (−X) |
+| P02 | Entriegelungskolben | PLA, Profil F | stehend, Stange nach oben | O-Ring **7 × 1,5** |
+| P03 | Riegelschieber | PLA, Profil F | flach | – |
+| P03b | Druckstück | PLA, Profil F | flach auf der Zungenseite | – |
+| P04 | Kolbendeckel | PLA, Profil D | flach, Zapfen nach oben | 1× M5-Einschmelzmutter (V4), 2× M3 × 10, Dichtung (TPU-Scheibe oder Silikon) |
+| P04b | Federdeckel | PLA, Profil S | flach | 2× M3 × 10 |
+| P05 | Greiferflansch mit Hals 65 | PLA, Profil D | **stehend auf dem Pad**, Baumstützen unter dem Flansch | O-Ring (Greiferseite), 3× M3 zum Greiferkörper |
+| P06 | Testflansch | PLA, Profil D | stehend | 1× M5-Einschmelzmutter unten (Prüfanschluss) |
+| P07 | Taststift | **TPU** | stehend | – |
+| P08 | Seitenleiste | PLA, Profil F | auf der Kopfplatte | 2× M3 × 10 |
+
+Dazu: Druckfeder **Ø 5 × 15 mm** (Einbaulänge 13 mm verriegelt, 6,5 mm entriegelt), O-Ring **6 × 1,5** (Stirndichtung), **ein Kit-Taster 6 × 6**.
+
+Die O-Ring-Maße stehen oben in `kupplung.py` (`OR_STIRN`, `OR_KOLBEN`). Passen deine O-Ringe nicht, dort ändern und neu erzeugen.
+
+## Montage
+
+1. Einschmelzmuttern setzen: M5 seitlich (−X), M3 oben, an ±Y und an +X.
+2. **O-Ring 6 × 1,5** in die Nut im Bohrungsgrund drücken (von unten durch die Zapfenbohrung).
+3. **Riegelschieber** von der Seite (+X) in den Kanal schieben, Schlüsselloch Richtung Bohrung. **Seitenleiste** einschieben und verschrauben.
+4. **Druckstück** mit der Zunge voran von −Y in die Federtasche, dann die **Feder**, dann den **Federdeckel** verschrauben.
+5. **Kolben** mit O-Ring 7 × 1,5 (leicht gefettet) von +Y einsetzen, **Kolbendeckel** mit Dichtung verschrauben.
+6. **Taststift** von unten einstecken, den Kit-Taster mit dem Knopf nach unten in die Tasche legen und die Kabel durch die Nut führen.
+
+## Test von Hand (Etappe 2), bevor etwas am Portal hängt
+
+| Test | Erwartung |
+|---|---|
+| Testflansch (P06) bei gelöstem Riegel einstecken (Schieber mit einem Schraubendreher zurückdrücken) | rutscht über den Kegel spielfrei hinein, nur in einer Lage |
+| Schieber loslassen | rastet hörbar ein, Flansch sitzt fest, kein Wackeln |
+| Druckluft 5 bar auf den M5 am Kolbendeckel (V4) | Schieber fährt zurück, Flansch fällt heraus |
+| Druckluft auf den seitlichen M5 (V5), Testflansch eingerastet, Schlauch am Testflansch unten | Luft kommt unten heraus, an der Kupplung zischt nichts (Seifenwasser) |
+| Taster am Multimeter | schaltet mit eingerastetem Flansch, öffnet ohne Flansch |
+| Flansch von Hand nach unten ziehen | hält deutlich mehr als das Greifergewicht (ca. 3 N) |
+
+Wenn etwas klemmt: `SP` (Druckspiel, 0,2 mm) in `kupplung.py` auf 0,25 setzen und neu drucken. Wenn die Stirndichtung leckt: Nuttiefe 1,0 → 0,9 mm (mehr Verpressung).
+
+## Abstände beim Greiferwechsel (ergänzt in docs/10)
+
+Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolver. Die lange Seite liegt deshalb in Y.
+- Abstand zum Zapfen des nächsten Nachbargreifers: **8,9 mm** ✔
+- Abstand der Seitenleiste (+X) zum Revolvermotor: **ca. 14 mm** ✔
