@@ -74,9 +74,9 @@ Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolve
 ### Zubehör aus dem Bestand
 | Teil | Menge | wofür |
 |---|---|---|
-| Einschmelzmutter M5 | 3 | V5 seitlich, V4 im Kolbendeckel, Prüfanschluss im Testflansch |
-| Einschmelzmutter M3 | 6 | Kolbendeckel 2, Federdeckel 2, Seitenleiste 2 (die 4 oben erst für den Anbau an die Schwenkeinheit) |
-| Schraube M3 × 10 | 6 | Deckel und Seitenleiste |
+| Einschmelzmutter M5 × 6 (HOLMOL) | 3 | V5 seitlich, V4 im Kolbendeckel, Prüfanschluss im Testflansch |
+| Einschmelzmutter M3 × 5 (HOLMOL) | 6 | Kolbendeckel 2, Federdeckel 2, Seitenleiste 2 (die 4 oben erst für den Anbau an die Schwenkeinheit) |
+| Schraube M3 × 8 (Innensechskant, aus dem 1380er-Set) | 6 | Deckel und Seitenleiste |
 | O-Ring 6 × 1,5 | 1 | Stirndichtung (Luftübergabe) |
 | O-Ring 7 × 1,5 | 1 | Entriegelungskolben |
 | Druckfeder OBI 6,16 × 40,9 × 0,56 (Art. 6116561), auf 17 mm kürzen | 1 | Riegel |
@@ -110,3 +110,5 @@ Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolve
 4. Druck ablassen: Pumpenkopf abnehmen.
 
 Falls der Pumpenkopf am gedruckten Schaft nicht dicht hält: eine Lage Teflonband um den Schaft wickeln.
+
+**Einschmelzmuttern:** Die Bohrungen sind auf das HOLMOL-Set ausgelegt (M3 × 5 × Ø 5 → Bohrung 4,2 mm, M5 × 6 × Ø 7 → Bohrung 6,4 mm). Sitzen sie zu locker oder zu stramm, in `cad/kupplung.py` `EINS_M3` bzw. `EINS_M5` um 0,1–0,2 mm ändern.

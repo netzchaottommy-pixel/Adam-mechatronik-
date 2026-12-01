@@ -55,8 +55,8 @@ STIFT_L = 5.0
 TAST_POS = (15.0, 10.0)
 # Befestigung an der Schwenkeinheit: 4x M3-Einschmelzmutter
 BEF = [(-18, -24), (18, -24), (-18, 30), (18, 30)]
-EINS_M3 = (4.0, 6.0)                  # Bohrung Ø × Tiefe für M3-Einschmelzmutter
-EINS_M5 = (6.4, 8.0)                  # Bohrung Ø × Tiefe für M5-Einschmelzmutter
+EINS_M3 = (4.2, 6.0)                  # Bohrung Ø × Tiefe für M3-Einschmelzmutter (HOLMOL M3 x 5 x Ø5)
+EINS_M5 = (6.4, 8.0)                  # Bohrung Ø × Tiefe für M5-Einschmelzmutter (HOLMOL M5 x 6 x Ø7)
 # Greiferflansch
 FL_D, FL_H = 40.0, 8.0
 HALS_D, HALS_SW, HALS_L = 14.0, 12.0, 65.0
