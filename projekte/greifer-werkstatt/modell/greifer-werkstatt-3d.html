@@ -133,7 +133,7 @@ ul.facts{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;line-h
       <ul class="facts">
         <li><b>Ein Luftkanal für alle Greifer:</b> Die Schnellkupplung führt nur eine Leitung durch. Jeder Greifer setzt die Druckluft selbst um: Ejektor, Zylinder, Balg oder Bernoulli-Düse.</li>
         <li><b>Wechsler stromlos verriegelt:</b> V4 muss bestromt werden, um zu lösen. Bei Not-Aus oder Stromausfall fällt kein Greifer herunter.</li>
-        <li><b>Greifer-Erkennung:</b> Magnet im Greifer + Reedschalter in der Kupplung melden „gekuppelt“ an I13.</li>
+        <li><b>Greifer-Erkennung:</b> Ein Taster in der Kupplung wird vom Greiferflansch gedrückt und meldet „gekuppelt“ an I13.</li><li><b>Null-Euro-Aufbau:</b> Holzrahmen, gedruckte Schwalbenschwanz-Führung, gedruckte Gleitbuchsen. Die Genauigkeit kommt von den einstellbaren Festanschlägen.</li>
         <li><b>Revolver:</b> 6 Plätze, Schrittmotor vom ESP32, Referenzschalter direkt am ESP32. Die LOGO! fährt erst ein, wenn der ESP „Platz erreicht“ meldet, und der ESP dreht nur bei „Z oben“.</li>
         <li><b>Arbeitsteilung:</b> LOGO! = Ablauf, Endlagen, Sicherheit. ESP32-S3 = Kamera, Revolver, Teileschlitten, Signalsäule, Web-HMI. Kopplung per Modbus TCP über WLAN.</li>
       </ul>
@@ -366,7 +366,7 @@ async function main(){
     stT.textContent=`${TOOLS[cur].id} ${TOOLS[cur].nm}`;markTools();
     step(11,'Zum Teileplatz (Pos 0)');await moveTo(0);
     step(12,'Z senken');Q[3]=1;await tween(S,'z',1,.6);
-    step(13,cur===0||cur===5?'Greifen (Q5), Vakuum prüfen I14':'Greifen (Q5)');Q[5]=1;await tween(tools[cur].userData,'g',1,.45);
+    step(13,'Greifen (Q5)');Q[5]=1;await tween(tools[cur].userData,'g',1,.45);
     partOnTray=false;carried=p;scene.remove(p.car);tray.x=0;
     step(14,'Z heben');Q[3]=0;await tween(S,'z',0,.55);
     tween(tray,'x',-16,1.4);
@@ -397,7 +397,7 @@ for(let i=1;i<=6;i++){const d=document.createElement('div');d.className='q';d.in
 const IN=[['Start',()=>0],['Stopp (Öffner)',()=>1],['Quittieren',()=>0],['Auto/Hand',()=>1],
   ['X1 hinten',()=>S.x1<.03],['X1 vorn',()=>S.x1>.97],['X2 hinten',()=>S.x2<.03],['X2 vorn',()=>S.x2>.97],
   ['Z oben',()=>S.z<.03],['Z unten',()=>S.z>.97],['Schwenk 0°',()=>S.sw<.03],['Schwenk 90°',()=>S.sw>.97],
-  ['Greifer gekuppelt',()=>!changing||Q[4]===0&&S.z>.97],['Vakuum OK',()=>Q[5]&&(cur===0||cur===5)],['Not-Aus OK',()=>1],['Teil da',()=>partOnTray&&tray.x>-.2]];
+  ['Greifer gekuppelt',()=>!changing||Q[4]===0&&S.z>.97],['Reserve',()=>0],['Reserve',()=>0],['Teil da',()=>partOnTray&&tray.x>-.2]];
 const iio=document.getElementById('iio');const iEls=IN.map(([n],i)=>{const d=document.createElement('div');d.className='q in';d.innerHTML=`<i class="led"></i><code>I${i+1}</code><span>${n}</span>`;iio.append(d);return d});
 const posT=document.getElementById('posT');const PN=['Teileplatz + Kamera','Ablage robust','Ablage empfindlich','Greifer-Revolver'];
 const posRows=PN.map((n,p)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${p}</td><td class="b">${p&1}</td><td class="b">${p>>1}</td><td>${n}</td>`;posT.append(tr);return tr});

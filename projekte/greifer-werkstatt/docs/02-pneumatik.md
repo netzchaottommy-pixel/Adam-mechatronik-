@@ -3,15 +3,14 @@
 ## Versorgung
 
 ```
-Kompressor (mit Kessel)
-   └─► Wartungseinheit: Filter + Druckregler (Manometer) — Arbeitsdruck 5 bar
-         └─► Einschaltventil (Handventil, entlüftend) ─► Ventilinsel P (1)
+Kompressor (mit Kessel, eingebauter Druckregler + Manometer) — Arbeitsdruck 5 bar
+   └─► Schnellkupplung (abziehen = Anlage drucklos) ─► Ventilinsel P (1)
                                                        Abluft 3/5 ─► Schalldämpfer
 ```
 
 - **Arbeitsdruck 5 bar.** Die VUVG brauchen laut Etikett mindestens 2,5–3 bar Steuerdruck.
 - **Luftverbrauch:** Venturi- und Bernoulli-Greifer brauchen deutlich mehr Luft als die Zylinder. Ein Kompressor **mit Kessel** ist Pflicht.
-- **Handventil vor der Insel:** Damit wird die Anlage bei Arbeiten drucklos gemacht. Es muss entlüften (3/2), nicht nur sperren.
+- **Drucklos machen:** Schnellkupplung am Kompressor abziehen. Wenn du eine Wartungseinheit oder ein entlüftendes Handventil im Bestand hast: davorsetzen, das ist komfortabler.
 
 ## Ventilbelegung
 
@@ -28,7 +27,7 @@ Kompressor (mit Kessel)
 
 **Achtung Z-Achse:** Ruhelage „Z oben“ heißt: stromlos liegt Druck an 4 (Stangenseite) an. Den Zylinder entsprechend anschließen, sodass er im Ruhezustand oben gehalten wird.
 
-**Drosseln:** Abluftdrosselung (Drosselrückschlagventil auf Abluft wirkend) an jedem Zylinder. So fährt er weich und knallt nicht in die Endlagen, und die Druckteile halten länger. Falls keine Drosseln vorhanden sind: Die Insel hat oft Abluft-Drosselplatten, oder man drosselt über Schalldämpfer mit Stellschraube.
+**Drosseln:** Abluftdrosselung (Drosselrückschlagventil auf Abluft wirkend) an jedem Zylinder. So fährt er weich und knallt nicht in die Endlagen, und die Druckteile halten länger. Falls zu wenige Drosseln im Bestand sind: Schalldämpfer mit Stellschraube auf die Abluft der Insel setzen, oder mit **gedruckten Drosselschrauben** (P93) arbeiten.
 
 ## Schnellkupplung (Werkzeugwechsler)
 
@@ -40,17 +39,17 @@ Kompressor (mit Kessel)
   │                    ▼ │   │
   │  [Entriegelungs-   ] │   │        ┌────────────────────┐
   │  [kolben, drückt   ] │   │        │  Flansch Ø 26 mm   │
-  │  [Riegel zurück    ] │   │        │  + Magnet (I13)    │
+  │  [Riegel zurück    ] │   │        │  + Nocken (I13)    │
   │   ▲ Feder: verriegelt│   │        │  + Riegelnut       │
-  │  Reedschalter (I13)  ▼   │        │  O-Ring-Sitz       │
+  │  Kit-Taster (I13)    ▼   │        │  O-Ring-Sitz       │
   │  Zentrierkegel + Luftdüse ═══════►│  Luftkanal → Greifer│
   └──────────────────────────┘        └────────────────────┘
 ```
 
 - **Zentrierung:** Kegel mit 2 Passstiften. Der Greifer kann nur in einer Lage ankoppeln (verdrehsicher).
 - **Verriegelung:** gefederter Riegel bzw. 2 Kugeln, die in eine Nut am Greiferflansch fallen. **Stromlos = verriegelt.** Nur wenn V4 Druck gibt, drückt ein kleiner gedruckter Kolben den Riegel gegen die Feder zurück.
-- **Luftübergabe:** zentraler Kanal Ø 3 mm mit **O-Ring** (am besten gekauft, gedruckte TPU-Dichtung als Notlösung).
-- **Erkennung:** Neodym-Magnet im Greiferflansch, Reedschalter in der Kupplung → I13 „gekuppelt“. Ohne Magnet: ein Mikrotaster wird vom Flansch betätigt.
+- **Luftübergabe:** zentraler Kanal Ø 3 mm mit **O-Ring** aus dem Bestand.
+- **Erkennung:** Ein Kit-Taster in der Kupplung wird vom Greiferflansch gedrückt → I13 „gekuppelt“.
 
 ## Ein Luftkanal: wie jeder Greifer die Luft nutzt
 
@@ -68,4 +67,8 @@ Kompressor (mit Kessel)
 ## Vakuumschalter (gedruckt) für I14
 
 TPU-Membran (0,6 mm) über einer Kammer, die am Vakuumkanal hängt. Bei Vakuum zieht die Membran nach innen und betätigt einen Mikrotaster (24-V-Kreis zur LOGO!). Die Schaltschwelle wird über eine Stellschraube am Tasterhalter eingestellt.
-Er sitzt **im Greifer T1/T6** und meldet über zwei Federkontakte in der Kupplung. Einfachere Alternative für den Anfang: I14 nur zeitbasiert prüfen und den Schalter später nachrüsten.
+**Ausbaustufe:** Zunächst wird das Vakuum nur zeitbasiert geprüft (I14 = Reserve). Der Schalter kommt später, dann mit zwei Federkontakten durch die Kupplung.
+
+## Schläuche an Druckteile anschließen (ohne Steckverbinder)
+
+Wenn nicht genug Steckverbinder mit passendem Gewinde da sind: den 4-mm-Schlauch **direkt einpressen**. Die Bohrung im Druckteil ist 3,9 mm, 10 mm tief, mit einer kleinen Fase. Den Schlauch eindrücken und von außen mit einer gedruckten Klemmhülse sichern. Bei 5 bar hält das zuverlässig. Alternativ einen Einschmelz-Gewindeeinsatz M5 setzen und einen Steckverbinder einschrauben.

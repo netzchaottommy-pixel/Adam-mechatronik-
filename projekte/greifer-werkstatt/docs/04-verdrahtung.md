@@ -5,20 +5,20 @@
 ## 24-V-Verteilung
 
 ```
-230 V ──► Netzteil 24 V DC (≥ 2,5 A)
+230 V ──► schaltbare Steckdosenleiste (= NOT-HALT, griffbereit) ──► Netzteil 24 V DC (≥ 2,5 A)
              │ +24 V                          0 V │
-             ├──► F1 Sicherung 2 A ─► Steuerspannung +24 V (L+)
+             ├──► Steuerspannung +24 V (L+)   (Netzteil mit Kurzschlussschutz, keine extra Sicherung)
              │       ├─► LOGO! L1          LOGO! N  ◄─┤
              │       ├─► DM16 L+           DM16 M   ◄─┤
              │       ├─► Taster, Reedschalter, Sensoren (+)
-             │       └─► Not-Aus (2 Öffner)
-             │              ├─ Kanal 1 ─► +24 V Ventile (L+V) ─► Relaiskontakte Q1–Q6, Klemme 1
-             │              └─ Kanal 2 ─► I15 „Not-Aus OK“
+             │       └─► +24 V Ventile ─► Relaiskontakte Q1–Q6, Klemme 1
              └────────────────────────────────────── 0 V (M) ─► Ventile (−), Sensoren (−)
 ```
 
 - Die LOGO! 24RCE wird mit 24 V an **L1 / N** versorgt (sie kann AC/DC).
-- **Not-Aus** schaltet die **Lastspannung der Ventile** ab. Die LOGO! bleibt an, damit sie die Störung anzeigt. Zusätzlich lässt das Handventil die Luft ab.
+- **Not-Halt ohne Zukauf:** Die schaltbare Steckdosenleiste vor dem Netzteil schaltet alles ab. Weil alle Ventile monostabil sind, fährt die Anlage dann in die sichere Ruhelage: Z oben, Wechsler verriegelt. Die Luft lässt du am Kompressor ab (Schnellkupplung ziehen).
+- **Ehrlicher Hinweis:** Für den Tisch zu Hause ist das in Ordnung. Sobald die Anlage auf einer Messe, beim Kunden oder vor fremden Leuten läuft, gehört ein **echter Not-Aus-Taster** dazu (ca. 12 €).
+- **Verteilung +24 V / 0 V:** auf einer Lochrasterplatine aus dem Kit (verlötete Sammelschiene) oder mit Wago-/Lüsterklemmen aus dem Bestand.
 
 ## Ventile (Festo VAVE-L1 mit Kabel)
 
@@ -42,13 +42,13 @@ Klemme 1 aller Relaisausgänge: **+24 V Ventile** (hinter dem Not-Aus), als Brü
 
 | Eingang | Klemme | Anschluss |
 |---|---|---|
-| I1–I4 | LOGO! I1–I4 | Taster/Schalter von +24 V |
+| I1–I4 | LOGO! I1–I4 | Kit-Taster (grün Start, rot Stopp, blau Quittieren, gelb Auto/Hand) von +24 V. Die kleinen Taster vertragen die paar mA der LOGO!-Eingänge problemlos |
 | I5–I8 | LOGO! I5–I8 | Reedschalter X1, X2 |
 | I9–I12 | DM16 I1–I4 (= I9–I12) | Reedschalter Z, Schwenk |
-| I13 | DM16 I5 | Reedschalter Kupplung (Schleppkabel zur Z-Achse) |
-| I14 | DM16 I6 | Vakuumschalter (Federkontakte in der Kupplung) |
-| I15 | DM16 I7 | Not-Aus Kanal 2 |
-| I16 | DM16 I8 | Endschalter Teileschlitten Pos 0 |
+| I13 | DM16 I5 | Kit-Taster in der Kupplung, wird vom Greiferflansch gedrückt (Kabel durch die Energiekette) |
+| I14 | DM16 I6 | Reserve (Vakuum wird zunächst zeitbasiert geprüft) |
+| I15 | DM16 I7 | Reserve |
+| I16 | DM16 I8 | Kit-Taster am Ende der Schlittenführung (Teil da, Pos 0) |
 
 **Kabel zur bewegten Z-Achse** (Reedschalter Z, Schwenk, Kupplung, Vakuum sowie die Schläuche V3–V6) in einer gedruckten **Energiekette** entlang des Portalbalkens führen.
 
@@ -62,10 +62,12 @@ Die Kamera belegt GPIO 4–13, 15–18. Die PSRAM-Pins 35–37 und USB 19/20 sin
 | Revolver-Schrittmotor IN2 | 39 | |
 | Revolver-Schrittmotor IN3 | 40 | |
 | Revolver-Schrittmotor IN4 | 14 | |
-| Revolver Referenz (Reed/Taster gegen GND) | 1 | Taster oder Reedschalter, interner Pull-up |
+| Revolver Referenz (Taster gegen GND) | 1 | Kit-Taster, betätigt von einem Nocken am Revolver, interner Pull-up |
 | Servo Teileschlitten (Signal) | 47 | SG90 |
-| Signalsäule WS2812 (DIN) | 21 | 8er-RGB-LED-Modul |
-| Kamera-Ringlicht WS2812 | an DOUT des 8er-Moduls | WS2812-Ring 12 LEDs (E02), in Reihe hinter der Signalsäule |
+| Kamera-Ringlicht WS2812 (DIN) | 21 | 8er-RGB-LED-Modul aus dem Kit, leuchtet konstant weiß |
+| Signalsäule grün | 3 | 5-mm-LED grün + 220 Ω (Kit) gegen GND |
+| Signalsäule gelb | 45 | 5-mm-LED gelb + 220 Ω (Kit) gegen GND |
+| Signalsäule rot | 46 | 5-mm-LED rot + 220 Ω (Kit) gegen GND |
 | LCD1602 I²C SDA | 41 | LCD1602 mit I²C-Adapter |
 | LCD1602 I²C SCL | 42 | |
 | Buzzer (aktiv) | 2 | über Transistor S8050 aus dem Kit |

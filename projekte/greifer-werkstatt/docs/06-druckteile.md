@@ -14,7 +14,7 @@ Alle Teile, die gedruckt werden, mit Menge, Material, Profil und Etappe (aus [08
 | **T** (TPU) | weiche Teile | TPU 95A, 0,2 mm, 3 Wände, ≤ 40 mm/s, wenig Retraction, Filament trocken |
 | **W** (weiß, Licht) | Signalsäule | PLA weiß, 0,2 mm, **2 Wände 0,8 mm**, 0 % Füllung |
 
-Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckverbinder in druckdichten Teilen.
+Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in druckdichten Teilen. Ohne M5: Schlauch direkt einpressen + Klemmhülse (P94).
 
 ---
 
@@ -22,11 +22,11 @@ Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckver
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P01 | Kupplung Portalseite (Gehäuse mit Zentrierkegel, Luftkanal, Reed-Tasche) | 1 | D | M5-Einsatz ×2, Reedschalter B02, O-Ring |
-| ☐ | P02 | Riegelkolben | 1 | F | Feder D14, O-Ring |
+| ☐ | P01 | Kupplung Portalseite (Gehäuse mit Zentrierkegel, Luftkanal, Reed-Tasche) | 1 | D | M5-Einsatz ×2 oder Klemmhülsen, Kit-Taster (I13), O-Ring |
+| ☐ | P02 | Riegelkolben | 1 | F | Feder, O-Ring (Bestand) |
 | ☐ | P03 | Riegel / Kugelkäfig | 1 | F | |
 | ☐ | P04 | Deckel Kupplung | 1 | S | M3-Schrauben |
-| ☐ | P05 | Greiferflansch (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | Magnet B03, O-Ring |
+| ☐ | P05 | Greiferflansch (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
 | ☐ | P06 | Prüflehre Flansch (Test von Hand vor dem Einbau) | 1 | F | |
 
 ## 2 · Greifer (T1 in Etappe 2, Rest in Etappe 7)
@@ -49,15 +49,15 @@ Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckver
 | ☐ | P23 | T5 Abstandshalter / Teilestopper | 3 | T | |
 | ☐ | P24 | T6 Mehrfach: Kreuzträger mit Verteilerkanal + Venturi-Düse | 1 | D | Bohrer 0,8 / 1,6 |
 | ☐ | P25 | T6 Saugnapf Ø 15 mm | 5 (4 + Ersatz) | T | |
-| ☐ | P26 | Vakuumschalter: Gehäuse | 2 | D | Mikroschalter B06 |
-| ☐ | P27 | Vakuumschalter: Membran 0,6 mm | 3 | T | |
+| ☐ | P26 | Vakuumschalter: Gehäuse (*Ausbaustufe*) | 2 | D | Mikroschalter (Upgrade) |
+| ☐ | P27 | Vakuumschalter: Membran 0,6 mm (*Ausbaustufe*) | 3 | T | |
 
 ## 3 · Z-Achse und Schwenkeinheit (Etappe 3)
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
 | ☐ | P30 | Adapterplatte Führungszylinder Z → Wagen X2 ⚠ | 1 | S | M3/M5 |
-| ☐ | P31 | Schwenkgehäuse mit 2 Lagersitzen 608 | 1 | S | 2× 608, M8-Achse D13 |
+| ☐ | P31 | Schwenkgehäuse mit 2 Gleitbuchsen | 1 | F | Schraube M8/M6 als Achse, Fett |
 | ☐ | P32 | Ritzel Modul 1, 20 Zähne, mit Kupplungsaufnahme | 1 | F | |
 | ☐ | P33 | Zahnstange Modul 1, 40 mm | 1 | F | |
 | ☐ | P34 | Halter Schwenkzylinder ⚠ | 1 | S | |
@@ -67,38 +67,39 @@ Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckver
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P40 | Wagenplatte X1 (trägt Zylinder X2) ⚠ | 1 | S | M3 für MGN12H |
-| ☐ | P41 | Wagenplatte X2 (trägt Z-Achse) ⚠ | 1 | S | |
-| ☐ | P42 | Halter Zylinder X1 am Träger ⚠ | 1 | S | M5 + Nutensteine |
+| ☐ | P40 | Gleitwagen X1 mit Schwalbenschwanz (trägt Zylinder X2) ⚠ | 1 | F | Fett |
+| ☐ | P41 | Gleitwagen X2 mit Schwalbenschwanz (trägt Z-Achse) ⚠ | 1 | F | Fett |
+| ☐ | P42 | Halter Zylinder X1 am Holzträger ⚠ | 1 | S | Holzschrauben |
 | ☐ | P43 | Ausgleichskupplung Kolbenstange (Gabel + Stangenkopf) ⚠ | 3 | F | |
 | ☐ | P44 | Festanschlag mit Stellschraube | 4 | S | D18 |
 | ☐ | P45 | Puffer für Anschläge | 8 | T | |
 | ☐ | P46 | Fußplatte Portal-Stütze | 2 | S | Holzschrauben |
-| ☐ | P47 | Endkappen Profil 2040 / 2020 | 6 | S | |
+| ☐ | P47 | Eckverbinder Stütze/Träger (Knotenblech) | 4 | S | Holzschrauben |
 | ☐ | P48 | Energiekette: Glieder | 45 | S | |
 | ☐ | P49 | Energiekette: Endstücke | 2 | S | |
 | ☐ | P50 | Ablagerinne Energiekette | 1 (in 2 Teilen) | S | |
-| ☐ | P51 | Schlauch-/Kabelclips für Profilnut | 20 | S | |
+| ☐ | P51 | Schlauch-/Kabelclips zum Anschrauben | 20 | S | |
+| ☐ | P52 | **Führungsschiene Portal, Schwalbenschwanz**, 2 Segmente à 250 mm, mit Verbindungszapfen | 2 | F | Holzschrauben, Fett |
 
 ## 5 · Stationen (Etappe 5–6)
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P60 | Revolver-Nabe mit Lagersitzen 608 | 1 | S | 2× 608, Welle D11 |
+| ☐ | P60 | Revolver-Nabe mit 2 Gleitbuchsen | 1 | F | Schraube M8/M6 als Achse, Fett |
 | ☐ | P61 | Revolver-Gabel (Platz für 1 Greifer) | 6 + 1 Ersatz | F | |
 | ☐ | P62 | Revolver-Zahnkranz (großes Rad, 3:1) | 1 | F | |
 | ☐ | P63 | Ritzel 28BYJ-48 | 1 | F | |
-| ☐ | P64 | Motorhalter 28BYJ-48 + Säulenfuß 2020 | 1 | S | |
-| ☐ | P65 | Halter Referenzschalter + Magnethalter | 1 + 1 | S | Magnet B03 |
+| ☐ | P64 | Motorhalter 28BYJ-48 + Revolversäule (2 Teile) | 1 | S | |
+| ☐ | P65 | Halter Referenztaster | 1 | S | Kit-Taster |
 | ☐ | P66 | Platznummern T1–T6 (zum Einclipsen) | 6 | S | |
-| ☐ | P67 | Teileschlitten: Schlittenplatte mit LM8UU-Sitzen | 1 | S | 2× LM8UU |
-| ☐ | P68 | Wellenhalter Schlitten | 4 | S | |
+| ☐ | P67 | Teileschlitten: Gleitschlitten mit Schwalbenschwanz | 1 | F | Fett |
+| ☐ | P68 | **Führungsschiene Schlitten, Schwalbenschwanz**, 200 mm | 1 | F | |
 | ☐ | P69 | Servohalter + Hebel + Schubstange | 1 Satz | S | Servo SG90 |
-| ☐ | P70 | Halter Endschalter Schlitten | 1 | S | Mikroschalter B04 |
+| ☐ | P70 | Halter Endtaster Schlitten (I16) | 1 | S | Kit-Taster |
 | ☐ | P71 | Werkstückträger (je Teil eigene Höhe) | 6 | S | |
 | ☐ | P72 | Kamerasäule | 1 | S | |
 | ☐ | P73 | Kameraarm + Gehäuse ESP32-S3 | 1 | S | |
-| ☐ | P74 | Ringlicht-Halter WS2812-Ring | 1 | S | E02 |
+| ☐ | P74 | Ringlicht-Halter für das 8er-WS2812-Modul | 1 | S | Kit |
 | ☐ | P75 | Ablage „robust“ | 1 | S | |
 | ☐ | P76 | Ablage „empfindlich“ | 1 | S | |
 | ☐ | P77 | Wabeneinlage für Ablage „empfindlich“ | 1 | T | |
@@ -108,18 +109,30 @@ Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckver
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P80 | Bedienpult für 4 Taster 22 mm + LCD1602 | 1 | S | A11–A14, LCD |
-| ☐ | P81 | Halter Not-Aus-Gehäuse | 1 | S | A10 |
-| ☐ | P82 | Hutschienen-Halter (auf die Grundplatte) | 2 | S | A05 |
+| ☐ | P80 | Bedienpult für 4 Kit-Taster mit Kappen + LCD1602 | 1 | S | Kit |
+| ☐ | P81 | Halter für die schaltbare Steckdosenleiste (Not-Halt) an der Tischkante | 1 | S | |
+| ☐ | P82 | **Hutschiene gedruckt** (35 mm), 2 × 200 mm | 2 | F | Holzschrauben |
 | ☐ | P83 | Halter Ventilinsel | 1 | S | |
 | ☐ | P84 | Halter Wartungseinheit + Handventil | 1 | S | |
 | ☐ | P85 | Gehäuse ESP-Verteilerplatine (ULN2003, Anschlüsse) | 1 | S | |
 | ☐ | P86 | Signalsäule: Fuß mit Rohr | 1 | S | |
-| ☐ | P87 | Signalsäule: Segment grün / gelb / rot (opal) | 3 | W | 8er-WS2812-Modul |
+| ☐ | P87 | Signalsäule: Segment grün / gelb / rot (opal) | 3 | W | je 1 LED 5 mm + 220 Ω (Kit) |
 | ☐ | P88 | Signalsäule: Deckel | 1 | S | |
 | ☐ | P89 | Kabelkanal-Clips für die Grundplatte | 20 | S | |
 
-## 7 · Optional
+## 7 · Ersatzteile für die Null-Euro-Variante
+
+| ☐ | Nr | Teil | Menge | Profil | Zubehör |
+|---|---|---|---|---|---|
+| ☐ | P92 | Gerätefüße für die Grundplatte | 4 | T | Holzschrauben |
+| ☐ | P93 | Drosselschraube (Nadeldrossel) mit O-Ring, falls zu wenige Drosseln im Bestand | bis 8 | D | M3-Schraube als Nadel, O-Ring |
+| ☐ | P94 | Klemmhülse für eingepressten 4-mm-Schlauch | 20 | F | |
+| ☐ | P95 | Schalldämpfer (Labyrinth) für die Insel-Abluft | 2 | S | |
+| ☐ | P96 | Abdeckung Netzteilklemmen 230 V (nur bei offenen Klemmen) | 1 | S | |
+| ☐ | P97 | Schaltnocken Revolver-Referenz | 1 | F | |
+| ☐ | P98 | Dichtscheibe für M5-Blindstopfen | 4 | T | |
+
+## 8 · Optional
 
 | ☐ | Nr | Teil | Menge | Profil |
 |---|---|---|---|---|
@@ -132,16 +145,16 @@ Gewindeeinsätze: M3 (D15) überall, wo verschraubt wird, M5 (C23) für Steckver
 
 | | Teile gesamt | davon TPU |
 |---|---|---|
-| Positionen | 73 | 9 |
-| Stückzahl (inkl. Ersatz, Energiekette, Clips) | ca. 220 | ca. 35 |
-| Filament | **ca. 1,5 kg PLA + 0,3 kg TPU + 0,1 kg PLA weiß** | |
+| Positionen | 81 | 11 |
+| Stückzahl (inkl. Ersatz, Energiekette, Clips) | ca. 260 | ca. 40 |
+| Filament | **ca. 1,6 kg PLA + 0,3 kg TPU + 0,1 kg PLA weiß** | |
 
 ## Druckreihenfolge
 
 1. **P06, P01–P05, P10, P11:** Kupplung + Vakuum-Greifer. Damit testest du das Herzstück, bevor alles andere gedruckt ist.
-2. P80–P84: Bedienpult und Halter für die Elektrik (Etappe 1)
+2. P80–P84, P92–P98: Bedienpult, gedruckte Hutschiene, Halter und Ersatzteile (Etappe 1)
 3. P30–P35: Z-Achse und Schwenkeinheit ⚠
-4. P40–P51: Portal ⚠
+4. P40–P52: Portal mit Gleitführung ⚠
 5. P60–P78: Stationen
 6. P12–P27: restliche Greifer
 7. P85–P91: Rest

@@ -1,6 +1,6 @@
 // ===================================================================
 //  ADAM Greifer-Werkstatt – ESP32-S3 (Freenove ESP32-S3-WROOM CAM)
-//  Kamera mit Teach-in, Greifer-Revolver, Teileschlitten, Signalsäule,
+//  Kamera mit Teach-in + Ringlicht, Greifer-Revolver, Teileschlitten, Signalsäule,
 //  LCD, Web-HMI und Modbus-TCP-Kopplung zur Siemens LOGO! 8
 //
 //  Arduino IDE: Board "ESP32S3 Dev Module", PSRAM "OPI PSRAM",
@@ -312,15 +312,9 @@ void towerTask() {
   bool err = S_ERR || !mbOk || bEspErr;
   bool change = S_REV_OLD || S_REV_NEW || (activeStep() >= 3 && activeStep() <= 10);
   bool g = S_AUTO && !err && !change, y = (!S_AUTO && !err) || (change && blink), r = err && blink;
-  for (int i = TOWER_LEDS; i < NUM_LEDS; i++) leds.setPixelColor(i, leds.Color(RING_BRIGHT, RING_BRIGHT, RING_BRIGHT));
-  for (int i = 0; i < TOWER_LEDS; i++) {
-    uint32_t c = 0;
-    if (i < 3 && g) c = leds.Color(0, 160, 40);
-    else if (i >= 3 && i < 6 && y) c = leds.Color(200, 140, 0);
-    else if (i >= 6 && r) c = leds.Color(220, 0, 0);
-    leds.setPixelColor(i, c);
-  }
-  leds.show();
+  digitalWrite(PIN_LAMP_GREEN, g);
+  digitalWrite(PIN_LAMP_YELLOW, y);
+  digitalWrite(PIN_LAMP_RED, r);
   digitalWrite(PIN_BUZZER, err && blink && S_ERR);
 }
 
@@ -385,9 +379,10 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_REV_HOME, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
-  leds.begin(); leds.setBrightness(80);
-  for (int i = TOWER_LEDS; i < NUM_LEDS; i++) leds.setPixelColor(i, leds.Color(RING_BRIGHT, RING_BRIGHT, RING_BRIGHT));
-  leds.show();   // Ringlicht sofort an, damit das Hintergrundbild beleuchtet ist
+  pinMode(PIN_LAMP_GREEN, OUTPUT); pinMode(PIN_LAMP_YELLOW, OUTPUT); pinMode(PIN_LAMP_RED, OUTPUT);
+  leds.begin();
+  for (int i = 0; i < NUM_LEDS; i++) leds.setPixelColor(i, leds.Color(RING_BRIGHT, RING_BRIGHT, RING_BRIGHT));
+  leds.show();   // Ringlicht dauerhaft an, damit Hintergrund und Teile gleich beleuchtet sind
   Wire.begin(PIN_SDA, PIN_SCL);
   lcd.init(); lcd.backlight(); lcd.print("ADAM Greifer"); lcd.setCursor(0, 1); lcd.print("Start ...");
   trayServo.attach(PIN_SERVO); trayServo.write(SERVO_LOAD);

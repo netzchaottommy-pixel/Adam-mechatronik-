@@ -23,11 +23,12 @@
 #define PIN_STEP_IN4  14
 #define PIN_REV_HOME  1      // Reed/Taster gegen GND
 #define PIN_SERVO     47
-#define PIN_LEDS      21     // WS2812: erst Signalsäule (8er-Modul aus dem Kit), dahinter Kamera-Ringlicht
-#define TOWER_LEDS    8
-#define RING_LEDS     12
-#define NUM_LEDS      (TOWER_LEDS + RING_LEDS)
+#define PIN_LEDS      21     // WS2812-8er-Modul aus dem Kit = Kamera-Ringlicht
+#define NUM_LEDS      8
 #define RING_BRIGHT   180    // konstantes weißes Licht für stabile Farberkennung
+#define PIN_LAMP_GREEN  3    // Signalsäule: 5-mm-LEDs aus dem Kit, je mit 220 Ω gegen GND
+#define PIN_LAMP_YELLOW 45
+#define PIN_LAMP_RED    46
 #define PIN_SDA       41
 #define PIN_SCL       42
 #define PIN_BUZZER    2

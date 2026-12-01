@@ -28,12 +28,12 @@
 | Teil bereitstellen | LOGO! fordert an (V2.2) → Teil 3× stabil erkannt → Bits setzen → Servo fährt zum Teileplatz → „bereitgestellt“ |
 | Revolver | LOGO! fordert Ablageplatz (V2.3) oder Zielgreifer (V2.4) → Schrittmotor fährt den kürzesten Weg → „in Position“ (V0.5). **Dreht nur, wenn I9 „Z oben“ meldet.** |
 | Greiferwechsel | Bei „Wechsel fertig“ (V2.6) wird der neue Greifer als aktuell gespeichert (bleibt auch nach Neustart erhalten) |
-| Signalsäule | grün = Automatik, gelb = bereit / Greiferwechsel (blinkt), rot blinkend = Störung oder keine Verbindung zur LOGO! |
+| Signalsäule (5-mm-LEDs) | grün = Automatik, gelb = bereit / Greiferwechsel (blinkt), rot blinkend = Störung oder keine Verbindung zur LOGO! |
 | Web-HMI | Start/Stopp/Quittieren, Kamerabild, Teach-in, alle E/A live |
 
 ## Hinweise
 
-- Die Kamera arbeitet mit **fester Belichtung und festem Weißabgleich**, damit die Farben stabil bleiben. Gleichmäßiges Licht (Ringlicht) hilft sehr.
+- Die Kamera arbeitet mit **fester Belichtung und festem Weißabgleich**, damit die Farben stabil bleiben. Das 8er-WS2812-Modul leuchtet dauerhaft weiß als Ringlicht.
 - Die Folie ist durchsichtig und schlecht zu erkennen. Ein farbiger Werkstückträger oder ein Aufkleber löst das.
 - Kommt keine Verbindung zur LOGO! zustande: Modbus-Server in LOGO! Soft Comfort aktiviert? IP richtig? LOGO! und ESP im selben Netz?
 - Stimmen die Bits nicht, ist meist die Byte-Reihenfolge schuld (siehe `buildCmd()` und `st()`). Im HMI sieht man sofort, ob die Eingänge der LOGO! ankommen.

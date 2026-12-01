@@ -13,7 +13,7 @@
 | Merker | Bedeutung |
 |---|---|
 | M1–M21 | Schritte S0–S20 |
-| M22 | Automatik aktiv |
+| M22 | Automatik gewählt (Stromstoßrelais an I4 bzw. HMI) |
 | M23 | Störung (gespeichert) |
 | M24 | Ziel „Ablage empfindlich“ gespeichert |
 | M25 | „Schwenken“ gespeichert |

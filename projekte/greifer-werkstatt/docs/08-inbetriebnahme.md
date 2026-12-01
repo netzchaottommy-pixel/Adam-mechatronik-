@@ -3,10 +3,10 @@
 Jede Etappe ist für sich ein funktionierendes Ergebnis. Erst weitermachen, wenn die vorige sauber läuft.
 
 ## Etappe 1: Ein Zylinder an der LOGO!
-- Netzteil, LOGO!, Not-Aus und **ein** Ventil verdrahten
+- Netzteil (über die schaltbare Steckdosenleiste als Not-Halt), LOGO! und **ein** Ventil verdrahten
 - Mini-Programm: Taster I1 → Q1, Reedschalter an I5/I6 im LOGO!-Display beobachten
 - Drosseln einstellen
-- **Ziel:** Verdrahtung, Polung der Ventile und Not-Aus funktionieren
+- **Ziel:** Verdrahtung, Polung der Ventile und Not-Halt funktionieren
 
 ## Etappe 2: Schnellkupplung + Vakuum-Greifer T1
 - Kupplung und T1 drucken, von Hand an Druckluft testen: Hält der Riegel, ist die Kupplung dicht, saugt die Venturi-Düse?
@@ -18,7 +18,7 @@ Jede Etappe ist für sich ein funktionierendes Ergebnis. Erst weitermachen, wenn
 - LOGO!-Programm: „Greifen und anheben“ am Teileplatz (S11–S14 ohne Portal)
 
 ## Etappe 4: Portal (binär)
-- Rahmen, Führung, X1/X2, Anschläge
+- Holzrahmen, gedruckte Gleitführung (schmieren!), X1/X2, Anschläge
 - Positionen einstellen: Anschläge so justieren, dass Pos 0–3 genau über den Stationen stehen
 - LOGO!-Kette S11–S20 komplett mit **einem** Greifer
 

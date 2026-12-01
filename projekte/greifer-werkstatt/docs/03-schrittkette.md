@@ -7,16 +7,16 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 | Betriebsart | Bedingung | Verhalten |
 |---|---|---|
 | **Aus / Grundstellung** | nach Einschalten, nach Quittieren | Schrittkette steht in S0 |
-| **Automatik** | I4 = 1, Start (I1 oder HMI) | Kette läuft, nach S20 wieder S1 |
-| **Stopp am Zyklusende** | Stopp (I2 = 0 oder HMI) | aktueller Durchlauf wird zu Ende gefahren, Halt in S1 |
-| **Hand** | I4 = 0, Kette in S0 oder S1 | Einzelbewegung per HMI (Tippbetrieb), Verriegelungen bleiben aktiv |
+| **Automatik** | Automatik gewählt (Taster I4 schaltet um), Start (I1 oder HMI) | Kette läuft, nach S20 wieder S1 |
+| **Stopp am Zyklusende** | Stopp (I2 oder HMI) | aktueller Durchlauf wird zu Ende gefahren, Halt in S1 |
+| **Hand** | Hand gewählt, Kette in S0 oder S1 | Einzelbewegung per HMI (Tippbetrieb), Verriegelungen bleiben aktiv |
 | **Störung** | Zeitüberwachung, Not-Aus, Kommunikation | alle Ausgänge aus, Kette zurück nach S0, Quittieren nötig |
 
 ## Ablauf
 
 | Schritt | Aktion (Ausgänge) | Weiter, wenn … |
 |---|---|---|
-| **S0** Grundstellung | alle aus | Z oben (I9) ∧ X1 hinten (I5) ∧ X2 hinten (I7) ∧ Schwenk 0° (I11) ∧ gekuppelt (I13) ∧ Not-Aus OK (I15) ∧ Automatik (I4) ∧ Start |
+| **S0** Grundstellung | alle aus | Z oben (I9) ∧ X1 hinten (I5) ∧ X2 hinten (I7) ∧ Schwenk 0° (I11) ∧ gekuppelt (I13) ∧ Automatik ∧ Start |
 | **S1** Teil anfordern | V2.2 „Teil anfordern“ | Teil erkannt (V0.0) ∧ bereitgestellt (V0.1) ∧ Teil da (I16) ∧ kein Stopp |
 | **S2** Greifer prüfen | – | Wechsel nötig (V0.2) → **S3**, sonst → **S11** |
 | **S3** zum Revolver | Q1, Q2, V2.3 „Revolver → Ablageplatz“ | X1 vorn (I6) ∧ X2 vorn (I8) ∧ Revolver in Position (V0.5) |
@@ -29,7 +29,7 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 | **S10** Z heben mit Greifer | Q1, Q2, V2.6 „Wechsel fertig“ | Z oben (I9) |
 | **S11** zum Teileplatz | – (alles aus = Pos 0) | X1 hinten (I5) ∧ X2 hinten (I7) |
 | **S12** Z senken | Q3 | Z unten (I10) |
-| **S13** greifen | Q3, Q5 | Zeit 0,5 s ∧ (kein Vakuumgreifer ∨ Vakuum OK I14) |
+| **S13** greifen | Q3, Q5 | Zeit 0,5 s (Vakuumgreifer: 0,8 s) |
 | **S14** Z heben | Q5, V2.5 „Teil übernommen“ | Z oben (I9) |
 | **S15** schwenken | Q5, Q6 falls „Schwenken“ (V0.4) | Schwenk 90° (I12) oder kein Schwenken |
 | **S16** zur Ablage | Q5, Q6*, Q1 bei Ablage robust **oder** Q2 bei Ablage empfindlich | Ablage robust: X1 vorn (I6) ∧ X2 hinten (I7) / Ablage empfindlich: X1 hinten (I5) ∧ X2 vorn (I8) |
@@ -60,9 +60,8 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 | Endlage nicht erreicht | Jeder Bewegungsschritt hat eine Zeitüberwachung: Schritt aktiv länger als **3 s** (Revolver: 8 s) | 1 |
 | Greifer nicht gekuppelt | S9: nach 1 s kein I13 | 2 |
 | Greifer klebt fest | S6: I13 bleibt 1 | 3 |
-| Kein Vakuum | S13: Vakuumgreifer, nach 1,5 s kein I14 | 4 |
-| Teil verloren | Vakuumgreifer, I14 fällt in S14–S17 ab | 5 |
-| Not-Aus | I15 = 0 | 6 |
+| Kein Vakuum / Teil verloren | erst mit Vakuumschalter an I14 (Ausbaustufe) | 4, 5 |
+| Not-Halt | Steckdosenleiste aus: LOGO! startet neu in S0 | 6 |
 | Kommunikation ESP | Lebensbit V0.6 wechselt 2 s lang nicht | 7 |
 | Kamera-Störung | V0.7 = 1 | 8 |
 

@@ -21,10 +21,10 @@ Alle Ventile sind monostabil. Bei Not-Aus oder Stromausfall fallen alle ab, und 
 
 | Eingang | Gerät | Signal | Typ |
 |---|---|---|---|
-| I1 | LOGO! | Taster **Start** | Schließer |
-| I2 | LOGO! | Taster **Stopp** | **Öffner** (drahtbruchsicher) |
-| I3 | LOGO! | Taster **Quittieren** | Schließer |
-| I4 | LOGO! | Wahlschalter **Automatik (1) / Hand (0)** | |
+| I1 | LOGO! | Taster **Start** | Schließer (Kit-Taster) |
+| I2 | LOGO! | Taster **Stopp** | Schließer (Kit-Taster) |
+| I3 | LOGO! | Taster **Quittieren** | Schließer (Kit-Taster) |
+| I4 | LOGO! | Taster **Automatik/Hand umschalten** (Stromstoßrelais in der LOGO!) | Schließer |
 | I5 | LOGO! | X1 hinten | Reedschalter |
 | I6 | LOGO! | X1 vorn | Reedschalter |
 | I7 | LOGO! | X2 hinten | Reedschalter |
@@ -33,10 +33,10 @@ Alle Ventile sind monostabil. Bei Not-Aus oder Stromausfall fallen alle ab, und 
 | I10 | DM16 | Z unten | Reedschalter |
 | I11 | DM16 | Schwenk 0° | Reedschalter |
 | I12 | DM16 | Schwenk 90° | Reedschalter |
-| I13 | DM16 | **Greifer gekuppelt** | Reedschalter in der Kupplung, Magnet im Greiferflansch |
-| I14 | DM16 | **Vakuum OK** | Vakuumschalter (gedruckte Membran + Mikrotaster) |
-| I15 | DM16 | **Not-Aus OK** | 24 V hinter dem Not-Aus-Kreis |
-| I16 | DM16 | **Teil da** (Schlitten an Pos 0) | Endschalter/Lichtschranke |
+| I13 | DM16 | **Greifer gekuppelt** | Kit-Taster in der Kupplung, vom Greiferflansch betätigt |
+| I14 | DM16 | Reserve (später: Vakuumschalter) | |
+| I15 | DM16 | Reserve (später: echter Not-Aus) | |
+| I16 | DM16 | **Teil da** (Schlitten an Pos 0) | Kit-Taster als Endschalter |
 
 Der Referenzpunkt des Revolvers geht direkt an den ESP32 (GPIO 1). Die LOGO! bekommt „Revolver in Position“ per Modbus.
 
