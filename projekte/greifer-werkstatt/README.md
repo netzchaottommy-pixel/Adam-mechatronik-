@@ -49,7 +49,8 @@ Pneumatisches Portal mit **automatischem Greiferwechsel**. Die Kamera erkennt da
 
 ## Offene Punkte
 
-- [ ] **Führungszylinder (2 Stück):** Typenschilder fehlen noch. Einer kommt sicher an die **Z-Achse**, der zweite je nach Hub/Durchmesser an X1/X2 oder an den Teileschlitten. Danach werden Gleitwagen und Adapter (⚠-Teile) konstruiert.
+- [x] **Führungszylinder:** 2× Metal Work **CMPG Ø 16 mm, Hub 25 mm** (W143016C025). Beide werden **übereinander als Z-Achse** montiert und parallel von V3 angesteuert: **50 mm Hub**, voll geführt und verdrehsicher.
+- [ ] Maße der CMPG nachmessen: Lochbild Jochplatte, Befestigungsbohrungen Gehäuse, Außenmaße, Anschlussgewinde, Sensornut (für die ⚠-Teile)
 - [ ] Hub der vorhandenen Zylinder für X1 (≥ 80 mm) und X2 (≥ 160 mm) bestätigen
 - [x] Kompressor und 24-V-DC-Netzteil vorhanden
 - [ ] Reedschalter-Typ (2-Draht oder 3-Draht PNP) prüfen

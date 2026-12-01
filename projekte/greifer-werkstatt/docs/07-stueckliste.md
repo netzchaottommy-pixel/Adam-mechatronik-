@@ -2,7 +2,7 @@
 
 Alles kommt aus dem **Bestand**, dem **Freenove-Kit**, dem **Drucker** oder aus **Restholz**. Gekauft wird nichts. Am Ende steht, was du später als Komfort-Upgrade nachrüsten kannst.
 
-**So benutzen:** Spalte ☐ beim Zusammensuchen abhaken. ⚠ = Maße hängen von den Führungszylindern ab (Typenschilder stehen noch aus).
+**So benutzen:** Spalte ☐ beim Zusammensuchen abhaken. ⚠ = Maße der Führungszylinder (Metal Work CMPG 16/25) müssen noch nachgemessen werden.
 
 ---
 
@@ -46,7 +46,7 @@ Das Kit hat nur 4 Taster mit Kappen, aber zusätzlich mehrere kleine Taster ohne
 | ☐ | C04 | Ventilinsel / Grundplatte | | 1 | Bestand ✔ |
 | ☐ | C05 | Zylinder X1 | doppeltwirkend, **Hub ≥ 80 mm**, Magnetkolben | 1 | Bestand |
 | ☐ | C06 | Zylinder X2 | doppeltwirkend, **Hub ≥ 160 mm**, Magnetkolben | 1 | Bestand ⚠ |
-| ☐ | C07 | Führungszylinder (Z-Achse + 1 weiterer) | | 2 | Bestand ✔ ⚠ |
+| ☐ | C07 | Führungszylinder Metal Work CMPG Ø 16, Hub 25 (W143016C025), **beide übereinander als Z-Achse** | + 2 T-Stücke für 4-mm-Schlauch | 2 | Bestand ✔ |
 | ☐ | C08 | Zylinder Schwenkeinheit | doppeltwirkend, **Hub ≥ 16 mm**, Magnetkolben | 1 | Bestand |
 | ☐ | C09 | Mini-Zylinder für Greifer T2 und T4 | einfachwirkend mit Feder, Ø 6–10 mm, Hub ca. 10 mm (doppeltwirkend geht auch, dann mit Feder aus dem Bestand) | 2 | Bestand |
 | ☐ | C10 | Drosselrückschlagventile | so viele wie vorhanden (ideal 8). Rest: gedruckte Drosselschrauben (P93) | bis 8 | Bestand / Druck |

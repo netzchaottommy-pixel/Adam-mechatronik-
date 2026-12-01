@@ -18,7 +18,7 @@ Kompressor (mit Kessel, eingebauter Druckregler + Manometer) — Arbeitsdruck 5 
 |---|---|---|---|---|
 | V1 | Q1 | 2 → Kolbenseite, 4 → Stangenseite | X1 (doppeltwirkend) | 2× Abluftdrosselung |
 | V2 | Q2 | 2 → Kolbenseite, 4 → Stangenseite | X2 (doppeltwirkend) | 2× Abluftdrosselung |
-| V3 | Q3 | 2 → Kolbenseite (senken), 4 → Stangenseite (heben) | Z (Führungszylinder) | 2× Abluftdrosselung |
+| V3 | Q3 | 2 → Kolbenseite (senken), 4 → Stangenseite (heben) | Z: **2× CMPG 16/25 übereinander, pneumatisch parallel** (zusammen 50 mm) | 2× Abluftdrosselung (in der gemeinsamen Leitung) |
 | V4 | Q4 | 2 → Entriegelungskolben, 4 → verschließen | Wechsler (Federriegel) | – |
 | V5 | Q5 | 2 → Luftkanal der Kupplung, 4 → verschließen | aktiver Greifer | Zuluftdrossel zum Einstellen |
 | V6 | Q6 | 2 → 90°, 4 → 0° | Schwenkzylinder (Zahnstange) | 2× Abluftdrosselung |
@@ -72,3 +72,20 @@ TPU-Membran (0,6 mm) über einer Kammer, die am Vakuumkanal hängt. Bei Vakuum z
 ## Schläuche an Druckteile anschließen (ohne Steckverbinder)
 
 Wenn nicht genug Steckverbinder mit passendem Gewinde da sind: den 4-mm-Schlauch **direkt einpressen**. Die Bohrung im Druckteil ist 3,9 mm, 10 mm tief, mit einer kleinen Fase. Den Schlauch eindrücken und von außen mit einer gedruckten Klemmhülse sichern. Bei 5 bar hält das zuverlässig. Alternativ einen Einschmelz-Gewindeeinsatz M5 setzen und einen Steckverbinder einschrauben.
+
+## Z-Achse aus zwei Führungszylindern
+
+Vorhanden sind 2× **Metal Work CMPG, Ø 16 mm, Hub 25 mm**. Ein Zylinder allein hätte zu wenig Hub. Deshalb:
+
+```
+   Gleitwagen X2
+   └─ CMPG 1 (Gehäuse fest am Wagen)
+        └─ Jochplatte 1 ─► CMPG 2 (Gehäuse an Jochplatte 1)
+                              └─ Jochplatte 2 ─► Schwenkeinheit ─► Kupplung ─► Greifer
+```
+
+- Beide Zylinder hängen mit **T-Stücken parallel** an V3. Sie fahren gleichzeitig, zusammen also **50 mm**.
+- Reedschalter: „Z oben“ an CMPG 1 eingefahren, „Z unten“ an CMPG 2 ausgefahren. So wird gemeldet, dass wirklich beide in der Endlage sind. Für die eindeutige Meldung „ganz oben“ zusätzlich den zweiten Schalter an CMPG 2 eingefahren in Reihe schalten (beide oben = I9).
+- Kraft bei 5 bar: ca. 100 N pro Zylinder, mehr als genug für Greifer und Teil.
+
+**Konstruktionsregel für alle Greifer:** Die ersten 30 mm unter dem Flansch sind ein **schlanker Hals (Ø ≤ 14 mm)**. Die Revolvergabeln sind radial nach außen offen. Damit fährt der Greifer beim Ablegen waagerecht in die Gabel, und es stört kein Greiferkörper.

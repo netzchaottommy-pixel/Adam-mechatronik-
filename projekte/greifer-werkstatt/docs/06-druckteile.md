@@ -2,7 +2,7 @@
 
 Alle Teile, die gedruckt werden, mit Menge, Material, Profil und Etappe (aus [08-inbetriebnahme.md](08-inbetriebnahme.md)). Abhaken in Spalte ☐.
 
-⚠ = Maße hängen von den Führungszylindern bzw. den vorhandenen Zylindern ab und werden danach festgelegt.
+⚠ = Maße hängen von den Führungszylindern (Metal Work CMPG 16/25) bzw. den vorhandenen Zylindern ab und werden nach dem Nachmessen festgelegt.
 
 ## Druckprofile
 
@@ -26,7 +26,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 | ☐ | P02 | Riegelkolben | 1 | F | Feder, O-Ring (Bestand) |
 | ☐ | P03 | Riegel / Kugelkäfig | 1 | F | |
 | ☐ | P04 | Deckel Kupplung | 1 | S | M3-Schrauben |
-| ☐ | P05 | Greiferflansch (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
+| ☐ | P05 | Greiferflansch mit schlankem Hals Ø 14 × 30 mm (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
 | ☐ | P06 | Prüflehre Flansch (Test von Hand vor dem Einbau) | 1 | F | |
 
 ## 2 · Greifer (T1 in Etappe 2, Rest in Etappe 7)
@@ -56,7 +56,8 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P30 | Adapterplatte Führungszylinder Z → Wagen X2 ⚠ | 1 | S | M3/M5 |
+| ☐ | P30 | Adapterplatte CMPG 1 → Gleitwagen X2 ⚠ | 1 | S | Schrauben laut Lochbild |
+| ☐ | P29 | Adapterplatte Jochplatte CMPG 1 → Gehäuse CMPG 2 ⚠ | 1 | S | Schrauben laut Lochbild |
 | ☐ | P31 | Schwenkgehäuse mit 2 Gleitbuchsen | 1 | F | Schraube M8/M6 als Achse, Fett |
 | ☐ | P32 | Ritzel Modul 1, 20 Zähne, mit Kupplungsaufnahme | 1 | F | |
 | ☐ | P33 | Zahnstange Modul 1, 40 mm | 1 | F | |
@@ -145,7 +146,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 | | Teile gesamt | davon TPU |
 |---|---|---|
-| Positionen | 81 | 11 |
+| Positionen | 82 | 11 |
 | Stückzahl (inkl. Ersatz, Energiekette, Clips) | ca. 260 | ca. 40 |
 | Filament | **ca. 1,6 kg PLA + 0,3 kg TPU + 0,1 kg PLA weiß** | |
 
