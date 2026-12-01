@@ -51,7 +51,7 @@ Pneumatisches Portal mit **automatischem Greiferwechsel**. Die Kamera erkennt da
 ## Offene Punkte
 
 - [x] **Führungszylinder:** 2× Metal Work **CMPG Ø 16 mm, Hub 25 mm** (W143016C025). Beide werden **übereinander als Z-Achse** montiert und parallel von V3 angesteuert: **50 mm Hub**, voll geführt und verdrehsicher.
-- [x] Maße der CMPG vollständig (docs/09). Vor dem Druck Lochbilder 16 × 54 und 24 × 24 mit dem Messschieber gegenprüfen.
+- [x] Maße der CMPG vollständig (docs/09) und am Zylinder nachgemessen ✔
 - [ ] Hub der vorhandenen Zylinder für X1 (≥ 80 mm) und X2 (≥ 160 mm) bestätigen
 - [x] Kompressor und 24-V-DC-Netzteil vorhanden
 - [ ] Reedschalter-Typ (2-Draht oder 3-Draht PNP) prüfen

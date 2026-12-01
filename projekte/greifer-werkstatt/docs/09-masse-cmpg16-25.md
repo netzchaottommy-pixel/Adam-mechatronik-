@@ -3,7 +3,7 @@
 Vorhanden: 2× Metal Work **CMPG Ø 16, Hub 25** (W143016C025).
 Die Maße stammen aus dem Datenblatt des baugleichen **EMC SGM16/25**. Beide Zylinder folgen derselben Baunorm (kompatibel zu SMC MGP).
 
-**Vor dem Druck bitte zwei Maße mit dem Messschieber gegenprüfen:** das Lochbild der Jochplatte (Q × QL) und das der Gehäuserückseite (R × NN).
+**Am echten Zylinder nachgemessen: passt ✔**
 
 ## Maße (vollständig, Datenblatt EMC SGM16/25)
 
