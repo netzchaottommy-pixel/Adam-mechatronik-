@@ -96,3 +96,17 @@ Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolve
 | Greiferflansch P05 waagerecht in die Gabel schieben | Hals gleitet über die Einführschrägen hinein, der Flansch liegt plan auf |
 | Flansch in der Gabel verdrehen | dreht nur ca. ±3° (Spiel der Schlüsselfläche). Die Passstifte der Kupplung richten den Rest aus |
 | Greifer senkrecht 50 mm herausheben | Hals rutscht frei durch die Gabel, nichts hakt |
+
+## Testen ohne Kompressor
+
+**Mechanisch, ganz ohne Luft:** Vor dem Einschrauben des Steckverbinders einen Stift (Ø ≤ 2,5 mm) durch das Luftloch im Kolbendeckel stecken und den Kolben hineindrücken. So lassen sich Einrasten, Entriegeln, Haltekraft, Taster und Test-Gabel prüfen.
+
+**Mit Luft: Fahrrad-Standpumpe + gedruckter Pumpenadapter `X01_pumpenadapter.stl`** (Profil D, stehend drucken).
+1. M5-Einschmelzmutter unten einsetzen, Steckverbinder M5 → 4 mm einschrauben, Schlauch zur Kupplung.
+2. Pumpenkopf (Autoventil-Seite) auf den glatten Schaft stecken und den Hebel umlegen.
+3. Auf **2–3 bar** pumpen, das Manometer der Pumpe zeigt den Druck.
+   - Am Kolbendeckel (V4): Der Riegel muss öffnen.
+   - Am seitlichen Anschluss (V5) mit eingerastetem Testflansch: Mit Seifenwasser auf Dichtheit prüfen und den Prüfanschluss unten zuhalten. Fällt der Druck am Manometer, ist es undicht.
+4. Druck ablassen: Pumpenkopf abnehmen.
+
+Falls der Pumpenkopf am gedruckten Schaft nicht dicht hält: eine Lage Teflonband um den Schaft wickeln.
