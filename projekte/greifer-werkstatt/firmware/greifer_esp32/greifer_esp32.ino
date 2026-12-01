@@ -70,7 +70,7 @@ uint32_t servoTick = 0;
 int stableCount = 0;
 
 // Revolver
-bool homed = false, homing = false;
+bool homed = false, homing = false, homingPending = false;
 int revTargetSlot = -1;
 
 // Hintergrundbild (leerer Schlitten)
@@ -218,9 +218,21 @@ int activeStep() { for (int i = 0; i < NUM_STEPS; i++) if (steps[i]) return i; r
 // ===================================================================
 //  Revolver
 // ===================================================================
-void startHoming() { homing = true; homed = false; stepper.setMaxSpeed(REV_SPEED / 2); stepper.move(-REV_STEPS_PER_REV * 1.2); }
+// Referenzfahrt wird nur vorgemerkt und startet erst, wenn Drehen sicher ist
+void startHoming() { homingPending = true; homed = false; }
+
+// Drehen erlaubt: Z oben (I9) und NICHT (Portal an Pos 3 mit gekuppeltem Greifer)
+bool revolverFree() {
+  bool zOben = inputs[8], anPos3 = inputs[5] && inputs[7], gekuppelt = inputs[12];
+  return mbOk && zOben && !(anPos3 && gekuppelt);
+}
 
 void revolverTask() {
+  if (homingPending && revolverFree()) {
+    homingPending = false; homing = true;
+    stepper.setMaxSpeed(REV_SPEED / 2); stepper.move(-REV_STEPS_PER_REV * 1.2);
+  }
+  if ((homing || stepper.distanceToGo() != 0) && !inputs[8]) { stepper.stop(); }   // Z nicht oben -> sofort anhalten
   if (homing) {
     if (digitalRead(PIN_REV_HOME) == LOW) {
       stepper.setCurrentPosition(-REV_HOME_OFFSET);
@@ -235,8 +247,9 @@ void revolverTask() {
   int want = -1;
   if (S_REV_OLD) want = curTool;
   else if (S_REV_NEW && needTool >= 0) want = needTool;
-  bool zOben = inputs[8];                         // I9 Z oben: nur dann drehen!
-  if (want >= 0 && homed && zOben && want != revTargetSlot) {
+  // Die LOGO! fordert nur in S2 (Portal steht nicht an Pos 3) und S7 (an Pos 3 ohne Greifer) an.
+  // Zusätzlich prüft der ESP selbst: Z oben und nicht (Pos 3 mit gekuppeltem Greifer).
+  if (want >= 0 && homed && revolverFree() && want != revTargetSlot) {
     revTargetSlot = want;
     long target = (long)want * REV_STEPS_SLOT;
     long cur = stepper.currentPosition();

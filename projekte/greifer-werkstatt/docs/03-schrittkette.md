@@ -18,8 +18,8 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 |---|---|---|
 | **S0** Grundstellung | alle aus | Z oben (I9) ∧ X1 hinten (I5) ∧ X2 hinten (I7) ∧ Schwenk 0° (I11) ∧ gekuppelt (I13) ∧ Automatik ∧ Start |
 | **S1** Teil anfordern | V2.2 „Teil anfordern“ | Teil erkannt (V0.0) ∧ bereitgestellt (V0.1) ∧ Teil da (I16) ∧ kein Stopp |
-| **S2** Greifer prüfen | – | Wechsel nötig (V0.2) → **S3**, sonst → **S11** |
-| **S3** zum Revolver | Q1, Q2, V2.3 „Revolver → Ablageplatz“ | X1 vorn (I6) ∧ X2 vorn (I8) ∧ Revolver in Position (V0.5) |
+| **S2** Greifer prüfen, Revolver vorbereiten | V2.3 „Revolver → Ablageplatz“, falls Wechsel nötig. **Portal bleibt stehen.** | Wechsel nötig (V0.2) ∧ Revolver in Position (V0.5) → **S3**; kein Wechsel → **S11** |
+| **S3** zum Revolver | Q1, Q2, V2.3 (Revolver bleibt in Position) | X1 vorn (I6) ∧ X2 vorn (I8) |
 | **S4** Z senken | Q1, Q2, Q3 | Z unten (I10) |
 | **S5** Wechsler lösen | Q1, Q2, Q3, Q4 | Zeit 0,4 s |
 | **S6** Z heben ohne Greifer | Q1, Q2, Q4 | Z oben (I9) ∧ **nicht** gekuppelt (I13 = 0) |
@@ -30,8 +30,8 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 | **S11** zum Teileplatz | – (alles aus = Pos 0) | X1 hinten (I5) ∧ X2 hinten (I7) |
 | **S12** Z senken | Q3 | Z unten (I10) |
 | **S13** greifen | Q3, Q5 | Zeit 0,5 s (Vakuumgreifer: 0,8 s) |
-| **S14** Z heben | Q5, V2.5 „Teil übernommen“ | Z oben (I9) |
-| **S15** schwenken | Q5, Q6 falls „Schwenken“ (V0.4) | Schwenk 90° (I12) oder kein Schwenken |
+| **S14** Z heben | Q5 | Z oben (I9) |
+| **S15** schwenken | Q5, Q6 falls „Schwenken“ (V0.4), V2.5 „Teil übernommen“ (erst jetzt, wenn Z sicher oben ist, darf der Schlitten zurück) | Schwenk 90° (I12) oder kein Schwenken |
 | **S16** zur Ablage | Q5, Q6*, Q1 bei Ablage robust **oder** Q2 bei Ablage empfindlich | Ablage robust: X1 vorn (I6) ∧ X2 hinten (I7) / Ablage empfindlich: X1 hinten (I5) ∧ X2 vorn (I8) |
 | **S17** Z senken | wie S16 + Q3 | Z unten (I10) |
 | **S18** loslassen | wie S16 + Q3, ohne Q5 | Zeit 0,4 s |
@@ -68,3 +68,16 @@ Eine Schrittkette mit 21 Schritten (S0–S20). Immer ist genau ein Schritt aktiv
 Bei Störung: alle Schrittmerker zurücksetzen, Störmerker setzen, V2.1 an den ESP (Signalsäule rot). Nach Beheben **Quittieren** (I3 oder HMI). Danach steht die Kette in S0, die Anlage fährt in Grundstellung (alle Ventile aus = Ruhelagen) und wartet auf Start.
 
 **Hinweis Greifer nach Störung:** Wird während eines Greiferwechsels quittiert, kann der Greifer im Revolver liegen statt an der Kupplung. Dann ist S0 nicht erfüllt (I13 = 0). Die Grundstellungsfahrt holt ihn per HMI-Taste „Greifer holen“ im Handbetrieb wieder ab.
+
+## Verriegelungen gegen Kollision (immer aktiv, auch im Handbetrieb)
+
+| Bewegung | nur erlaubt, wenn … | Grund |
+|---|---|---|
+| X1 / X2 fahren | Z oben (I9) | Greifer hängt sonst in Stationen |
+| Portal nach Pos 3 | Revolver steht in Position (V0.5) | ein Greifer an Pos 3 liegt im Drehbereich des Revolvers |
+| Revolver drehen (ESP) | Z oben (I9) **und** (Portal nicht an Pos 3 **oder** kein Greifer gekuppelt) | drehende Greifer würden den gekuppelten Greifer treffen |
+| Schwenken | Z oben (I9) **und** Portal an Pos 0 | Schwenkkreis Ø 72 mm ist nur an Pos 0 frei |
+| Greiferwechsel | Schwenk 0° (I11) | Hals und Passstifte passen nur in 0°-Lage in die Gabel |
+| Teileschlitten fahren | Portal nicht an Pos 0 **oder** Z oben | Schlitten fährt sonst gegen den abgesenkten Greifer |
+
+Die Prüfrechnung dazu steht in [10-kollisionspruefung.md](10-kollisionspruefung.md).

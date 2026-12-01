@@ -26,7 +26,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 | ☐ | P02 | Riegelkolben | 1 | F | Feder, O-Ring (Bestand) |
 | ☐ | P03 | Riegel / Kugelkäfig | 1 | F | |
 | ☐ | P04 | Deckel Kupplung | 1 | S | M3-Schrauben |
-| ☐ | P05 | Greiferflansch mit schlankem Hals Ø 14 × 30 mm (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
+| ☐ | P05 | Greiferflansch 8 mm mit schlankem Hals **Ø 14 × 65 mm** (Grundkörper, bei jedem Greifer gleich) | 7 (6 + 1 Ersatz) | D | O-Ring, Schaltnocken für den Taster I13 |
 | ☐ | P06 | Prüflehre Flansch (Test von Hand vor dem Einbau) | 1 | F | |
 
 ## 2 · Greifer (T1 in Etappe 2, Rest in Etappe 7)
@@ -77,7 +77,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 | ☐ | P56 | Hubverdopplung: bewegte Zahnstange (an Gleitwagen X2), Modul 2, 200 mm | 1 | F | |
 | ☐ | P57 | Führung Ritzelachse | 1 | F | |
 | ☐ | P43 | Ausgleichskupplung Kolbenstange M10 × 1,25 (Gabel + Stangenkopf) | 1 | F | Mutter M10 × 1,25 (Kolbenstange X1) |
-| ☐ | P44 | Festanschlag mit Stellschraube | 4 | S | D18 |
+| ☐ | P44 | Anschlagpuffer-Halter (nur Dämpfung, X1/X2 fahren auf die Zylinder-Endlagen) | 4 | S | |
 | ☐ | P45 | Puffer für Anschläge | 8 | T | |
 | ☐ | P46 | Fußplatte Portal-Stütze | 2 | S | Holzschrauben |
 | ☐ | P47 | Eckverbinder Stütze/Träger (Knotenblech) | 4 | S | Holzschrauben |
@@ -91,23 +91,23 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 | ☐ | Nr | Teil | Menge | Profil | Zubehör |
 |---|---|---|---|---|---|
-| ☐ | P60 | Revolver-Nabe mit 2 Gleitbuchsen | 1 | F | Schraube M8/M6 als Achse, Fett |
-| ☐ | P61 | Revolver-Gabel (Platz für 1 Greifer) | 6 + 1 Ersatz | F | |
+| ☐ | P60 | Revolver-Nabe mit 2 Gleitbuchsen, **Teilkreis R = 65 mm**, Gabeloberkante 192 mm über der Platte | 1 | F | Schraube M8/M6 als Achse, Fett |
+| ☐ | P61 | Revolver-Gabel, **radial nach außen offen**, 6 mm dick, für Hals Ø 14 | 6 + 1 Ersatz | F | |
 | ☐ | P62 | Revolver-Zahnkranz (großes Rad, 3:1) | 1 | F | |
 | ☐ | P63 | Ritzel 28BYJ-48 | 1 | F | |
-| ☐ | P64 | Motorhalter 28BYJ-48 + Revolversäule (2 Teile) | 1 | S | |
+| ☐ | P64 | Motorhalter 28BYJ-48 **oberhalb der Nabe** + Revolversäule (2 Teile). Unter der Scheibe ist der Platz der hängenden Greifer | 1 | S | |
 | ☐ | P65 | Halter Referenztaster | 1 | S | Kit-Taster |
 | ☐ | P66 | Platznummern T1–T6 (zum Einclipsen) | 6 | S | |
 | ☐ | P67 | Teileschlitten: Gleitschlitten mit Schwalbenschwanz | 1 | F | Fett |
 | ☐ | P68 | **Führungsschiene Schlitten, Schwalbenschwanz**, 200 mm | 1 | F | |
 | ☐ | P69 | Servohalter + Hebel + Schubstange | 1 Satz | S | Servo SG90 |
 | ☐ | P70 | Halter Endtaster Schlitten (I16) | 1 | S | Kit-Taster |
-| ☐ | P71 | Werkstückträger (je Teil eigene Höhe) | 6 | S | |
+| ☐ | P71 | Werkstückträger: Höhe so, dass der Greifpunkt jedes Teils bei **70 mm** über der Platte liegt (Schlitten-Oberkante 25 mm) | 6 | S | |
 | ☐ | P72 | Kamerasäule | 1 | S | |
 | ☐ | P73 | Kameraarm + Gehäuse ESP32-S3 | 1 | S | |
 | ☐ | P74 | Ringlicht-Halter für das 8er-WS2812-Modul | 1 | S | Kit |
-| ☐ | P75 | Ablage „robust“ | 1 | S | |
-| ☐ | P76 | Ablage „empfindlich“ | 1 | S | |
+| ☐ | P75 | Ablage „robust“ als **Rutsche 15°** zur Bedienerseite, Abwurfstelle 50 mm hoch, Wände max. 70 mm, Langlöcher | 1 | S | |
+| ☐ | P76 | Ablage „empfindlich“ als **flache Rutsche 10°**, Abwurfstelle 35 mm hoch, Wände max. 65 mm, Langlöcher | 1 | S | |
 | ☐ | P77 | Wabeneinlage für Ablage „empfindlich“ | 1 | T | |
 | ☐ | P78 | Ständer für die Ablagen | 2 | S | |
 

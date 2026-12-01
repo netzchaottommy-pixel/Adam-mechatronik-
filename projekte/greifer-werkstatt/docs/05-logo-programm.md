@@ -47,7 +47,7 @@ Jeder Schritt ist ein **RS-Glied (Selbsthaltung)**:
 - **Setzen:** vorheriger Schritt **UND** Weiterschaltbedingung (aus [03-schrittkette.md](03-schrittkette.md))
 - **Rücksetzen:** nächster Schritt **ODER** Störung
 - S0 (M1) wird beim Anlauf (Anlaufmerker M8) und beim Quittieren gesetzt
-- Verzweigung in S2: S3 setzen mit „S2 UND Wechsel nötig“, S11 setzen mit „S2 UND NICHT Wechsel nötig“. Rücksetzen von S2 mit S3 ODER S11.
+- Verzweigung in S2: S3 setzen mit „S2 UND Wechsel nötig UND Revolver in Position“, S11 setzen mit „S2 UND NICHT Wechsel nötig“. Rücksetzen von S2 mit S3 ODER S11. In S2 wird V2.3 nur bei „Wechsel nötig“ gesetzt.
 - S11 hat zwei Vorgänger: S2 (kein Wechsel) **oder** S10 (nach dem Wechsel)
 - Nach S20 wird S1 gesetzt (Kreislauf), außer wenn Stopp angefordert war: Dann bleibt S1 stehen und wartet auf Start.
 
@@ -58,7 +58,7 @@ Jeder Schritt ist ein **RS-Glied (Selbsthaltung)**:
 | Wartezeit S5, S9, S18 | Einschaltverzögerung | 0,4 s |
 | Greifzeit S13 | Einschaltverzögerung | 0,5 s |
 | Zeitüberwachung pro Schritt | Einschaltverzögerung an ODER aller Bewegungsschritte | 3 s |
-| Zeitüberwachung Revolver (S3, S7) | Einschaltverzögerung | 8 s |
+| Zeitüberwachung Revolver (S2, S7) | Einschaltverzögerung | 8 s |
 | Lebensbit-Überwachung | 2 Flankenauswertungen + Einschaltverzögerung, die bei jeder Flanke neu startet | 2 s |
 
 Ein gemeinsamer 3-s-Überwachungstimer reicht, wenn er bei jedem Schrittwechsel neu startet. Dazu wird die **Flanke jedes Schrittmerkers** auf den Rücksetzeingang gelegt (Baustein „Flankengetriggertes Wischrelais“ oder ein „Selbsthaltendes Relais“ mit Flanken).

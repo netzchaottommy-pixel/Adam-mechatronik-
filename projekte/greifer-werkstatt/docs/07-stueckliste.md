@@ -63,10 +63,10 @@ Das Kit hat nur 4 Taster mit Kappen, aber zusätzlich mehrere kleine Taster ohne
 
 | ☐ | Nr | Teil | Spezifikation / Ersatz | Menge | Quelle |
 |---|---|---|---|---|---|
-| ☐ | D01 | Grundplatte | Restholz, Regalboden oder alte Tischplatte, mind. **700 × 600 mm**, 15–20 mm stark | 1 | Restholz |
-| ☐ | D02 | Portal-Stützen | Kantholz/Dachlatte ca. 40 × 40 oder 24 × 48 mm, **2 × 350 mm** | 2 | Restholz |
-| ☐ | D03 | Portal-Träger | gleiches Holz, **1 × 600 mm**, möglichst gerade | 1 | Restholz |
-| ☐ | D04 | Schrägstreben | Holzleiste, **2 × 200 mm** | 2 | Restholz |
+| ☐ | D01 | Grundplatte | Restholz, Regalboden oder alte Tischplatte, mind. **800 × 600 mm**, 15–20 mm stark | 1 | Restholz |
+| ☐ | D02 | Portal-Stützen | Kantholz ca. 40 × 40 mm, **2 × 450 mm** | 2 | Restholz |
+| ☐ | D03 | Portal-Träger | gleiches Holz, **1 × 740 mm**, möglichst gerade | 1 | Restholz |
+| ☐ | D04 | Schrägstreben | Holzleiste, **2 × 250 mm** | 2 | Restholz |
 | ☐ | D05 | Portal-Führung | **gedruckte Schwalbenschwanz-Gleitführung** (P52) auf dem Holzträger, mit Fett/Vaseline | 1 | Druck |
 | ☐ | D06 | Schlitten-Führung | **gedruckte Schwalbenschwanz-Führung** (P68) | 1 | Druck |
 | ☐ | D07 | Achse Revolver | Schraube **M8** (oder M6) × ca. 80 mm + Muttern, in gedruckter Gleitbuchse | 1 | Bestand |

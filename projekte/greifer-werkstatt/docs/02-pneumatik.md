@@ -88,7 +88,12 @@ Vorhanden sind 2× **Metal Work CMPG, Ø 16 mm, Hub 25 mm**. Ein Zylinder allein
 - Reedschalter: „Z oben“ an CMPG 1 eingefahren, „Z unten“ an CMPG 2 ausgefahren. So wird gemeldet, dass wirklich beide in der Endlage sind. Für die eindeutige Meldung „ganz oben“ zusätzlich den zweiten Schalter an CMPG 2 eingefahren in Reihe schalten (beide oben = I9).
 - Kraft bei 5 bar: ca. 100 N pro Zylinder, mehr als genug für Greifer und Teil.
 
-**Konstruktionsregel für alle Greifer:** Die ersten 30 mm unter dem Flansch sind ein **schlanker Hals (Ø ≤ 14 mm)**. Die Revolvergabeln sind radial nach außen offen. Damit fährt der Greifer beim Ablegen waagerecht in die Gabel, und es stört kein Greiferkörper.
+**Konstruktionsregeln für alle Greifer** (nachgerechnet in [10-kollisionspruefung.md](10-kollisionspruefung.md)):
+1. **Hals Ø 14 × 65 mm** unter dem 8-mm-Flansch. Der Hals muss länger sein als der Z-Hub (50 mm) plus Gabeldicke. Nur dann fährt der Greifer bei Z oben waagerecht in die Gabel und beim Herausheben rutscht kein Greiferkörper durch die Gabel.
+2. **Einheitliche Greifebene 130 mm unter der Kupplungsebene** für alle Greifer (Saugnapf-Unterkante, Fingermitte, Bernoulli-Düse). So stimmen alle Stationshöhen für jeden Greifer.
+3. **Finger und Backen** reichen höchstens **12 mm** unter die Greifebene.
+4. **Greiferbreite** höchstens **50 mm** (Revolver-Teilung).
+5. **Teile** ragen höchstens **25 mm** über den Greifpunkt (z. B. Apfel max. Ø 50 mm, Ei passt).
 
 ## X-Achse: zwei Festo DSBC-32-80 und eine Hubverdopplung
 
@@ -103,7 +108,7 @@ Vorhanden sind 2× **Festo DSBC-32-80-PPVA-N3** (ISO 15552, Ø 32, Hub 80, einst
 Das Ritzel sitzt am Kopf der Kolbenstange und rollt auf der festen Zahnstange ab. Die obere Zahnstange bewegt sich dadurch **doppelt so weit** wie die Kolbenstange. Die Kraft halbiert sich (bei 5 bar ca. 400 N → 200 N), das ist immer noch viel mehr als nötig.
 
 - **Positionen bleiben wie geplant:** X1 = 80 mm, X2 = 2 × 80 = 160 mm → **0 / 80 / 160 / 240 mm**
-- **Endlagen:** X2 fährt auf die **internen Endlagen des Zylinders**. Keine harten Fremdanschläge am Wagen X2, sonst drückt der Zylinder über das Ritzel mit voller Kraft gegen die Zähne. Das Zahnspiel bringt etwa ±0,3 mm, das ist für die Greifer egal.
+- **Endlagen:** X1 und X2 fahren auf die **internen Endlagen der Zylinder** (bei 5 bar drücken sie mit ca. 400 N, das hält kein gedruckter Anschlag dauerhaft aus). Die Positionen sind damit fest 0 / 80 / 160 / 240 mm. **Die Stationen werden auf diese Positionen eingemessen** und haben dafür Langlöcher. Das Zahnspiel der Hubverdopplung bringt etwa ±0,3 mm, das ist für die Greifer egal.
 - **Zahnrad:** Modul 2, 20 Zähne, 20 mm breit, druckfein (Profil F). Rechnerisch reicht PLA mit Reserve.
 - **Dämpfung:** Die eingebaute Endlagendämpfung (PPVA) mit den Stellschrauben an den Zylinderdeckeln so einstellen, dass der Wagen weich einfährt. Das schützt die Führungszylinder der Z-Achse (siehe Belastung in docs/09).
 - **Reedschalter:** Festo-Nut, die vorhandenen SME/SMT-8-Schalter passen.
