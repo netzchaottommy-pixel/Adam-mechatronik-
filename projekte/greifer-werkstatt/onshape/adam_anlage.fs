@@ -152,28 +152,28 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         // =============== Grundplatte und Holzportal ===============
         nm(ctx, B(ctx, id, "platte", xMin, xMin + plL, -plB / 2, plB / 2, -plT, 0), "Grundplatte", HOLZ_D);
         for (var p in [[xMin + 30, -plB / 2 + 30], [xMin + plL - 30, -plB / 2 + 30], [xMin + 30, plB / 2 - 30], [xMin + plL - 30, plB / 2 - 30]])
-            nm(ctx, Cz(ctx, id, "fuss" ~ round(p[0] + 1000) ~ round(p[1] + 1000), p[0], p[1], -plT - 12, -plT, 14), "P92 TPU-Fuß", TPU);
+            nm(ctx, Cz(ctx, id, "fuss" ~ round(p[0] + 1000) ~ round(p[1] + 1000), p[0], p[1], -plT - 12, -plT, 14), "P92 TPU-Fuss", TPU);
         for (var s in [[colL, "L"], [colR, "R"]])
         {
-            nm(ctx, B(ctx, id, "st" ~ s[1], s[0] - h / 2, s[0] + h / 2, beamY - h / 2, beamY + h / 2, 0, bz + h), "Portalstütze " ~ s[1], HOLZ);
-            nm(ctx, B(ctx, id, "sf" ~ s[1], s[0] - h / 2 - 15, s[0] + h / 2 + 15, beamY - h / 2 - 15, beamY + h / 2 + 15, 0, 5), "P46 Fußplatte", PLA);
+            nm(ctx, B(ctx, id, "st" ~ s[1], s[0] - h / 2, s[0] + h / 2, beamY - h / 2, beamY + h / 2, 0, bz + h), "Portalstuetze " ~ s[1], HOLZ);
+            nm(ctx, B(ctx, id, "sf" ~ s[1], s[0] - h / 2 - 15, s[0] + h / 2 + 15, beamY - h / 2 - 15, beamY + h / 2 + 15, 0, 5), "P46 Fussplatte", PLA);
             nm(ctx, B(ctx, id, "kn" ~ s[1], s[0] - 45, s[0] + 45, beamY - h / 2 - 4, beamY - h / 2, bz - 40, bz + h), "P47 Knotenblech", PLA);
             const dir = s[0] < 0 ? 1 : -1;
             const strebe = B(ctx, id, "sb" ~ s[1], s[0] - 10, s[0] + 10, beamY + h / 2, beamY + h / 2 + 20, 0, 250);
             rot(ctx, id, "sbr" ~ s[1], strebe, vector(s[0], beamY + h / 2, 250), vector(0, 1, 0), dir * -38);
-            nm(ctx, strebe, "Schrägstrebe " ~ s[1], HOLZ);
+            nm(ctx, strebe, "Schraegstrebe " ~ s[1], HOLZ);
         }
-        nm(ctx, B(ctx, id, "traeger", colL - h / 2 - 20, colR + h / 2 + 10, beamY - h / 2, beamY + h / 2, bz, bz + h), "Portalträger", HOLZ);
+        nm(ctx, B(ctx, id, "traeger", colL - h / 2 - 20, colR + h / 2 + 10, beamY - h / 2, beamY + h / 2, bz, bz + h), "Portaltraeger", HOLZ);
 
         // =============== Gleitführung (Schwalbenschwanz P52) ===============
-        nm(ctx, B(ctx, id, "fu1", -235, posX[3] + 50, railF, beamY - h / 2, bz + 6, bz + h - 6), "P52 Gleitführung", PLA);
+        nm(ctx, B(ctx, id, "fu1", -235, posX[3] + 50, railF, beamY - h / 2, bz + 6, bz + h - 6), "P52 Gleitfuehrung", PLA);
         nm(ctx, B(ctx, id, "fu2", -235, posX[3] + 50, railF - 3, railF, bz + 10, bz + h - 10), "P52 Schwalbenschwanz", PLA);
 
         // =============== X1: DSBC fest auf dem Träger, Wagen X1 ===============
         const x1End = -101;                                 // Deckel Stangenseite
         dsbc(ctx, id, "x1", x1End - L8 - 80, beamY, bz + h + 6 + dB / 2, L8 + 80, dB, 26 + 80 * e1, "DSBC-32-80 X1");
         for (var fx in [x1End - L8 - 80 + 10, x1End - 10])
-            nm(ctx, B(ctx, id, "x1f" ~ round(fx + 1000), fx - 10, fx + 10, beamY - dB / 2 - 5, beamY + dB / 2 + 5, bz + h, bz + h + 6), "P42 Fußhalter X1", PLA);
+            nm(ctx, B(ctx, id, "x1f" ~ round(fx + 1000), fx - 10, fx + 10, beamY - dB / 2 - 5, beamY + dB / 2 + 5, bz + h, bz + h + 6), "P42 Fusshalter X1", PLA);
         const w1 = -130 + hx1 * e1;                         // Mitte Wagen X1
         nm(ctx, B(ctx, id, "w1", w1 - 90, w1 + 90, wagF, railF - 3, bz - 6, bz + h), "P40 Gleitwagen X1", PLA);
         nm(ctx, B(ctx, id, "w1b", w1 + 55, w1 + 85, wagF, beamY, bz + h, bz + h + 6 + dB), "P40 Mitnehmer X1", PLA);
@@ -207,7 +207,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         cmpg(ctx, id, "cm2", x, yZ, cUp + 72 - zs / 2, 25 * (zs / hz), "CMPG 16/25 (2)");
 
         // =============== Schwenkeinheit und Kupplung ===============
-        nm(ctx, B(ctx, id, "sw", x - 25, x + 25, yZ - 25, yZ + 25, c + 24, c + 59), "P31 Schwenkgehäuse", PLA);
+        nm(ctx, B(ctx, id, "sw", x - 25, x + 25, yZ - 25, yZ + 25, c + 24, c + 59), "P31 Schwenkgehaeuse", PLA);
         nm(ctx, Cx(ctx, id, "swz", yZ + 34, c + 44, x - 40, x + 20, 8), "Schwenkzylinder Hub 25", ALU);
         nm(ctx, B(ctx, id, "swr", x - 28, x + 22, yZ + 24, yZ + 30, c + 30, c + 36), "P33 Zahnstange", PLA);
         kupplung(ctx, id, "kup", x, yZ, c);
@@ -215,10 +215,10 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
 
         // =============== Revolver ===============
         const F = cUp - hz - 8;                              // Gabeloberkante
-        nm(ctx, B(ctx, id, "rvF", revX - 35, revX + 35, yZ - 35, yZ + 35, 0, 8), "P64 Revolverfuß", PLA);
-        nm(ctx, Cz(ctx, id, "rvS", revX, yZ, 8, F - 6, 10), "P64 Revolversäule", PLA);
+        nm(ctx, B(ctx, id, "rvF", revX - 35, revX + 35, yZ - 35, yZ + 35, 0, 8), "P64 Revolverfuss", PLA);
+        nm(ctx, Cz(ctx, id, "rvS", revX, yZ, 8, F - 6, 10), "P64 Revolversaeule", PLA);
         nm(ctx, Cz(ctx, id, "rvN", revX, yZ, F - 6, F, 26), "P60 Nabe", PLA);
-        nm(ctx, Cz(ctx, id, "rvG", revX, yZ, F, F + 26, 28), "P62 Getriebegehäuse 3:1", PLA);
+        nm(ctx, Cz(ctx, id, "rvG", revX, yZ, F, F + 26, 28), "P62 Getriebegehaeuse 3:1", PLA);
         motor28(ctx, id, "rvM", revX, yZ, F + 26);
         for (var i = 0; i < 6; i += 1)
         {
@@ -240,14 +240,14 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         // =============== Teileschlitten und Kamera ===============
         const sZ = definition.schlZ / millimeter;
         const yCam = yZ - definition.camDY / millimeter;
-        nm(ctx, B(ctx, id, "sfu", -22, 22, yCam - 60, yZ + 45, 0, sZ - 11), "P68 Schlittenführung", PLA);
+        nm(ctx, B(ctx, id, "sfu", -22, 22, yCam - 60, yZ + 45, 0, sZ - 11), "P68 Schlittenfuehrung", PLA);
         nm(ctx, B(ctx, id, "sch", -35, 35, yZ - 35, yZ + 35, sZ - 11, sZ), "P67 Teileschlitten (an Pos 0)", PLA);
-        nm(ctx, B(ctx, id, "wst", -14, 14, yZ - 14, yZ + 14, sZ, 55), "P71 Werkstückträger", PLA_WEISS);
+        nm(ctx, B(ctx, id, "wst", -14, 14, yZ - 14, yZ + 14, sZ, 55), "P71 Werkstuecktraeger", PLA_WEISS);
         nm(ctx, B(ctx, id, "klotz", -15, 15, yZ - 15, yZ + 15, 55, 85), "Testteil Holzklotz 30", HOLZ);
         sg90(ctx, id, "servo", -55, yCam - 40, 0);
         nm(ctx, B(ctx, id, "hebel", -48, -6, yCam - 44, yCam - 38, 30, 33), "P69 Servohebel", PLA);
         taster6(ctx, id, "endT", 0, yZ + 48, 2, "Endtaster Teil da (I16)");
-        nm(ctx, B(ctx, id, "kS", -6, 6, yCam - 62, yCam - 50, 0, 236), "P72 Kamerasäule", PLA);
+        nm(ctx, B(ctx, id, "kS", -6, 6, yCam - 62, yCam - 50, 0, 236), "P72 Kamerasaeule", PLA);
         nm(ctx, B(ctx, id, "kA", -16, 16, yCam - 62, yCam + 14, 224, 236), "P73 Kameraarm", PLA);
         esp32cam(ctx, id, "esp", 0, yCam, 222);
         nm(ctx, Cz(ctx, id, "ring", 0, yCam, 214, 216, 16), "WS2812-Modul (Ringlicht)", PCB);
@@ -269,7 +269,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
             nm(ctx, Cz(ctx, id, "vl" ~ i, vx + 7, vY + vL / 2 - 10, 18 + vH - 6, 18 + vH - 4, 2.5), "LED V" ~ (i + 1), LED_GELB);
             nm(ctx, Cy(ctx, id, "va" ~ i, vx + 7, 10, vY - vL / 2 - 10, vY - vL / 2, 4), "Steckverbinder V" ~ (i + 1), DUNKEL);
         }
-        nm(ctx, Cx(ctx, id, "schd", vY, 9, vX - 18, vX, 6), "Schalldämpfer", DUNKEL);
+        nm(ctx, Cx(ctx, id, "schd", vY, 9, vX - 18, vX, 6), "Schalldaempfer", DUNKEL);
 
         // =============== Schaltschrank: Hutschiene, LOGO!, DM16, Netzteil ===============
         const eY = plB / 2 - 30;
@@ -293,13 +293,15 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         lcd1602(ctx, id, "lcd", eX + 20, pY + 30, 40);
         const sX = colR - 30;
         const sY = -plB / 2 + 45;
-        nm(ctx, Cz(ctx, id, "sFu", sX, sY, 0, 8, 20), "P86 Signalsäule Fuß", PLA);
+        nm(ctx, Cz(ctx, id, "sFu", sX, sY, 0, 8, 20), "P86 Signalsaeule Fuss", PLA);
         nm(ctx, Cz(ctx, id, "sRo", sX, sY, 8, 140, 6), "P86 Rohr", PLA);
         var lz = 140;
-        for (var l in [[GRUEN, "grün"], [GELB, "gelb"], [ROT, "rot"]])
+        var li = 0;
+        for (var l in [[GRUEN, "gruen"], [GELB, "gelb"], [ROT, "rot"]])
         {
-            nm(ctx, Cz(ctx, id, "sl" ~ l[1], sX, sY, lz, lz + 18, 14), "P87 Segment " ~ l[1], l[0]);
+            nm(ctx, Cz(ctx, id, "sseg" ~ li, sX, sY, lz, lz + 18, 14), "P87 Segment " ~ l[1], l[0]);
             lz += 19;
+            li += 1;
         }
         nm(ctx, Cz(ctx, id, "sDe", sX, sY, lz, lz + 6, 14), "P88 Deckel", PLA);
         nm(ctx, B(ctx, id, "sdl", xMin + plL + 20, xMin + plL + 60, -200, 100, -plT, -plT + 40), "Steckdosenleiste mit Schalter = NOT-HALT", NOT_HALT);
@@ -312,7 +314,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
                 const vx = vX + 19 + i * 14;
                 pipe(ctx, id, "hose" ~ i, [vector(vx, vY - vL / 2 - 10, 10), vector(vx, vY - vL / 2 - 40, 10), vector(colL + 30 + i * 4, beamY + h / 2 + 10, 10),
                             vector(colL + 30 + i * 4, beamY + h / 2 + 10, x2Z + 41), vector(-120 + i * 4, beamY + h / 2 + 45, x2Z + 41)], 2, "Schlauch 4 mm V" ~ (i + 1), LUFT);
-                pipe(ctx, id, "kab" ~ i, [vector(vx, vY + vL / 2, 14), vector(vx, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 20)], 1.5, "VAVE-Kabel V" ~ (i + 1) ~ " → Q" ~ (i + 1), KABEL);
+                pipe(ctx, id, "kab" ~ i, [vector(vx, vY + vL / 2, 14), vector(vx, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 20)], 1.5, "VAVE-Kabel V" ~ (i + 1) ~ " -> Q" ~ (i + 1), KABEL);
             }
             // Energiekette: hinten oben auf einer Ablage, ausserhalb der Zylinder; bewegtes Ende ueber einen Galgen zum Wagen X2
             const ekY = beamY + h / 2 + 45;
@@ -333,7 +335,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
             nm(ctx, B(ctx, id, "ekA2", x + 26, x + 32, wagF, ekY + 10, ekZ + 70, ekZ + 76), "P49 Galgen Arm", PLA);
         }
 
-        reportFeatureInfo(ctx, id, "Pos " ~ pi ~ (definition.zUnten ? " · Z unten" : " · Z oben") ~ " · Greifpunkt " ~ roundToPrecision(c - greifL, 1) ~ " mm · tiefste Fingerspitze " ~ roundToPrecision(c - greifL - 12, 1) ~ " mm · Greiferlinie Y = " ~ roundToPrecision(yZ, 1) ~ " mm");
+        reportFeatureInfo(ctx, id, "Pos " ~ pi ~ (definition.zUnten ? " - Z unten" : " - Z oben") ~ " - Greifpunkt " ~ roundToPrecision(c - greifL, 1) ~ " mm - tiefste Fingerspitze " ~ roundToPrecision(c - greifL - 12, 1) ~ " mm - Greiferlinie Y = " ~ roundToPrecision(yZ, 1) ~ " mm");
     });
 
 // =====================================================================
@@ -377,7 +379,7 @@ function dsbc(ctx is Context, id is Id, n is string, x0 is number, y is number, 
     for (var dx in [9, L - 9])
     {
         nm(ctx, Cz(ctx, id, n ~ "a" ~ round(dx), x0 + dx, y, z + dB / 2 - 0.01, z + dB / 2 + 8, 5), name ~ " Anschluss G1/8", DUNKEL);
-        nm(ctx, Cy(ctx, id, n ~ "ds" ~ round(dx), x0 + dx, z - 8, y - dB / 2 - 3, y - dB / 2 + 0.01, 3), name ~ " Dämpfungsschraube", STAHL);
+        nm(ctx, Cy(ctx, id, n ~ "ds" ~ round(dx), x0 + dx, z - 8, y - dB / 2 - 3, y - dB / 2 + 0.01, 3), name ~ " Daempfungsschraube", STAHL);
     }
     for (var dx in [30, L - 50])
         nm(ctx, B(ctx, id, n ~ "r" ~ round(dx), x0 + dx, x0 + dx + 25, y - 3, y + 3, z + dB / 2 - 1, z + dB / 2 + 3), name ~ " Reedschalter", DUNKEL);
@@ -387,11 +389,11 @@ function dsbc(ctx is Context, id is Id, n is string, x0 is number, y is number, 
 // 2 Führungsstangen Ø10, Kolbenstange Ø8. Oberkante Gehäuse bei zTop, aus = Ausfahrweg.
 function cmpg(ctx is Context, id is Id, n is string, x is number, y is number, zUnterkante is number, aus is number, name is string)
 {
-    nm(ctx, B(ctx, id, n ~ "g", x - 15, x + 15, y - 32, y + 32, zUnterkante, zUnterkante + 58), name ~ " Gehäuse", ALU);
+    nm(ctx, B(ctx, id, n ~ "g", x - 15, x + 15, y - 32, y + 32, zUnterkante, zUnterkante + 58), name ~ " Gehaeuse", ALU);
     const pz = zUnterkante - 5 - aus;
     nm(ctx, B(ctx, id, n ~ "p", x - 12.5, x + 12.5, y - 31, y + 31, pz - 8, pz), name ~ " Jochplatte", ALU);
     for (var yy in [-23, 23])
-        nm(ctx, Cz(ctx, id, n ~ "f" ~ (yy + 30), x, y + yy, pz - 0.01, zUnterkante + 0.01, 5), name ~ " Führungsstange", STAHL);
+        nm(ctx, Cz(ctx, id, n ~ "f" ~ (yy + 30), x, y + yy, pz - 0.01, zUnterkante + 0.01, 5), name ~ " Fuehrungsstange", STAHL);
     nm(ctx, Cz(ctx, id, n ~ "k", x, y, pz - 0.01, zUnterkante + 0.01, 4), name ~ " Kolbenstange", STAHL);
     nm(ctx, B(ctx, id, n ~ "r1", x + 15 - 0.01, x + 18, y - 25, y - 21, zUnterkante + 5, zUnterkante + 30), name ~ " Reedschalter", DUNKEL);
     for (var zz in [12, 40])
@@ -404,7 +406,7 @@ function kupplung(ctx is Context, id is Id, n is string, x is number, y is numbe
     const g = B(ctx, id, n ~ "g", x - 23, x + 23, y - 32.5, y + 40, c, c + 24);
     const bo = Cz(ctx, id, n ~ "b", x, y, c - 0.5, c + 12.2, 7.2);
     opBoolean(ctx, id + (n ~ "c"), { "tools" : bo, "targets" : g, "operationType" : BooleanOperationType.SUBTRACTION });
-    nm(ctx, g, "P01 Kupplungsgehäuse", PLA);
+    nm(ctx, g, "P01 Kupplungsgehaeuse", PLA);
     nm(ctx, B(ctx, id, n ~ "kd", x - 21, x + 21, y + 40, y + 44, c + 0.5, c + 14.5), "P04 Kolbendeckel", DUNKEL);
     nm(ctx, B(ctx, id, n ~ "fd", x - 21, x + 21, y - 36.5, y - 32.5, c + 0.5, c + 14.5), "P04b Federdeckel", DUNKEL);
     nm(ctx, B(ctx, id, n ~ "sl", x + 23, x + 26, y - 20, y + 28, c + 3, c + 20), "P08 Seitenleiste", ALU);
@@ -423,13 +425,13 @@ function greifer(ctx is Context, id is Id, n is string, x is number, y is number
     const g = top - greifL;                                    // Greifebene
     if (art == 0)          // T1 Vakuum: Körper mit Venturi, TPU-Saugnapf
     {
-        nm(ctx, Cz(ctx, id, n ~ "k", x, y, g + 12, pad - 6, 8), name ~ " Körper", PLA);
-        nm(ctx, B(ctx, id, n ~ "ej", x + 8, x + 16, y - 5, y + 5, g + 25, g + 40), name ~ " Venturi-Düse", PLA);
+        nm(ctx, Cz(ctx, id, n ~ "k", x, y, g + 12, pad - 6, 8), name ~ " Koerper", PLA);
+        nm(ctx, B(ctx, id, n ~ "ej", x + 8, x + 16, y - 5, y + 5, g + 25, g + 40), name ~ " Venturi-Duese", PLA);
         nm(ctx, Kz(ctx, id, n ~ "sn", x, y, g, g + 12, 12, 5), name ~ " Saugnapf TPU", TPU);
     }
     else if (art == 1)     // T2 Fin-Ray
     {
-        nm(ctx, B(ctx, id, n ~ "k", x - 15, x + 15, y - 8, y + 8, g + 20, pad - 6), name ~ " Gehäuse", PLA);
+        nm(ctx, B(ctx, id, n ~ "k", x - 15, x + 15, y - 8, y + 8, g + 20, pad - 6), name ~ " Gehaeuse", PLA);
         nm(ctx, B(ctx, id, n ~ "f1", x - 15, x - 9, y - 7, y + 7, g - 12, g + 20), name ~ " Finger TPU", TPU);
         nm(ctx, B(ctx, id, n ~ "f2", x + 9, x + 15, y - 7, y + 7, g - 12, g + 20), name ~ " Finger TPU", TPU);
     }
@@ -444,19 +446,19 @@ function greifer(ctx is Context, id is Id, n is string, x is number, y is number
     }
     else if (art == 3)     // T4 Parallelgreifer
     {
-        nm(ctx, B(ctx, id, n ~ "k", x - 17, x + 17, y - 9, y + 9, g + 20, pad - 6), name ~ " Gehäuse", PLA);
+        nm(ctx, B(ctx, id, n ~ "k", x - 17, x + 17, y - 9, y + 9, g + 20, pad - 6), name ~ " Gehaeuse", PLA);
         nm(ctx, B(ctx, id, n ~ "b1", x - 15, x - 10, y - 7, y + 7, g - 10, g + 20), name ~ " Backe", PLA_WEISS);
         nm(ctx, B(ctx, id, n ~ "b2", x + 10, x + 15, y - 7, y + 7, g - 10, g + 20), name ~ " Backe", PLA_WEISS);
     }
     else if (art == 4)     // T5 Bernoulli
     {
         nm(ctx, Cz(ctx, id, n ~ "k", x, y, g + 6, pad - 6, 6), name ~ " Schaft", PLA);
-        nm(ctx, Cz(ctx, id, n ~ "d", x, y, g, g + 6, 20), name ~ " Bernoulli-Düse", PLA_WEISS);
+        nm(ctx, Cz(ctx, id, n ~ "d", x, y, g, g + 6, 20), name ~ " Bernoulli-Duese", PLA_WEISS);
     }
     else                   // T6 Mehrfach-Sauger
     {
         nm(ctx, Cz(ctx, id, n ~ "k", x, y, g + 18, pad - 6, 6), name ~ " Schaft", PLA);
-        nm(ctx, B(ctx, id, n ~ "kr", x - 24, x + 24, y - 15, y + 15, g + 14, g + 18), name ~ " Kreuzträger", PLA);
+        nm(ctx, B(ctx, id, n ~ "kr", x - 24, x + 24, y - 15, y + 15, g + 14, g + 18), name ~ " Kreuztraeger", PLA);
         for (var p in [[-20, -11], [20, -11], [-20, 11], [20, 11]])
             nm(ctx, Kz(ctx, id, n ~ "s" ~ round(p[0] + 30) ~ round(p[1] + 30), x + p[0], y + p[1], g, g + 14, 6, 3), name ~ " Saugnapf TPU", TPU);
     }
@@ -547,10 +549,10 @@ function rutsche(ctx is Context, id is Id, n is string, x is number, yZ is numbe
     const alle = qUnion([bo, w1, w2, w3]);
     rot(ctx, id, n ~ "r", alle, vector(x, yZ + 20, zAb), vector(1, 0, 0), winkel);
     nm(ctx, alle, name, PLA);
-    nm(ctx, B(ctx, id, n ~ "s1", x - 6, x + 6, yZ + 6, yZ + 18, 0, zAb - 3), name ~ " Stütze", PLA);
+    nm(ctx, B(ctx, id, n ~ "s1", x - 6, x + 6, yZ + 6, yZ + 18, 0, zAb - 3), name ~ " Stuetze", PLA);
     const zEnd = zAb - (L - 30) * sin(winkel * degree) - 3;
     if (zEnd > 1)
-        nm(ctx, B(ctx, id, n ~ "s2", x - 6, x + 6, yZ - 130, yZ - 118, 0, zEnd), name ~ " Stütze", PLA);
+        nm(ctx, B(ctx, id, n ~ "s2", x - 6, x + 6, yZ - 130, yZ - 118, 0, zEnd), name ~ " Stuetze", PLA);
 }
 
 // =====================================================================

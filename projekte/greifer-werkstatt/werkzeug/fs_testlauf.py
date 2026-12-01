@@ -28,7 +28,7 @@ function round(x){return Math.round(x)} function abs(x){return Math.abs(x)} func
 function size(a){return a.length} function append(a,b){return a.concat([b])} function roundToPrecision(x,p){return Number(x.toFixed(p))}
 function normd(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}
 const IDS=new Set(); let errors=0, nb=0;
-function useId(i){ if(IDS.has(i)){console.log("DOPPELTE ID:",i);errors++} IDS.add(i)}
+function useId(i){ if(IDS.has(i)){console.log("DOPPELTE ID:",i);errors++} if(!/^[A-Za-z0-9_]+$/.test(i)){console.log("UNGUELTIGE ID (nur A-Z, 0-9, _):",i);errors++} IDS.add(i)}
 function fCuboid(ctx,i,d){useId(i);nb++;const a=d.corner1,b=d.corner2;for(let k=0;k<3;k++){if(Math.abs(a[k]-b[k])<1e-6||isNaN(a[k])||isNaN(b[k])){console.log("NULL-DICKE Quader",i,"Achse",k,JSON.stringify(a),JSON.stringify(b));errors++}}}
 function fCylinder(ctx,i,d){useId(i);nb++;const L=normd(d.topCenter,d.bottomCenter);if(L<1e-6||isNaN(L)||!(d.radius>0)){console.log("NULL Zylinder",i,L,d.radius);errors++}}
 function fCone(ctx,i,d){useId(i);nb++;const L=normd(d.topCenter,d.bottomCenter);if(L<1e-6||isNaN(L)){console.log("NULL Kegel",i);errors++}}

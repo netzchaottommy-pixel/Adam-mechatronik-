@@ -177,7 +177,7 @@ export const adamKupplung = defineFeature(function(context is Context, id is Id,
         const pb = cyl(context, id, "pb", vector(-15, 0, -5) * mm, vector(-15, 0, 0.01) * mm, 2.5 * mm);
         const p01 = qUnion([g, pa, pb]);
         opBoolean(context, id + "gu", { "tools" : p01, "operationType" : BooleanOperationType.UNION });
-        nameIt(context, p01, "P01 Kupplungsgehäuse", color(0.85, 0.41, 0.16));
+        nameIt(context, p01, "P01 Kupplungsgehaeuse", color(0.85, 0.41, 0.16));
 
         // ---------------- P03 Riegelschieber (Schlüsselloch) ----------------
         const r = box(context, id, "r", -rB / 2, rB / 2, -9.5 * mm + shift, 19.5 * mm + shift, rZ0, rZ0 + rT);
@@ -206,7 +206,7 @@ export const adamKupplung = defineFeature(function(context is Context, id is Id,
         const dn = cyl(context, id, "dn", vector(0 * mm, -21.3 * mm + shift, zm), vector(0 * mm, -19.29 * mm + shift, zm), 1.9 * mm);
         const p03b = qUnion([dz, dc, dn]);
         opBoolean(context, id + "du", { "tools" : p03b, "operationType" : BooleanOperationType.UNION });
-        nameIt(context, p03b, "P03b Druckstück", color(0.95, 0.94, 0.92));
+        nameIt(context, p03b, "P03b Druckstueck", color(0.95, 0.94, 0.92));
 
         // ---------------- P04 Kolbendeckel, P04b Federdeckel ----------------
         const kd = box(context, id, "kd", -gX / 2 + 2 * mm, gX / 2 - 2 * mm, gY1, gY1 + 4 * mm, zm - 7 * mm, zm + 7 * mm);
