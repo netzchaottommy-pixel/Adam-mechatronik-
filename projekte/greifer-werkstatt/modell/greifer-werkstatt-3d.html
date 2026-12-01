@@ -1,0 +1,468 @@
+<title>ADAM Greifer-Werkstatt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Werkstatt-Leitstand — 3D-Ansicht links, SPS-Bedienfeld rechts (Handy: darunter) */
+:root{
+  --bg:#12161b; --panel:#1a2027; --line:#2b333d; --fg:#e4e9ee; --muted:#8e99a6;
+  --air:#3d8fd9; --pla:#e07a2f; --ok:#3fbf6a; --warn:#f2c230;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100%}
+.viewer{position:relative;min-width:0;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);font:500 11px/1.2 var(--mono);color:var(--fg);
+  background:rgba(18,22,27,.84);border:1px solid var(--line);border-radius:3px;padding:3px 6px;white-space:nowrap}
+.lbl b{color:var(--air);font-weight:500}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8px;background:var(--muted)}
+.hint{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:10px;font:500 11px var(--mono);color:var(--muted);pointer-events:none}
+.banner{position:absolute;left:50%;top:14px;transform:translateX(-50%);font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(18,22,27,.88);border:1px solid var(--line);border-radius:4px;padding:6px 14px;white-space:nowrap;pointer-events:none}
+.banner em{font-style:normal;color:var(--warn)}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;
+  padding-block:18px 24px;padding-left:18px;padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1{font:700 30px/1 var(--display);letter-spacing:.02em;margin:0}
+h1 span{color:var(--air)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:13px;line-height:1.45}
+h2{font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 12px var(--mono);color:var(--fg);background:#232b34;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--air)}
+button:focus-visible{outline:2px solid var(--air);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--air);border-color:var(--air);color:#08121d}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;align-items:baseline}
+.step .k{font:500 11px var(--mono);color:var(--muted)}
+.step .v{font-weight:500}
+.tools{display:grid;gap:6px}
+.tool{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:4px}
+.tool .id{font:700 18px var(--display);color:var(--muted)}
+.tool .nm{font-weight:600;font-size:13px}
+.tool .ds{font-size:11.5px;color:var(--muted);line-height:1.35}
+.tool .st{font:500 10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tool.act{border-color:var(--air);background:rgba(61,143,217,.12)}
+.tool.act .id,.tool.act .st{color:var(--air)}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.q{display:flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid var(--line);border-radius:4px;min-width:0}
+.q .led{width:8px;height:8px;border-radius:50%;background:#3a2422;flex:none}
+.q.on .led{background:#ff5a3c;box-shadow:0 0 8px #ff5a3c}
+.q.in .led{background:#1f3326}
+.q.in.on .led{background:#3fdc72;box-shadow:0 0 7px #3fdc72}
+.q code{font:500 10.5px var(--mono);color:var(--muted);flex:none}
+.q span{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);color:var(--muted);font-weight:500}
+td.b{font-family:var(--mono);text-align:center}
+tr.act td{background:rgba(61,143,217,.16)}
+ul.facts{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;line-height:1.45;color:#c9d1d9}
+.legend{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:8px;vertical-align:middle}
+@media (max-width:760px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}
+  aside{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .banner{font-size:12px;top:8px}
+}
+</style>
+
+<div class="app">
+  <div class="viewer" id="viewer">
+    <canvas id="c" aria-label="3D-Modell der Greifer-Werkstatt"></canvas>
+    <div class="labels" id="labels"></div>
+    <div class="banner" id="banner">Greifer-Werkstatt</div>
+    <div class="hint">Ziehen = drehen · Scrollen/Pinch = zoomen · Rechtsklick = verschieben</div>
+  </div>
+  <aside>
+    <div>
+      <h1>ADAM <span>Greifer-Werkstatt</span></h1>
+      <p class="sub">Portal mit automatischem Greiferwechsel. Die Kamera erkennt das Teil, das Portal holt sich den passenden gedruckten Greifer aus dem Revolver und legt das Teil ab.</p>
+    </div>
+    <div>
+      <h2>Bedienung</h2>
+      <div class="row">
+        <button id="bPlay" aria-pressed="true">⏸ Pause</button>
+        <button data-speed="1" aria-pressed="true">1×</button>
+        <button data-speed="2" aria-pressed="false">2×</button>
+        <button data-speed="4" aria-pressed="false">4×</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button data-view="all" aria-pressed="true">Gesamt</button>
+        <button data-view="rev" aria-pressed="false">Revolver</button>
+        <button data-view="tool" aria-pressed="false">Greifer</button>
+        <button data-view="cam" aria-pressed="false">Kamera</button>
+        <button id="bLbl" aria-pressed="true">Beschriftung</button>
+      </div>
+    </div>
+    <div>
+      <h2>Ablauf (LOGO!-Schrittkette)</h2>
+      <div class="steps">
+        <div class="step"><span class="k">SCHRITT</span><span class="v" id="stP">–</span></div>
+        <div class="step"><span class="k">KAMERA</span><span class="v" id="stC">–</span></div>
+        <div class="step"><span class="k">GREIFER</span><span class="v" id="stT">–</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Greifer-Bibliothek · alles gedruckt</h2>
+      <div class="tools" id="tools"></div>
+    </div>
+    <div>
+      <h2>Ausgänge Q → Festo VUVG</h2>
+      <div class="io" id="qio"></div>
+    </div>
+    <div>
+      <h2>Eingänge I (LOGO! + DM16)</h2>
+      <div class="io" id="iio"></div>
+    </div>
+    <div>
+      <h2>Portal-Positionen (binär)</h2>
+      <table>
+        <thead><tr><th>Pos</th><th>X1 8 cm</th><th>X2 16 cm</th><th>Station</th></tr></thead>
+        <tbody id="posT"></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Konstruktions-Prinzipien</h2>
+      <ul class="facts">
+        <li><b>Ein Luftkanal für alle Greifer:</b> Die Schnellkupplung führt nur eine Leitung durch. Jeder Greifer setzt die Druckluft selbst um: Ejektor, Zylinder, Balg oder Bernoulli-Düse.</li>
+        <li><b>Wechsler stromlos verriegelt:</b> V4 muss bestromt werden, um zu lösen. Bei Not-Aus oder Stromausfall fällt kein Greifer herunter.</li>
+        <li><b>Greifer-Erkennung:</b> Magnet im Greifer + Reedschalter in der Kupplung melden „gekuppelt“ an I13.</li>
+        <li><b>Revolver:</b> 6 Plätze, Schrittmotor vom ESP32, Referenzschalter direkt am ESP32. Die LOGO! fährt erst ein, wenn der ESP „Platz erreicht“ meldet, und der ESP dreht nur bei „Z oben“.</li>
+        <li><b>Arbeitsteilung:</b> LOGO! = Ablauf, Endlagen, Sicherheit. ESP32-S3 = Kamera, Revolver, Teileschlitten, Signalsäule, Web-HMI. Kopplung per Modbus TCP über WLAN.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legende</h2>
+      <div class="legend">
+        <div><i style="background:var(--pla)"></i>PLA-Druckteile</div>
+        <div><i style="background:#2a2d31;border:1px solid #555"></i>TPU: Saugnäpfe, Finger, Dichtungen</div>
+        <div><i style="background:var(--air)"></i>Druckluft-Schläuche</div>
+        <div><i style="background:#9aa3ad"></i>Festo VAVE-Kabel → LOGO!</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const viewer=document.getElementById('viewer');
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x161b21);scene.fog=new THREE.Fog(0x161b21,150,280);
+const camera=new THREE.PerspectiveCamera(40,1,.5,600);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=10;controls.maxDistance=190;
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a3038,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.95);sun.position.set(35,70,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:180});sun.shadow.bias=-.0005;scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9fb8ff,.25);fill.position.set(-40,25,-30);scene.add(fill);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1},o));
+const mAlu=M(0xc4c9cf,{metalness:.55,roughness:.38}),mAluD=M(0x7d858e,{metalness:.5,roughness:.45}),mPlate=M(0xa7aeb5,{metalness:.35,roughness:.6});
+const mRod=M(0xf2f2f2,{metalness:.9,roughness:.15}),mCyl=M(0xd5d9dd,{metalness:.45,roughness:.3}),mCap=M(0x5b6670,{metalness:.4,roughness:.4});
+const mPLA=M(0xe07a2f,{roughness:.6}),mPLA2=M(0xf0f0ec,{roughness:.6}),mTPU=M(0x2a2d31,{roughness:.85}),mValve=M(0x4c5865,{roughness:.5,metalness:.2});
+const mLogo=M(0x9aa6b2,{roughness:.6}),mDark=M(0x2a2f35,{roughness:.7}),mAir=M(0x3d8fd9,{roughness:.45}),mCable=M(0x9aa3ad,{roughness:.7}),mPCB=M(0x101418,{roughness:.5});
+
+function add(m,p){m.castShadow=true;m.receiveShadow=true;(p||scene).add(m);return m}
+function box(w,h,d,mat,x,y,z,p){const m=add(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat),p);m.position.set(x,y,z);return m}
+function cylM(rt,rb,h,mat,x,y,z,p,seg){const m=add(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||24),mat),p);m.position.set(x,y,z);return m}
+function axisCyl(r,mat,axis,p){const g=new THREE.CylinderGeometry(r,r,1,20);g.translate(0,.5,0);const m=add(new THREE.Mesh(g,mat),p);
+  if(axis==='x')m.rotation.z=-Math.PI/2;else if(axis==='z')m.rotation.x=Math.PI/2;else if(axis==='-y')m.rotation.x=Math.PI;return m}
+function pneuBody(r,len,axis,x,y,z,p){const b=axisCyl(r,mCyl,axis,p);b.scale.y=len;b.position.set(x,y,z);
+  const dir=axis==='z'?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0);
+  [0,len-.6].forEach(o=>{const c=axisCyl(r*1.12,mCap,axis,p);c.scale.y=.6;c.position.copy(b.position).addScaledVector(dir,o)});
+  const side=axis==='z'?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);
+  [.9,len-.9].forEach(o=>{const s=box(.35,.35,.35,mDark,0,0,0,p);s.position.copy(b.position).addScaledVector(dir,o).addScaledVector(side,r+.1)});
+  return b}
+function hose(pts,mat,r){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(c,64,r||.17,8),mat||mAir);m.castShadow=true;scene.add(m);return m}
+
+// ---------- Tisch ----------
+box(62,1.6,72,mPlate,-1,-.8,-8);
+const grid=new THREE.GridHelper(72,36,0x8f979f,0x8f979f);grid.material.opacity=.22;grid.material.transparent=true;grid.position.set(-1,.01,-8);grid.scale.x=62/72;scene.add(grid);
+[[-30.5,-42.5],[28.5,-42.5],[-30.5,26.5],[28.5,26.5]].forEach(([x,z])=>box(3,30,3,mAluD,x,-16.6,z));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x1c2229,{roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-31.6;floor.receiveShadow=true;scene.add(floor);
+
+// ---------- Portal (binär) ----------
+const PX=0;
+[-40,22].forEach(z=>{box(2,34,2,mAluD,PX,17,z);box(5,.5,5,mAluD,PX,.25,z)});
+box(2.2,1.8,64,mAlu,PX,34.4,-9);box(.8,.4,62,mRod,PX,33.3,-9);
+pneuBody(.75,7,'z',PX,31.4,-38);box(1.6,2.8,1.4,mAluD,PX,32.4,-38.6);
+const x1Rod=axisCyl(.24,mRod,'z');x1Rod.position.set(PX,31.4,-31);
+const sled1=new THREE.Group();scene.add(sled1);
+box(2.6,2.8,1.6,mAluD,PX,32,0,sled1);pneuBody(.68,14,'z',PX,31.4,.8,sled1);
+const x2Rod=axisCyl(.22,mRod,'z');
+const sled2=new THREE.Group();scene.add(sled2);
+box(2.6,2.8,2,mAluD,PX,32,0,sled2);pneuBody(.9,7.5,'y',PX,23.5,0,sled2);
+const zRod=axisCyl(.28,mRod,'-y');sled2.add(zRod);zRod.position.set(PX,23.5,0);
+const swivel=box(2.4,1.4,2.4,mAluD,PX,0,0,sled2);
+const swCyl=axisCyl(.35,mCyl,'x',sled2);swCyl.scale.y=2.6;
+const head=new THREE.Group();sled2.add(head);
+cylM(1.4,1.4,.6,mPLA,0,.3,0,head);
+const lockLed=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),M(0x40ff70,{emissive:0x40ff70,emissiveIntensity:1}));lockLed.position.set(1.3,1.2,0);sled2.add(lockLed);
+
+// ---------- Greifer ----------
+const TOOLS=[
+  {id:'T1',nm:'Vakuum-Sauger',ds:'Venturi-Ejektor im Greifer, TPU-Saugnapf',part:'Blechplatte'},
+  {id:'T2',nm:'Fin-Ray-Finger',ds:'TPU-Finger schmiegen sich an, Mini-Zylinder',part:'Apfel'},
+  {id:'T3',nm:'Soft-Greifer',ds:'3 PneuNet-Finger aus TPU krümmen sich',part:'Ei'},
+  {id:'T4',nm:'Parallelgreifer',ds:'Keilhaken-Getriebe, 2 Backen',part:'Holzklotz'},
+  {id:'T5',nm:'Bernoulli-Greifer',ds:'Luftpolster, greift berührungslos',part:'Folie'},
+  {id:'T6',nm:'Mehrfach-Sauger',ds:'4 Saugnäpfe, ein Ejektor',part:'Gehäusedeckel'}
+];
+function flange(g){cylM(1.3,1.3,.5,mPLA,0,-.25,0,g);cylM(.5,.5,.4,mRod,0,.1,0,g)}
+function makeTool(i){
+  const g=new THREE.Group();scene.add(g);flange(g);const u=g.userData;u.g=0;u.i=i;
+  if(i===0){cylM(.65,.65,3.1,mPLA,0,-2.05,0,g);box(.8,1.2,.8,M(0x6f7b87,{metalness:.4}),.9,-1.6,0,g);cylM(.4,1.15,1.4,mTPU,0,-4.3,0,g)}
+  if(i===1){box(2.8,1.2,1.3,mPLA,0,-1.1,0,g);cylM(.45,.45,1.2,mCyl,0,-.9,0,g);
+    u.f=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*1.15,-1.7,0);g.add(p);
+      const geo=new THREE.BufferGeometry();const v=new Float32Array([0,0,-.6, -s*.15,-3.3,-.6, s*.8,0,-.6, 0,0,.6, -s*.15,-3.3,.6, s*.8,0,.6]);
+      geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.setIndex([0,1,2,3,5,4,0,3,4,0,4,1,1,4,5,1,5,2,2,5,3,2,3,0]);geo.computeVertexNormals();
+      const m=add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x2a2d31,roughness:.85,side:THREE.DoubleSide})),p);p.userData.s=s;return p})}
+  if(i===2){cylM(1,1.1,1.4,mPLA2,0,-1.2,0,g);
+    u.f=[0,1,2].map(k=>{const a=k/3*Math.PI*2;const p=new THREE.Group();p.position.set(Math.cos(a)*.95,-1.9,Math.sin(a)*.95);p.rotation.y=-a;g.add(p);
+      for(let s=0;s<5;s++)box(.55,.5,.75,mTPU,0,-.35-s*.58,0,p);box(.2,2.9,.6,mTPU,-.32,-1.5,0,p);return p})}
+  if(i===3){box(3,1.4,1.4,mPLA,0,-1.2,0,g);box(3.2,.3,.6,mRod,0,-2.05,0,g);
+    u.f=[-1,1].map(s=>{const j=box(.45,2.8,1.1,mPLA2,s*1.4,-3.6,0,g);j.userData.s=s;return j})}
+  if(i===4){cylM(.5,.5,3,mPLA,0,-2,0,g);cylM(1.9,1.7,.6,mPLA2,0,-4.7,0,g);cylM(.5,.5,.05,mDark,0,-5.02,0,g)}
+  if(i===5){cylM(.5,.5,2.8,mPLA,0,-1.9,0,g);box(4.6,.4,.6,mPLA,0,-3.4,0,g);box(.6,.4,2.8,mPLA,0,-3.4,0,g);box(4.6,.4,.5,mPLA,0,-3.4,1.2,g);box(4.6,.4,.5,mPLA,0,-3.4,-1.2,g);
+    [[-2,-1.2],[2,-1.2],[-2,1.2],[2,1.2]].forEach(([x,z])=>{cylM(.15,.15,.8,mRod,x,-4,z,g);cylM(.3,.6,.6,mTPU,x,-4.7,z,g)})}
+  return g}
+function setGrip(t){const u=t.userData;const g=u.g;
+  if(u.i===1)u.f.forEach(p=>p.rotation.z=p.userData.s*(.22-.42*g));
+  if(u.i===2)u.f.forEach(p=>p.rotation.z=.38-.75*g);
+  if(u.i===3)u.f.forEach(j=>j.position.x=j.userData.s*(1.4-.55*g))}
+const tools=TOOLS.map((_,i)=>makeTool(i));
+
+// ---------- Revolver ----------
+const REV={x:8,z:12,R:8,y:14};
+const revG=new THREE.Group();revG.position.set(REV.x,0,REV.z);scene.add(revG);
+box(4,3,4,mDark,REV.x,1.5,REV.z);
+cylM(.9,.9,10,mAlu,REV.x,8,REV.z);
+cylM(2.6,2.6,1.2,mPLA,0,13.2,0,revG);
+for(let k=0;k<6;k++){const a=Math.PI+k*Math.PI/3;
+  const arm=box(REV.R-2.6,.5,1,mPLA,0,13.25,0,revG);const mid=(REV.R+2.6-1.3)/2;arm.position.set(Math.cos(a)*mid,13.25,Math.sin(a)*mid);arm.rotation.y=-a;
+  [-1,1].forEach(s=>{const pr=box(1.6,.5,.6,mPLA,0,13.25,0,revG);const t=a+Math.PI/2;pr.position.set(Math.cos(a)*REV.R+Math.cos(t)*s*1.05,13.25,Math.sin(a)*REV.R+Math.sin(t)*s*1.05);pr.rotation.y=-a});
+  const tag=box(.8,.3,.8,M(0xffffff,{emissive:0xffffff,emissiveIntensity:.15}),0,13.6,0,revG);tag.position.set(Math.cos(a)*(REV.R-2.8),13.6,Math.sin(a)*(REV.R-2.8))}
+
+// ---------- Teileschlitten + Kamera ----------
+const TR={z:-12};
+[TR.z-1.6,TR.z+1.6].forEach(z=>box(22,.6,.6,mAlu,-7.5,6.0,z));
+[[-17,1],[2,1]].forEach(([x])=>[TR.z-1.6,TR.z+1.6].forEach(z=>box(.8,5.7,.8,mAluD,x,2.85,z)));
+const tray={x:-16};
+const trayM=box(4.4,.3,4.4,mPLA,-16,6.45,TR.z);
+const servo=box(1.2,2.2,2.4,M(0x2f5fd0),-18.4,6.8,TR.z);
+box(1.4,17,1.4,mPLA,-14,8.5,-18);box(1.2,1.2,6.5,mPLA,-14,16.4,-15.2);box(6,1.2,1.2,mPLA,-11,16.4,TR.z);
+box(2.6,.25,5.4,mPCB,-8,15.65,TR.z);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.1,.18,8,24),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0}));ring.rotation.x=Math.PI/2;ring.position.set(-8,15.4,TR.z+1.4);scene.add(ring);
+const flash=new THREE.SpotLight(0xffffff,0,22,.5,.6);flash.position.set(-8,15.3,TR.z);flash.target.position.set(-8,6,TR.z);scene.add(flash,flash.target);
+
+// ---------- Ablagen ----------
+const BOX={1:{z:-4,nm:'Ablage robust'},2:{z:4,nm:'Ablage empfindlich'}};
+Object.values(BOX).forEach((b,k)=>{const y=5.5;
+  box(.8,y,.8,mAluD,0,y/2,b.z);box(7,.3,7,k?M(0x3a3f46):mPLA,0,y+.15,b.z);
+  [[3.4,0,.3,7],[-3.4,0,.3,7],[0,3.4,7,.3],[0,-3.4,7,.3]].forEach(([x,z,w,d])=>box(w,2.2,d,mPLA,x,y+1.1,b.z+z));
+  if(k){for(let i=0;i<4;i++)for(let j=0;j<4;j++)box(1.4,.5,1.4,mTPU,-2.4+i*1.6,y+.55,b.z-2.4+j*1.6)}
+  b.floor=k?6.3:5.8;b.items=[]});
+
+// ---------- Ventilinsel, SPS, Signalsäule ----------
+const VX0=-9,VZ=-33;
+box(10.5,1,4,mAlu,VX0+4,.5,VZ);
+const vLeds=[];
+for(let i=0;i<6;i++){const x=VX0+i*1.6;box(1.4,2.6,3.6,mValve,x,2.3,VZ);box(1.4,.9,1.4,mDark,x,3.9,VZ+1.1);
+  const l=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),M(0xff4a30,{emissive:0xff4a30,emissiveIntensity:0}));l.position.set(x,4.45,VZ+1.3);scene.add(l);vLeds.push(l)}
+box(2,5,2,mAluD,VX0-3.2,2.5,VZ);const gauge=axisCyl(1.1,M(0xf4f4f4,{roughness:.3}),'z');gauge.scale.y=.4;gauge.position.set(VX0-3.2,4.2,VZ+1);
+for(let i=0;i<6;i++){const x=VX0+i*1.6;hose([[x,3.4,VZ-1.9],[x,1,VZ-4],[PX-1.2+i*.12,.6,-38.5],[PX-1.2+i*.12,33,-39],[PX-.8+i*.3,35.5,-34]],mAir,.14)}
+hose([[VX0-3.2,5,VZ],[VX0-3.2,6.5,VZ+2],[VX0-6,.5,VZ+4],[-31,.4,VZ+6]],mAir,.22);
+box(20,11,.4,mDark,-20,5.5,-41);box(19,.8,.6,mAlu,-20,6,-40.5);
+function plc(w,x){const g=new THREE.Group();g.position.set(x,6,-38.5);scene.add(g);box(w,9,3.6,mLogo,0,0,0,g);
+  for(let i=0;i<Math.floor(w/.9);i++){box(.4,.3,.4,mRod,-w/2+.6+i*.9,4.6,-.6,g);box(.4,.3,.4,mRod,-w/2+.6+i*.9,-4.6,-.6,g)}return g}
+const logo=plc(7.2,-25);plc(7.2,-17.2);const psu=box(5,9,3.2,M(0xd0d4d8,{metalness:.3}),-10.6,6,-38.7);
+const lc=document.createElement('canvas');lc.width=160;lc.height=110;const lx=lc.getContext('2d');const lcdTex=new THREE.CanvasTexture(lc);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.5),new THREE.MeshBasicMaterial({map:lcdTex}));scr.position.set(-1.2,1,1.81);logo.add(scr);
+[[1.9,1.6],[1.9,.4],[1.3,1],[2.5,1]].forEach(([x,y])=>box(.5,.5,.2,M(0xb8c2cc),x,y,1.85,logo));
+function drawLCD(a,b){lx.fillStyle='#9fb39a';lx.fillRect(0,0,160,110);lx.fillStyle='#1f2a1e';lx.font='bold 20px monospace';lx.fillText('ADAM AUTO',8,26);
+  lx.font='16px monospace';lx.fillText(a.slice(0,15),8,58);lx.fillText(b.slice(0,15),8,86);lcdTex.needsUpdate=true}
+for(let i=0;i<6;i++)hose([[VX0+i*1.6,4.3,VZ+1.8],[VX0+i*1.6,4.6,VZ+3.5],[-14+i*.3,1,-35],[-25.5+i*.25,1.3,-36.5]],mCable,.11);
+const ST={x:22,z:-38};box(3,.6,3,mDark,ST.x,.3,ST.z);const pole=axisCyl(.35,mAlu,'y');pole.scale.y=11;pole.position.set(ST.x,.6,ST.z);
+const lamps={};[['green',0x2fd36a,12.3],['yellow',0xffc21a,13.8],['red',0xff3a2a,15.3]].forEach(([k,c,y])=>{const m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.05,transparent:true,opacity:.9,roughness:.3});
+  const l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,1.4,24),m);l.position.set(ST.x,y,ST.z);scene.add(l);lamps[k]=m});
+cylM(1.1,1.1,.8,mDark,ST.x,16.4,ST.z);
+
+// ---------- Teile ----------
+const PARTS=[
+  {nm:'Blechplatte',tool:0,h:.4,dest:1,swv:1,inset:0,mk:()=>new THREE.Mesh(new THREE.BoxGeometry(3.4,.4,2.4),M(0xb0b8c0,{metalness:.7,roughness:.3}))},
+  {nm:'Apfel',tool:1,h:2.4,dest:2,swv:0,inset:1.7,mk:()=>new THREE.Mesh(new THREE.SphereGeometry(1.2,24,16),M(0xc8302a,{roughness:.4}))},
+  {nm:'Ei',tool:2,h:2.6,dest:2,swv:0,inset:1.9,mk:()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),M(0xf3ead8,{roughness:.6}));m.scale.set(.95,1.3,.95);return m}},
+  {nm:'Holzklotz',tool:3,h:1.6,dest:1,swv:0,inset:1.1,mk:()=>new THREE.Mesh(new THREE.BoxGeometry(1.7,1.6,1.7),M(0xc89a5c,{roughness:.8}))},
+  {nm:'Folie',tool:4,h:.06,dest:2,swv:0,inset:-.3,mk:()=>new THREE.Mesh(new THREE.BoxGeometry(3.2,.06,3.2),new THREE.MeshStandardMaterial({color:0x8fd3ff,transparent:true,opacity:.6,roughness:.2}))},
+  {nm:'Gehäusedeckel',tool:5,h:.5,dest:1,swv:1,inset:0,mk:()=>new THREE.Mesh(new THREE.BoxGeometry(5,.5,3.2),M(0x2b4f8a,{roughness:.5}))}
+];
+
+// ---------- Zustand + Aufgaben ----------
+const S={x1:0,x2:0,z:0,sw:0,rev:0,flash:0,warn:0};
+const Q=[0,0,0,0,0,0,0];
+let running=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1;
+let cur=0,toolSlot=[-1,1,2,3,4,5],part=null,carried=null,changing=false,partOnTray=false;
+const tasks=[];const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const lin=k=>k;
+function tween(o,key,to,dur,e){return new Promise(res=>{const from=o[key];let t=0;tasks.push(dt=>{t+=dt;const k=Math.min(1,t/dur);o[key]=from+(to-from)*(e||ease)(k);if(k>=1){res();return true}})})}
+const wait=d=>tween({a:0},'a',1,d);
+const stP=document.getElementById('stP'),stC=document.getElementById('stC'),stT=document.getElementById('stT'),banner=document.getElementById('banner');
+let stepTxt='';
+function step(n,t){stepTxt=`S${n} ${t}`;stP.textContent=stepTxt;drawLCD(`S${n}`,t)}
+function bannerTxt(h){banner.innerHTML=h}
+drawLCD('S0','Grundstellung');
+
+async function moveTo(pos){Q[1]=pos&1;Q[2]=pos>>1;hilitePos(pos);await Promise.all([tween(S,'x1',pos&1,.9),tween(S,'x2',pos>>1,1.1)])}
+async function revTo(slot){let target=slot*Math.PI/3;while(target-S.rev>Math.PI)target-=2*Math.PI;while(S.rev-target>Math.PI)target+=2*Math.PI;
+  await tween(S,'rev',target,.35+Math.abs(target-S.rev)*.45)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+async function feedPart(def){
+  const carrierTop=9+def.inset-def.h;const ch=carrierTop-6.6;
+  const car=add(new THREE.Mesh(new THREE.BoxGeometry(2.6,ch,2.6),mPLA2));
+  const m=add(def.mk());const p={def,m,car,ch};part=p;partOnTray=true;
+  tray.x=-16;
+  await tween(tray,'x',-8,1.2);
+  return p}
+
+async function main(){
+  let queue=[];
+  while(true){
+    if(!queue.length)queue=shuffle([0,1,2,3,4,5]).filter((v,i,a)=>!(i===0&&v===cur)).concat([]);
+    const def=PARTS[queue.shift()];
+    step(1,'Teil anfordern (ESP: Schlitten)');bannerTxt('Neues Teil kommt');stC.textContent='–';
+    const p=await feedPart(def);
+    step(2,'Kamera: Teil erkennen');S.flash=1;tween(S,'flash',0,.7);await wait(.8);
+    const need=def.tool;
+    stC.textContent=`${def.nm} → ${TOOLS[need].id} ${TOOLS[need].nm}`;
+    bannerTxt(`${def.nm} erkannt → <em>${TOOLS[need].nm}</em>`);
+    tween(tray,'x',0,1);
+    if(need!==cur){
+      changing=true;S.warn=1;
+      step(3,'Greiferwechsel: zum Revolver (Pos 3)');await Promise.all([moveTo(3),revTo(cur)]);
+      step(4,`${TOOLS[cur].id} ablegen: Z senken`);Q[3]=1;await tween(S,'z',1,.6);
+      step(5,'Wechsler lösen (Q4)');Q[4]=1;await wait(.35);toolSlot[cur]=cur;
+      step(6,'Z heben ohne Greifer');Q[3]=0;await tween(S,'z',0,.55);
+      step(7,`Revolver → ${TOOLS[need].id} (ESP)`);await revTo(need);
+      step(8,`${TOOLS[need].id} aufnehmen: Z senken`);Q[3]=1;await tween(S,'z',1,.6);
+      toolSlot[need]=-1;cur=need;
+      step(9,'Wechsler verriegeln (Q4 aus), I13 prüfen');Q[4]=0;await wait(.4);
+      step(10,'Z heben');Q[3]=0;await tween(S,'z',0,.55);
+      changing=false;S.warn=0;
+    }
+    stT.textContent=`${TOOLS[cur].id} ${TOOLS[cur].nm}`;markTools();
+    step(11,'Zum Teileplatz (Pos 0)');await moveTo(0);
+    step(12,'Z senken');Q[3]=1;await tween(S,'z',1,.6);
+    step(13,cur===0||cur===5?'Greifen (Q5), Vakuum prüfen I14':'Greifen (Q5)');Q[5]=1;await tween(tools[cur].userData,'g',1,.45);
+    partOnTray=false;carried=p;scene.remove(p.car);tray.x=0;
+    step(14,'Z heben');Q[3]=0;await tween(S,'z',0,.55);
+    tween(tray,'x',-16,1.4);
+    const dest=def.dest;
+    if(def.swv){step(15,'Schwenken 90° (Q6)');Q[6]=1;await tween(S,'sw',1,.6)}
+    step(16,`Zu ${BOX[dest].nm} (Pos ${dest})`);bannerTxt(`${def.nm} → ${BOX[dest].nm}`);await moveTo(dest);
+    step(17,'Z senken, ablegen');Q[3]=1;await tween(S,'z',1,.6);
+    Q[5]=0;tween(tools[cur].userData,'g',0,.4);
+    carried=null;const b=BOX[dest];
+    if(b.items.length>=4){b.items.forEach(o=>tween(o.m.position,'y',o.m.position.y+12,.4).then(()=>scene.remove(o.m)));b.items=[]}
+    const stackY=b.floor+b.items.reduce((s,o)=>s+o.def.h,0)+def.h/2;
+    await tween(p.m.position,'y',stackY,def.tool===4?.7:.25);
+    b.items.push(p);
+    step(18,'Z heben');Q[3]=0;await tween(S,'z',0,.55);
+    if(def.swv){Q[6]=0;tween(S,'sw',0,.5)}
+    await wait(.3);
+  }
+}
+
+// ---------- UI ----------
+const toolsEl=document.getElementById('tools');const toolRows=TOOLS.map((t,i)=>{const d=document.createElement('div');d.className='tool';
+  d.innerHTML=`<span class="id">${t.id}</span><div style="min-width:0"><div class="nm">${t.nm}</div><div class="ds">${t.ds} · für ${t.part}</div></div><span class="st"></span>`;toolsEl.append(d);return d});
+function markTools(){toolRows.forEach((r,i)=>{r.classList.toggle('act',i===cur);r.querySelector('.st').textContent=i===cur?'aktiv':'Revolver'})}
+markTools();stT.textContent=`${TOOLS[cur].id} ${TOOLS[cur].nm}`;
+const QN=['','V1 Portal X1','V2 Portal X2','V3 Z senken','V4 Wechsler lösen','V5 Greifen','V6 Schwenken'];
+const qio=document.getElementById('qio');const qEls=[];
+for(let i=1;i<=6;i++){const d=document.createElement('div');d.className='q';d.innerHTML=`<i class="led"></i><code>Q${i}</code><span>${QN[i]}</span>`;qio.append(d);qEls[i]=d}
+const IN=[['Start',()=>0],['Stopp (Öffner)',()=>1],['Quittieren',()=>0],['Auto/Hand',()=>1],
+  ['X1 hinten',()=>S.x1<.03],['X1 vorn',()=>S.x1>.97],['X2 hinten',()=>S.x2<.03],['X2 vorn',()=>S.x2>.97],
+  ['Z oben',()=>S.z<.03],['Z unten',()=>S.z>.97],['Schwenk 0°',()=>S.sw<.03],['Schwenk 90°',()=>S.sw>.97],
+  ['Greifer gekuppelt',()=>!changing||Q[4]===0&&S.z>.97],['Vakuum OK',()=>Q[5]&&(cur===0||cur===5)],['Not-Aus OK',()=>1],['Teil da',()=>partOnTray&&tray.x>-.2]];
+const iio=document.getElementById('iio');const iEls=IN.map(([n],i)=>{const d=document.createElement('div');d.className='q in';d.innerHTML=`<i class="led"></i><code>I${i+1}</code><span>${n}</span>`;iio.append(d);return d});
+const posT=document.getElementById('posT');const PN=['Teileplatz + Kamera','Ablage robust','Ablage empfindlich','Greifer-Revolver'];
+const posRows=PN.map((n,p)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${p}</td><td class="b">${p&1}</td><td class="b">${p>>1}</td><td>${n}</td>`;posT.append(tr);return tr});
+function hilitePos(p){posRows.forEach((r,i)=>r.classList.toggle('act',i===p))}hilitePos(0);
+const bPlay=document.getElementById('bPlay');
+function setRun(r){running=r;bPlay.textContent=r?'⏸ Pause':'▶ Start';bPlay.setAttribute('aria-pressed',String(r))}
+bPlay.onclick=()=>setRun(!running);setRun(running);
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+const VIEWS={all:[[58,50,62],[0,10,-9]],rev:[[30,26,34],[4,12,10]],tool:[[24,22,-30],[0,13,-8]],cam:[[-28,22,4],[-9,9,-12]]};
+let camAnim=null;
+function goView(k){const [p,t]=VIEWS[k];camAnim={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),k:0};
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===k)))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>goView(b.dataset.view));
+camera.position.set(...VIEWS.all[0]);controls.target.set(...VIEWS.all[1]);
+const labelsEl=document.getElementById('labels');
+const LBL=[
+  ['Portal X1 <b>V1</b>',[PX,37,-35]],['Portal X2 <b>V2</b>',()=>[PX,37,sled1.position.z+8]],['Z · Wechsler · Schwenk <b>V3 V4 V6</b>',()=>[PX,27,sled2.position.z]],
+  ['Greifer-Revolver (ESP-Schrittmotor)',[REV.x+3,20,REV.z+5]],['Teileschlitten (Servo)',[-17,8.5,TR.z+2]],['ESP32-S3 Kamera',[-8,18.4,TR.z]],
+  ['Ablage robust',[0,9.5,-4]],['Ablage empfindlich',[0,9.5,4]],['Ventilinsel 6× VUVG',[VX0+4,5.6,VZ]],['LOGO! + DM16',[-21,11.6,-38.5]],['Signalsäule',[ST.x,17.6,ST.z]]
+].map(([t,pos])=>{const d=document.createElement('div');d.className='lbl';d.innerHTML=t;labelsEl.append(d);return {d,pos}});
+let showLbl=viewer.clientWidth>600;const bLbl=document.getElementById('bLbl');
+function setLbl(v){showLbl=v;labelsEl.hidden=!v;bLbl.setAttribute('aria-pressed',String(v))}bLbl.onclick=()=>setLbl(!showLbl);setLbl(showLbl);
+const tv=new THREE.Vector3(),tq=new THREE.Vector3();
+
+// ---------- Szene aktualisieren ----------
+let tAll=0;
+function apply(dt){
+  const z1=-28+8*S.x1,z2=z1+16+16*S.x2,tipY=20-6*S.z,swA=S.sw*Math.PI/2;
+  x1Rod.scale.y=Math.max(.01,z1-.8+31);sled1.position.z=z1;
+  x2Rod.position.set(PX,31.4,z1+14.8);x2Rod.scale.y=Math.max(.01,z2-1-(z1+14.8));
+  sled2.position.z=z2;
+  zRod.scale.y=Math.max(.01,23.5-(tipY+2));swivel.position.y=tipY+1.3;swCyl.position.set(PX-1.3,tipY+1.3,1.3);
+  head.position.set(PX,tipY,0);head.rotation.y=swA;
+  lockLed.position.y=tipY+1.3;lockLed.material.emissiveIntensity=Q[4]?0:1.4;lockLed.material.color.setHex(Q[4]?0x553322:0x40ff70);
+  revG.rotation.y=S.rev;
+  tools.forEach((t,i)=>{
+    if(toolSlot[i]>=0){const a=Math.PI+i*Math.PI/3-S.rev;t.position.set(REV.x+Math.cos(a)*REV.R,REV.y,REV.z+Math.sin(a)*REV.R);t.rotation.y=S.rev-i*Math.PI/3}
+    else{t.position.set(PX,tipY,z2);t.rotation.y=swA}
+    setGrip(t)});
+  trayM.position.x=tray.x;
+  if(part&&partOnTray){part.car.position.set(tray.x,6.6+part.ch/2,TR.z);part.m.position.set(tray.x,6.6+part.ch+part.def.h/2,TR.z);part.m.rotation.y=0}
+  if(carried){const d=carried.def;const off=-5-d.h/2+d.inset;const wob=d.tool===4?Math.sin(tAll*9)*.06:0;
+    carried.m.position.set(PX,tipY+off+wob,z2);carried.m.rotation.y=swA;if(d.tool===4)carried.m.rotation.z=Math.sin(tAll*7)*.04}
+  ring.material.emissiveIntensity=S.flash*3;flash.intensity=S.flash*4;
+  vLeds.forEach((l,i)=>l.material.emissiveIntensity=Q[i+1]?2.2:0);
+  for(let i=1;i<=6;i++)qEls[i].classList.toggle('on',!!Q[i]);
+  IN.forEach(([,f],i)=>iEls[i].classList.toggle('on',!!f()));
+  const blink=Math.floor(tAll*4)%2;
+  lamps.green.emissiveIntensity=running&&!changing?1.6:.04;
+  lamps.yellow.emissiveIntensity=!running?1.6:(changing&&blink?1.6:.04);
+  lamps.red.emissiveIntensity=.04;
+}
+function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(viewer);resize();
+const clock=new THREE.Clock();
+function frame(){
+  const raw=Math.min(clock.getDelta(),.05);const dt=running?raw*speed:0;tAll+=raw;
+  for(const t of tasks.slice()){if(t(dt))tasks.splice(tasks.indexOf(t),1)}
+  apply(dt);
+  if(camAnim){camAnim.k=Math.min(1,camAnim.k+raw*1.4);const e=ease(camAnim.k);camera.position.lerpVectors(camAnim.p0,camAnim.p1,e);controls.target.lerpVectors(camAnim.t0,camAnim.t1,e);if(camAnim.k>=1)camAnim=null}
+  controls.update();renderer.render(scene,camera);
+  if(showLbl){const w=viewer.clientWidth,h=viewer.clientHeight;
+    LBL.forEach(({d,pos})=>{tv.set(...(typeof pos==='function'?pos():pos)).project(camera);if(tv.z>1){d.hidden=true;return}d.hidden=false;d.style.left=((tv.x+1)/2*w)+'px';d.style.top=((1-tv.y)/2*h-8)+'px'})}
+  requestAnimationFrame(frame);
+}
+apply(0);frame();main();
+})();
+</script>
