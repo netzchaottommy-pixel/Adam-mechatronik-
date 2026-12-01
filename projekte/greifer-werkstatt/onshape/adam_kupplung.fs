@@ -17,19 +17,19 @@ annotation { "Feature Type Name" : "ADAM Schnellkupplung", "Feature Type Descrip
 export const adamKupplung = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        annotation { "Group Name" : "⚠ Offen – bitte einstellen (Bestand / Drucker)", "Collapsed By Default" : false }
+        annotation { "Group Name" : "! Offen - bitte einstellen (Bestand / Drucker)", "Collapsed By Default" : false }
         {
             annotation { "Name" : "Druckspiel pro Seite" }
             isLength(definition.sp, { (millimeter) : [0, 0.2, 1] } as LengthBoundSpec);
-            annotation { "Name" : "O-Ring Stirn: Innen-Ø" }
+            annotation { "Name" : "O-Ring Stirn: Innen-D" }
             isLength(definition.orStirnD, { (millimeter) : [2, 6, 20] } as LengthBoundSpec);
             annotation { "Name" : "O-Ring Stirn: Schnur" }
             isLength(definition.orStirnS, { (millimeter) : [0.5, 1.5, 4] } as LengthBoundSpec);
-            annotation { "Name" : "O-Ring Kolben: Innen-Ø" }
+            annotation { "Name" : "O-Ring Kolben: Innen-D" }
             isLength(definition.orKolbD, { (millimeter) : [2, 7, 20] } as LengthBoundSpec);
             annotation { "Name" : "O-Ring Kolben: Schnur" }
             isLength(definition.orKolbS, { (millimeter) : [0.5, 1.5, 4] } as LengthBoundSpec);
-            annotation { "Name" : "Federtasche Ø (Feder-Ø + Spiel)" }
+            annotation { "Name" : "Federtasche D (Feder-D + Spiel)" }
             isLength(definition.federTasche, { (millimeter) : [3, 7, 12] } as LengthBoundSpec);
             annotation { "Name" : "Bohrung Einschmelzmutter M3" }
             isLength(definition.einsM3, { (millimeter) : [3, 4.2, 6] } as LengthBoundSpec);
@@ -38,30 +38,30 @@ export const adamKupplung = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Group Name" : "Zapfen und Riegel", "Collapsed By Default" : true }
         {
-            annotation { "Name" : "Zapfen Ø" }
+            annotation { "Name" : "Zapfen D" }
             isLength(definition.zapfD, { (millimeter) : [8, 14, 30] } as LengthBoundSpec);
-            annotation { "Name" : "Zapfen Höhe" }
+            annotation { "Name" : "Zapfen Hoehe" }
             isLength(definition.zapfH, { (millimeter) : [8, 12, 30] } as LengthBoundSpec);
-            annotation { "Name" : "Zentrierkegel Ø unten" }
+            annotation { "Name" : "Zentrierkegel D unten" }
             isLength(definition.kegelD, { (millimeter) : [10, 20, 40] } as LengthBoundSpec);
-            annotation { "Name" : "Riegelnut Kern-Ø" }
+            annotation { "Name" : "Riegelnut Kern-D" }
             isLength(definition.nutKern, { (millimeter) : [5, 10, 25] } as LengthBoundSpec);
             annotation { "Name" : "Riegeldicke" }
             isLength(definition.riegelT, { (millimeter) : [1.5, 3, 6] } as LengthBoundSpec);
             annotation { "Name" : "Entriegelungsweg" }
             isLength(definition.hub, { (millimeter) : [3, 6.5, 15] } as LengthBoundSpec);
-            annotation { "Name" : "Kolben Ø" }
+            annotation { "Name" : "Kolben D" }
             isLength(definition.kolbD, { (millimeter) : [6, 10, 20] } as LengthBoundSpec);
         }
         annotation { "Group Name" : "Greiferflansch P05", "Collapsed By Default" : true }
         {
-            annotation { "Name" : "Flansch Ø" }
+            annotation { "Name" : "Flansch D" }
             isLength(definition.flD, { (millimeter) : [25, 40, 80] } as LengthBoundSpec);
             annotation { "Name" : "Flansch Dicke" }
             isLength(definition.flH, { (millimeter) : [4, 8, 20] } as LengthBoundSpec);
-            annotation { "Name" : "Hals Länge (> Z-Hub + Gabel)" }
+            annotation { "Name" : "Hals Laenge (> Z-Hub + Gabel)" }
             isLength(definition.halsL, { (millimeter) : [20, 65, 150] } as LengthBoundSpec);
-            annotation { "Name" : "Hals Schlüsselweite" }
+            annotation { "Name" : "Hals Schluesselweite" }
             isLength(definition.halsSW, { (millimeter) : [6, 12, 30] } as LengthBoundSpec);
         }
         annotation { "Name" : "Explosionsansicht (Teile auseinander)" }

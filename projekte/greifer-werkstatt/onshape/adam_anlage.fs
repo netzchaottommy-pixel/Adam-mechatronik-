@@ -21,13 +21,13 @@
 
 export enum AdamPos
 {
-    annotation { "Name" : "Pos 0 · Teileplatz" }
+    annotation { "Name" : "Pos 0 - Teileplatz" }
     P0,
-    annotation { "Name" : "Pos 1 · Ablage robust" }
+    annotation { "Name" : "Pos 1 - Ablage robust" }
     P1,
-    annotation { "Name" : "Pos 2 · Ablage empfindlich" }
+    annotation { "Name" : "Pos 2 - Ablage empfindlich" }
     P2,
-    annotation { "Name" : "Pos 3 · Revolver" }
+    annotation { "Name" : "Pos 3 - Revolver" }
     P3
 }
 
@@ -39,12 +39,12 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         definition.pos is AdamPos;
         annotation { "Name" : "Z-Achse unten" }
         definition.zUnten is boolean;
-        annotation { "Name" : "Schläuche und Kabel ausblenden" }
+        annotation { "Name" : "Schlaeuche und Kabel ausblenden" }
         definition.ohneLeitungen is boolean;
 
-        annotation { "Group Name" : "⚠ Offen – Holz und Aufstellung", "Collapsed By Default" : false }
+        annotation { "Group Name" : "! Offen - Holz und Aufstellung", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "Grundplatte Länge (X)" }
+            annotation { "Name" : "Grundplatte Laenge (X)" }
             isLength(definition.plL, { (millimeter) : [500, 800, 1500] } as LengthBoundSpec);
             annotation { "Name" : "Grundplatte Tiefe (Y)" }
             isLength(definition.plB, { (millimeter) : [400, 600, 1200] } as LengthBoundSpec);
@@ -52,24 +52,24 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
             isLength(definition.plT, { (millimeter) : [8, 18, 40] } as LengthBoundSpec);
             annotation { "Name" : "Holz-Querschnitt (quadratisch)" }
             isLength(definition.holz, { (millimeter) : [20, 40, 100] } as LengthBoundSpec);
-            annotation { "Name" : "Träger Unterkante" }
+            annotation { "Name" : "Traeger Unterkante" }
             isLength(definition.beamZ, { (millimeter) : [300, 410, 800] } as LengthBoundSpec);
-            annotation { "Name" : "Stütze links X" }
+            annotation { "Name" : "Stuetze links X" }
             isLength(definition.colL, { (millimeter) : [-600, -260, -150] } as LengthBoundSpec);
-            annotation { "Name" : "Stütze rechts X (≥ 430 wegen Revolver)" }
+            annotation { "Name" : "Stuetze rechts X (>= 430 wegen Revolver)" }
             isLength(definition.colR, { (millimeter) : [300, 430, 900] } as LengthBoundSpec);
         }
-        annotation { "Group Name" : "⚠ Offen – Geräte (bitte nachmessen)", "Collapsed By Default" : false }
+        annotation { "Group Name" : "! Offen - Geraete (bitte nachmessen)", "Collapsed By Default" : false }
         {
             annotation { "Name" : "Netzteil 24 V Breite" }
             isLength(definition.psuB, { (millimeter) : [20, 54, 200] } as LengthBoundSpec);
-            annotation { "Name" : "Netzteil 24 V Höhe" }
+            annotation { "Name" : "Netzteil 24 V Hoehe" }
             isLength(definition.psuH, { (millimeter) : [40, 90, 200] } as LengthBoundSpec);
             annotation { "Name" : "Netzteil 24 V Tiefe" }
             isLength(definition.psuT, { (millimeter) : [20, 55, 200] } as LengthBoundSpec);
-            annotation { "Name" : "Ventil Länge (VUVG + VAVE-Platte)" }
+            annotation { "Name" : "Ventil Laenge (VUVG + VAVE-Platte)" }
             isLength(definition.vL, { (millimeter) : [40, 92, 160] } as LengthBoundSpec);
-            annotation { "Name" : "Ventil Höhe" }
+            annotation { "Name" : "Ventil Hoehe" }
             isLength(definition.vH, { (millimeter) : [20, 46, 100] } as LengthBoundSpec);
             annotation { "Name" : "Ventilinsel X" }
             isLength(definition.vX, { (millimeter) : [-600, -230, 400] } as LengthBoundSpec);
@@ -82,9 +82,9 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
             isLength(definition.hubX1, { (millimeter) : [20, 80, 300] } as LengthBoundSpec);
             annotation { "Name" : "Hub X2 (DSBC + Hubverdopplung)" }
             isLength(definition.hubX2, { (millimeter) : [40, 160, 600] } as LengthBoundSpec);
-            annotation { "Name" : "Hub Z (2× CMPG 16/25)" }
+            annotation { "Name" : "Hub Z (2x CMPG 16/25)" }
             isLength(definition.hubZ, { (millimeter) : [20, 50, 200] } as LengthBoundSpec);
-            annotation { "Name" : "DSBC Grundlänge ohne Hub (L8)" }
+            annotation { "Name" : "DSBC Grundlaenge ohne Hub (L8)" }
             isLength(definition.dsbcL8, { (millimeter) : [60, 94, 200] } as LengthBoundSpec);
             annotation { "Name" : "DSBC Profilbreite" }
             isLength(definition.dsbcB, { (millimeter) : [30, 45, 80] } as LengthBoundSpec);
@@ -95,7 +95,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         {
             annotation { "Name" : "Greifpunkt unter Kupplungsebene" }
             isLength(definition.greifL, { (millimeter) : [80, 130, 250] } as LengthBoundSpec);
-            annotation { "Name" : "Hals-Länge" }
+            annotation { "Name" : "Hals-Laenge" }
             isLength(definition.halsL, { (millimeter) : [20, 65, 150] } as LengthBoundSpec);
             annotation { "Name" : "Revolver Teilkreis-Radius" }
             isLength(definition.revR, { (millimeter) : [40, 65, 150] } as LengthBoundSpec);
@@ -104,9 +104,9 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         {
             annotation { "Name" : "Schlitten Oberkante" }
             isLength(definition.schlZ, { (millimeter) : [10, 25, 100] } as LengthBoundSpec);
-            annotation { "Name" : "Ablage robust: Abwurfhöhe" }
+            annotation { "Name" : "Ablage robust: Abwurfhoehe" }
             isLength(definition.abl1Z, { (millimeter) : [10, 50, 150] } as LengthBoundSpec);
-            annotation { "Name" : "Ablage empfindlich: Abwurfhöhe" }
+            annotation { "Name" : "Ablage empfindlich: Abwurfhoehe" }
             isLength(definition.abl2Z, { (millimeter) : [10, 35, 150] } as LengthBoundSpec);
             annotation { "Name" : "Kamera-Abstand vor der Greiferlinie" }
             isLength(definition.camDY, { (millimeter) : [50, 100, 300] } as LengthBoundSpec);
