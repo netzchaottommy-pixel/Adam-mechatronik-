@@ -145,7 +145,7 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         const beamY = 50;
         const railF = beamY - h / 2 - 8;              // Vorderkante Gleitführung
         const wagF = railF - 26;                      // Vorderkante Wagen
-        const yZ = wagF - 15;                         // Greiferlinie (Mitte CMPG)
+        const yZ = wagF - 6 - 32;                     // Greiferlinie: 6 mm Adapter P30 + halbe CMPG-Tiefe (64/2)
         const revX = posX[3] + revR;
         const xMin = colL - 60;
 
@@ -179,24 +179,29 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
         nm(ctx, B(ctx, id, "w1b", w1 + 55, w1 + 85, wagF, beamY, bz + h, bz + h + 6 + dB), "P40 Mitnehmer X1", PLA);
         nm(ctx, Cx(ctx, id, "akup", beamY, bz + h + 6 + dB / 2, w1 + 48, w1 + 58, 9), "P43 Ausgleichskupplung", PLA);
 
-        // =============== X2: DSBC auf Wagen X1, Hubverdopplung ===============
-        const x2Y = wagF - dB / 2 - 6;
-        const x2Z = bz + 10;
+        // =============== X2: DSBC ueber X1, auf Wagen X1; Hubverdopplung seitlich ===============
+        const x2Y = beamY;
+        const x2Z = bz + h + 6 + dB + 8 + dB / 2;            // ueber dem Zylinder X1
+        const zsY = beamY + dB / 2 + 12;                     // Ebene der Zahnstangen (neben X2)
         dsbc(ctx, id, "x2", w1 - 90, x2Y, x2Z, L8 + 80, dB, 26 + 80 * e2, "DSBC-32-80 X2");
-        nm(ctx, B(ctx, id, "x2h", w1 - 85, w1 + 85, x2Y + dB / 2, wagF, x2Z - 10, x2Z + 10), "P53 Halter X2", PLA);
+        nm(ctx, B(ctx, id, "x2b", w1 - 85, w1 + 50, wagF, wagF + 6, bz + h, x2Z - dB / 2), "P53 Halter X2 (Steg)", PLA);
+        nm(ctx, B(ctx, id, "x2pl", w1 - 85, w1 + 50, wagF, zsY + 12, x2Z - dB / 2 - 6, x2Z - dB / 2), "P53 Halter X2 (Platte)", PLA);
         const pinX = w1 - 90 + L8 + 80 + 26 + 80 * e2 + 6;  // Ritzel am Stangenkopf
-        nm(ctx, Cy(ctx, id, "ritzel", pinX, x2Z, x2Y - 10, x2Y + 10, 20), "P54 Ritzel m2 z20", PLA);
-        nm(ctx, B(ctx, id, "zsf", w1 - 60, w1 + 130, x2Y - 10, x2Y + 10, x2Z - 28, x2Z - 20), "P55 Zahnstange fest", PLA);
+        nm(ctx, Cy(ctx, id, "rachse", pinX, x2Z, x2Y, zsY + 10, 3), "P57 Ritzelachse", STAHL);
+        nm(ctx, Cy(ctx, id, "ritzel", pinX, x2Z, zsY - 10, zsY + 10, 20), "P54 Ritzel m2 z20", PLA);
+        nm(ctx, B(ctx, id, "zsf", w1 - 60, w1 + 130, zsY - 10, zsY + 10, x2Z - 28, x2Z - 20), "P55 Zahnstange fest", PLA);
+        nm(ctx, B(ctx, id, "zsfh", w1 + 40, w1 + 50, zsY - 10, zsY + 10, x2Z - dB / 2 - 0.01, x2Z - 27.99), "P55 Halter", PLA);
         for (var t = 0; t < 30; t += 1)
-            nm(ctx, B(ctx, id, "zf" ~ t, w1 - 58 + t * 6.28, w1 - 55 + t * 6.28, x2Y - 10, x2Y + 10, x2Z - 20, x2Z - 18), "P55 Zahn", PLA);
-        nm(ctx, B(ctx, id, "zsb", x - 232, x - 32, x2Y - 10, x2Y + 10, x2Z + 20, x2Z + 28), "P56 Zahnstange bewegt", PLA);
+            nm(ctx, B(ctx, id, "zf" ~ t, w1 - 58 + t * 6.28, w1 - 55 + t * 6.28, zsY - 10, zsY + 10, x2Z - 20, x2Z - 18), "P55 Zahn", PLA);
+        nm(ctx, B(ctx, id, "zsb", x - 232, x - 32, zsY - 10, zsY + 10, x2Z + 20, x2Z + 28), "P56 Zahnstange bewegt", PLA);
 
         // =============== Wagen X2 und Z-Achse (2× CMPG 16/25) ===============
         nm(ctx, B(ctx, id, "w2", x - 32, x + 32, wagF, railF - 3, bz - 6, bz + h), "P41 Gleitwagen X2", PLA);
-        nm(ctx, B(ctx, id, "w2a", x - 32, x - 28, x2Y - 10, wagF, x2Z + 20, bz + h), "P41 Mitnehmer Zahnstange", PLA);
+        nm(ctx, B(ctx, id, "w2a", x - 32, x - 26, wagF, wagF + 6, bz + h, x2Z + 34), "P41 Mitnehmer (Steg)", PLA);
+        nm(ctx, B(ctx, id, "w2b", x - 40, x - 26, wagF, zsY + 10, x2Z + 28, x2Z + 34), "P41 Mitnehmer (Arm zur Zahnstange)", PLA);
         const k1 = cUp + 153;                                // Unterkante Gehäuse CMPG 1
         cmpg(ctx, id, "cm1", x, yZ, k1, 25 * (zs / hz), "CMPG 16/25 (1)");
-        nm(ctx, B(ctx, id, "adP30", x - 32, x + 32, yZ + 15, wagF, k1, k1 + 58), "P30 Adapter CMPG 1", PLA);
+        nm(ctx, B(ctx, id, "adP30", x - 32, x + 32, wagF - 6, wagF, k1, bz + h), "P30 Adapter CMPG 1", PLA);
         const lOk = cUp + 140 - zs / 2;                      // L-Winkel unter Platte CMPG 1
         nm(ctx, B(ctx, id, "lw", x - 20, x + 20, yZ - 34, yZ + 34, lOk - 10, lOk), "P29 L-Winkel", PLA);
         cmpg(ctx, id, "cm2", x, yZ, cUp + 72 - zs / 2, 25 * (zs / hz), "CMPG 16/25 (2)");
@@ -306,22 +311,26 @@ export const adamAnlage = defineFeature(function(context is Context, id is Id, d
             {
                 const vx = vX + 19 + i * 14;
                 pipe(ctx, id, "hose" ~ i, [vector(vx, vY - vL / 2 - 10, 10), vector(vx, vY - vL / 2 - 40, 10), vector(colL + 30 + i * 4, beamY + h / 2 + 10, 10),
-                            vector(colL + 30 + i * 4, beamY + h / 2 + 10, bz + h + 60), vector(-120 + i * 4, beamY + h / 2 + 10, bz + h + 60)], 2, "Schlauch 4 mm V" ~ (i + 1), LUFT);
+                            vector(colL + 30 + i * 4, beamY + h / 2 + 10, x2Z + 41), vector(-120 + i * 4, beamY + h / 2 + 45, x2Z + 41)], 2, "Schlauch 4 mm V" ~ (i + 1), LUFT);
                 pipe(ctx, id, "kab" ~ i, [vector(vx, vY + vL / 2, 14), vector(vx, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 6), vector(eX + 20 + i * 8, eY - 40, 20)], 1.5, "VAVE-Kabel V" ~ (i + 1) ~ " → Q" ~ (i + 1), KABEL);
             }
-            // Energiekette: fester Teil auf dem Träger, Schleife, bewegter Teil zum Wagen X2
-            const ekZ = bz + h + 60;
+            // Energiekette: hinten oben auf einer Ablage, ausserhalb der Zylinder; bewegtes Ende ueber einen Galgen zum Wagen X2
+            const ekY = beamY + h / 2 + 45;
+            const ekZ = x2Z + 45;
             const xl = (x - 120) / 2 + 20;
-            nm(ctx, B(ctx, id, "ekR", -130, xl, beamY - 12, beamY + 12, ekZ - 4, ekZ), "P50 Ablagerinne", PLA);
+            nm(ctx, B(ctx, id, "ekR", -130, xl, ekY - 12, ekY + 12, ekZ - 4, ekZ), "P50 Ablagerinne", PLA);
+            nm(ctx, B(ctx, id, "ekRS", -130, -110, beamY - h / 2, ekY + 12, bz + h, ekZ - 4), "P50 Stuetze", PLA);
             for (var t = 0; t < 40; t += 1)
             {
                 const xt = -120 + t * ((xl - (-120)) / 40);
-                if (xt < xl)
-                    nm(ctx, B(ctx, id, "ek" ~ t, xt, xt + 8, beamY - 10, beamY + 10, ekZ, ekZ + 14), "P48 Energiekette", DUNKEL);
+                if (xt + 8 < xl)
+                    nm(ctx, B(ctx, id, "ek" ~ t, xt, xt + 8, ekY - 10, ekY + 10, ekZ, ekZ + 14), "P48 Energiekette", DUNKEL);
             }
-            nm(ctx, Cy(ctx, id, "ekS", xl, ekZ + 35, beamY - 10, beamY + 10, 35), "P48 Energiekette Schleife", DUNKEL);
-            nm(ctx, B(ctx, id, "ekO", x, xl, beamY - 10, beamY + 10, ekZ + 56, ekZ + 70), "P48 Energiekette oben", DUNKEL);
-            nm(ctx, B(ctx, id, "ekA", x - 10, x + 10, wagF, beamY - 10, bz + h, ekZ + 70), "P49 Anschluss Wagen X2", PLA);
+            nm(ctx, Cy(ctx, id, "ekS", xl, ekZ + 35, ekY - 10, ekY + 10, 35), "P48 Energiekette Schleife", DUNKEL);
+            if (abs(x - xl) > 1)
+                nm(ctx, B(ctx, id, "ekO", min(x, xl), max(x, xl), ekY - 10, ekY + 10, ekZ + 56, ekZ + 70), "P48 Energiekette oben", DUNKEL);
+            nm(ctx, B(ctx, id, "ekA", x + 26, x + 32, wagF, wagF + 6, bz + h, ekZ + 76), "P49 Galgen Wagen X2", PLA);
+            nm(ctx, B(ctx, id, "ekA2", x + 26, x + 32, wagF, ekY + 10, ekZ + 70, ekZ + 76), "P49 Galgen Arm", PLA);
         }
 
         reportFeatureInfo(ctx, id, "Pos " ~ pi ~ (definition.zUnten ? " · Z unten" : " · Z oben") ~ " · Greifpunkt " ~ roundToPrecision(c - greifL, 1) ~ " mm · tiefste Fingerspitze " ~ roundToPrecision(c - greifL - 12, 1) ~ " mm · Greiferlinie Y = " ~ roundToPrecision(yZ, 1) ~ " mm");
