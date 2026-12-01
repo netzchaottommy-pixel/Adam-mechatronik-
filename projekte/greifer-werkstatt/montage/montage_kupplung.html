@@ -1,0 +1,310 @@
+<title>Montage Schnellkupplung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Werkstatt-Handbuch – links (Handy: oben) das 3D-Modell, rechts Teile und Montageschritte */
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#1c232b; --muted:#5d6874; --line:#d5dbe1;
+  --pla:#d9692a; --air:#2f7fc8; --ok:#2f9a58; --warn:#c98a12;
+  --view:#e4e9ee;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --paper:#1b222a; --ink:#e3e8ed; --muted:#93a0ad; --line:#2c3640; --pla:#ec8a4e; --air:#5aa3e6; --ok:#4cc27a; --warn:#e2ad3e; --view:#1f272f; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191f; --paper:#1b222a; --ink:#e3e8ed; --muted:#93a0ad; --line:#2c3640; --pla:#ec8a4e; --air:#5aa3e6; --ok:#4cc27a; --warn:#e2ad3e; --view:#1f272f; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);height:100%}
+.stage{position:relative;background:var(--view);min-width:0;min-height:0}
+#c{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hud .tag{font:600 13px var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:5px 9px}
+.hud button,.btn{font:500 12.5px var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+.hud button:hover,.btn:hover{border-color:var(--pla)}
+button:focus-visible{outline:2px solid var(--air);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hint{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:10px;font:500 11.5px var(--mono);color:var(--muted)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:500 13px var(--mono);color:var(--muted);pointer-events:none}
+.loading[hidden]{display:none}
+main{overflow-y:auto;padding-block:24px 48px;padding-left:28px;padding-right:max(28px,env(safe-area-inset-right,0px));min-width:0}
+.inner{max-width:640px;display:grid;gap:30px}
+h1{font:700 38px/1 var(--display);letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--pla)}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+h2{font:700 24px/1.1 var(--display);margin:0 0 12px;letter-spacing:.02em;text-transform:uppercase}
+h3{font:600 15px/1.3 var(--body);margin:0}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px}
+.kit li{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:5px 0;min-width:0}
+.kit b{font:600 13px var(--mono);min-width:2.6em;color:var(--pla)}
+.parts{display:grid;gap:8px}
+.part{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.part:hover,.part.on{border-color:var(--pla)}
+.part .nr{font:700 20px/1 var(--display);color:var(--pla);padding-top:2px}
+.part p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.part .meta{margin-top:5px;font:500 11.5px var(--mono);color:var(--muted)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
+.step.on{border-left-color:var(--pla)}
+.step header{display:flex;gap:10px;align-items:baseline}
+.step .n{font:700 22px/1 var(--display);color:var(--pla);min-width:1.4em}
+.step ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14px}
+.step .check{margin-top:8px;font-size:13.5px;color:var(--ok)}
+.step .warn{margin-top:6px;font-size:13.5px;color:var(--warn)}
+.step .need{margin-top:6px;font:500 12px var(--mono);color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;grid-template-rows:46vh auto;height:auto}
+  .stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;height:46vh}
+  main{overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .kit{grid-template-columns:1fr}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion: reduce){.step,.part{transition:none}}
+</style>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="c" aria-label="3D-Modell der Schnellkupplung"></canvas>
+    <div class="loading" id="loading">Lade 3D-Teile …</div>
+    <div class="hud">
+      <span class="tag" id="stepTag">Übersicht</span>
+      <button id="bPlay">▶ Abspielen</button>
+      <button id="bGlass" aria-pressed="false">Gehäuse durchsichtig</button>
+    </div>
+    <div class="hint">Ziehen = drehen · Scrollen/Pinch = zoomen · Rechtsklick = verschieben</div>
+  </div>
+  <main>
+    <div class="inner">
+      <header>
+        <h1>Montage <span>Schnellkupplung</span></h1>
+        <p class="lead">ADAM Greifer-Werkstatt, Testpaket 1. Tippe einen Schritt an: Das Modell zeigt animiert, welches Teil wohin gehört. Mit „Gehäuse durchsichtig“ siehst du ins Innere.</p>
+      </header>
+
+      <section>
+        <h2>Das brauchst du zusätzlich</h2>
+        <ul class="kit">
+          <li><b>1×</b><span>Druckfeder 6,16 × 40,9 × 0,56 (OBI 6116561), auf <b>17 mm</b> kürzen</span></li>
+          <li><b>1×</b><span>O-Ring 6 × 1,5 (Luftübergabe)</span></li>
+          <li><b>1×</b><span>O-Ring 7 × 1,5 (Kolben)</span></li>
+          <li><b>6×</b><span>Einschmelzmutter M3 × 5 (HOLMOL)</span></li>
+          <li><b>2×</b><span>Einschmelzmutter M5 × 6 (+1 für den Testflansch)</span></li>
+          <li><b>6×</b><span>Schraube M3 × 8 Innensechskant</span></li>
+          <li><b>1×</b><span>Kit-Taster 6 × 6 + 2 Litzen (optional)</span></li>
+          <li><b>—</b><span>Lötkolben, Inbus 2,5 mm, Seitenschneider, Vaseline</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Die Teile</h2>
+        <div class="parts" id="parts"></div>
+      </section>
+
+      <section>
+        <h2>Montage in 9 Schritten</h2>
+        <div class="steps" id="steps"></div>
+      </section>
+
+      <p class="note">Die Maße und Parameter stammen aus dem CAD-Skript <code>cad/kupplung.py</code>. Klemmt etwas oder sitzen die Einschmelzmuttern zu locker, lässt sich das dort anpassen und neu erzeugen.</p>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// ---------------- Teile ----------------
+const PARTS = {
+  P01:{f:"P01_kupplungsgehaeuse",c:0xd9692a,nm:"Kupplungsgehäuse",d:"Das Herzstück, sitzt später fest an der Schwenkeinheit. Darin: Zapfenbohrung mit Einlaufkegel, Schieberkanal, Kolbenbohrung, Federtasche, zwei Passstifte (Ø 4 / Ø 5) und die Tastertasche.",m:"PLA 100 % · auf dem Kopf drucken"},
+  P02:{f:"P02_entriegelungskolben",c:0x3d86d0,nm:"Entriegelungskolben",d:"Ø 10 mm mit O-Ring 7 × 1,5. Druckluft von V4 drückt ihn nach innen, seine Stange schiebt den Riegel 6,5 mm zurück.",m:"PLA fein · stehend"},
+  P03:{f:"P03_riegelschieber",c:0xf2f0ea,nm:"Riegelschieber",d:"Flache Platte mit Schlüsselloch. Der schmale Schlitz greift in die Nut des Zapfens (verriegelt), das große Loch Ø 15 gibt den Zapfen frei (entriegelt).",m:"PLA fein · flach"},
+  P03b:{f:"P03b_druckstueck_feder",c:0xf2f0ea,nm:"Druckstück",d:"Überträgt die Federkraft durch den flachen Kanal auf den Schieber. Die Nase zentriert die Feder.",m:"PLA fein"},
+  P04:{f:"P04_kolbendeckel_M5",c:0x3b4148,nm:"Kolbendeckel",d:"Verschließt die Kolbenbohrung. In der Mitte sitzt der M5-Anschluss für Ventil V4 (Entriegeln).",m:"PLA 100 % · flach"},
+  P04b:{f:"P04b_federdeckel",c:0x3b4148,nm:"Federdeckel",d:"Verschließt die Federtasche auf der anderen Seite. Seine Nase hält die Feder mittig.",m:"PLA · flach"},
+  P05:{f:"P05_greiferflansch_hals65",c:0xc8873f,nm:"Greiferflansch",d:"Der Grundkörper jedes Greifers: Zapfen mit Riegelnut, Flansch Ø 40, Hals SW 12 × 65 mm (verdrehsicher in der Revolvergabel), Pad mit 3× M3 für den Greiferkörper.",m:"PLA 100 % · stehend mit Stützen"},
+  P06:{f:"P06_testflansch",c:0xc8873f,nm:"Testflansch",d:"Kurzer Flansch zum Ausprobieren von Hand. Unten sitzt ein M5-Prüfanschluss, um später die Luftübergabe zu testen.",m:"PLA 100 % · stehend"},
+  P07:{f:"P07_taststift_TPU",c:0x24272b,nm:"Taststift (TPU)",d:"Der eingesetzte Flansch schiebt ihn 1 mm hoch auf den Kit-Taster. Er meldet „Greifer gekuppelt“ (I13). Das weiche TPU fängt den Überweg ab.",m:"TPU · stehend"},
+  P08:{f:"P08_seitenleiste",c:0xa9b2bb,nm:"Seitenleiste",d:"Verschließt die Einbauöffnung des Schieberkanals und führt den Schieber seitlich.",m:"PLA fein · auf der Kopfplatte"},
+  P61T:{f:"P61T_testgabel",c:0x8e98a2,nm:"Test-Gabel",d:"Ein einzelner Revolverplatz zum Testen: Hals waagerecht einschieben, Flansch liegt auf, Verdrehen ist gesperrt.",m:"PLA · auf der Rückwand"},
+};
+// ---------------- Szene ----------------
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,1,2000);camera.up.set(0,0,1);
+const controls=new THREE.OrbitControls(camera,canvas);controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x5a6470,0.85));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(80,-120,160);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xbfd4ff,0.35);dl2.position.set(-120,90,-40);scene.add(dl2);
+const root=new THREE.Group();scene.add(root);
+
+function meshFromJSON(j){
+  const bin=atob(j.pos),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(u8.buffer),3));g.computeVertexNormals();return g}
+
+const mats={};
+function mat(color,opts){return new THREE.MeshStandardMaterial(Object.assign({color,roughness:.62,metalness:.05},opts||{}))}
+const meshes={};
+// Zusatzteile (nicht gedruckt)
+function ring(R,r){return new THREE.Mesh(new THREE.TorusGeometry(R,r,12,40),mat(0x15171a,{roughness:.9}))}
+function insert(d,l){const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,l,20),mat(0xc9a646,{metalness:.7,roughness:.3}));return m}
+class Helix extends THREE.Curve{constructor(r,turns,len){super();this.r=r;this.t=turns;this.l=len}
+  getPoint(t,o=new THREE.Vector3()){const a=t*this.t*Math.PI*2;return o.set(this.r*Math.cos(a),t*this.l,this.r*Math.sin(a))}}
+const extras={};
+extras.orStirn=ring(3.75,.75);extras.orStirn.position.set(0,0,12.95);
+extras.orKolben=ring(4.25,.75);extras.orKolben.rotation.x=Math.PI/2;
+const spring=new THREE.Mesh(new THREE.TubeGeometry(new Helix(2.8,7,1),220,.28,6),mat(0x6d747c,{metalness:.8,roughness:.35}));
+extras.spring=spring;
+const taster=new THREE.Group();
+const tb=new THREE.Mesh(new THREE.BoxGeometry(6,6,3.5),mat(0x202326));tb.position.z=1.75;taster.add(tb);
+const tk=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,1.2,16),mat(0x3a3f45));tk.rotation.x=Math.PI/2;tk.position.z=-0.6;taster.add(tk);
+extras.taster=taster;
+// Einschmelzmuttern: [Typ, Position, Achse]
+const INS=[["M3",[-18,-24,21],"z"],["M3",[18,-24,21],"z"],["M3",[-18,30,21],"z"],["M3",[18,30,21],"z"],
+ ["M3",[13,37,7.5],"y"],["M3",[-13,37,7.5],"y"],["M3",[13,-29.5,7.5],"y"],["M3",[-13,-29.5,7.5],"y"],
+ ["M3",[20,-12,16],"x"],["M3",[20,24,16],"x"],["M5",[-20,0,18],"x"]];
+extras.ins=new THREE.Group();INS.forEach(([t,p,a])=>{const m=insert(t==="M3"?5:7,t==="M3"?5:6);
+  if(a==="z")m.rotation.x=Math.PI/2;if(a==="x")m.rotation.z=Math.PI/2;m.position.set(...p);m.userData={home:p.slice(),axis:a,top:t==="M3"&&a==="z"};extras.ins.add(m)});
+extras.insDeckel=insert(7,4);extras.insDeckel.position.set(0,42,7.5);
+
+// ---------------- Laden ----------------
+let loaded=0;const ids=Object.keys(PARTS);
+Promise.all(ids.map(id=>fetch('mesh/'+PARTS[id].f+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  const m=new THREE.Mesh(meshFromJSON(j),mat(PARTS[id].c));m.userData.id=id;meshes[id]=m;loaded++;
+}))).then(()=>{document.getElementById('loading').hidden=true;go(0)}).catch(e=>{document.getElementById('loading').textContent='Die 3D-Teile konnten nicht geladen werden ('+e.message+'). Die Anleitung unten gilt trotzdem.'});
+
+// ---------------- Schritte ----------------
+// Jeder Schritt: sichtbare Teile mit Start-/Endversatz, Zusatzteile, Kamera
+const ALLC=["P01","P02","P03","P03b","P04","P04b","P07","P08"];
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const STEPS=[
+ {t:"Übersicht",cam:[[210,-280,190],[0,0,0]],glass:false,
+  show:Object.fromEntries([["P01",[0,0,0]],["P02",[0,55,0]],["P03",[60,0,0]],["P03b",[0,-55,0]],["P04",[0,80,0]],["P04b",[0,-75,0]],["P07",[0,0,45]],["P08",[90,0,0]],["P06",[0,0,-55]]].map(([k,o])=>[k,{to:o}])),
+  extra:[],h:"Alle Teile der Kupplung, auseinandergezogen. Die Pfeile der Schritte unten bauen sie zusammen.",ol:[],need:""},
+ {t:"Einschmelzmuttern setzen",cam:[[110,-140,110],[0,5,10]],glass:false,show:{P01:{to:[0,0,0]}},extra:["ins"],
+  h:"Mit dem Lötkolben (PLA: ca. 220 °C) die Muttern senkrecht und bündig einsetzen.",
+  ol:["M5 seitlich (Luftanschluss V5).","Je 2× M3 an beiden Stirnseiten (für die Deckel).","2× M3 an der Seite mit der Öffnung (Seitenleiste).","Die 4× M3 oben erst später für den Anbau an die Schwenkeinheit."],
+  ok:"Muttern sitzen bündig und gerade, nichts verdreht.",need:"6× M3 × 5, 1× M5 × 6 (die 4 oberen später)"},
+ {t:"O-Ring 6 × 1,5 einlegen",cam:[[60,-90,-70],[0,0,8]],glass:true,show:{P01:{to:[0,0,0]}},extra:["orStirn"],
+  h:"Der O-Ring dichtet die Luftübergabe zum Greifer.",
+  ol:["Gehäuse umdrehen, sodass die Zapfenbohrung nach oben zeigt.","O-Ring mit einem stumpfen Stift durch die Bohrung bis ganz nach unten schieben.","Ringsum in die Nut am Bohrungsgrund drücken."],
+  ok:"O-Ring liegt flach und rundum in der Nut.",need:"1× O-Ring 6 × 1,5"},
+ {t:"Riegelschieber einschieben",cam:[[120,-60,90],[0,0,8]],glass:true,show:{P01:{to:[0,0,0]},P03:{from:[55,0,0],to:[0,0,0]}},extra:["orStirn"],
+  h:"Von der Seite mit der Öffnung in den flachen Kanal schieben.",
+  ol:["Das große Loch zeigt zur Kolbenseite (dort, wo die große runde Bohrung ist).","Ganz hineinschieben, er muss leicht hin- und hergleiten."],
+  ok:"Schieber gleitet ohne zu klemmen.",warn:"Klemmt er: Kanten des Schiebers leicht entgraten.",need:""},
+ {t:"Seitenleiste montieren",cam:[[130,-80,80],[0,0,8]],glass:true,show:{P01:{to:[0,0,0]},P03:{to:[0,0,0]},P08:{from:[55,0,0],to:[0,0,0]}},extra:["orStirn"],
+  h:"Die Leiste verschließt den Kanal und führt den Schieber.",
+  ol:["Leiste in die Öffnung schieben (Bohrung für den Taststift oben).","Mit 2× M3 × 8 festschrauben."],
+  ok:"Schieber lässt sich weiterhin leicht bewegen.",need:"2× M3 × 8"},
+ {t:"Druckstück, Feder, Federdeckel",cam:[[90,-150,60],[0,-15,8]],glass:true,
+  show:{P01:{to:[0,0,0]},P03:{to:[0,0,0]},P08:{to:[0,0,0]},P03b:{from:[0,-60,0],to:[0,0,0]},P04b:{from:[0,-80,0],to:[0,0,0]}},extra:["orStirn","spring"],
+  h:"Die Feder drückt den Schieber in die Verriegelung.",
+  ol:["Feder vorher auf 17 mm kürzen, Enden gerade biegen.","Druckstück mit der flachen Zunge voran in die runde Federtasche stecken.","Feder auf die Nase des Druckstücks setzen.","Federdeckel aufsetzen und mit 2× M3 × 8 verschrauben."],
+  ok:"Schieber federt von selbst in die Endlage zurück.",need:"1× Druckfeder (17 mm), 2× M3 × 8"},
+ {t:"Kolben und Kolbendeckel",cam:[[90,150,70],[0,20,8]],glass:true,
+  show:{P01:{to:[0,0,0]},P03:{to:[0,0,0]},P08:{to:[0,0,0]},P03b:{to:[0,0,0]},P04b:{to:[0,0,0]},P02:{from:[0,60,0],to:[0,0,0]},P04:{from:[0,85,0],to:[0,0,0]}},extra:["orStirn","spring","orKolben","insDeckel"],
+  h:"Der Kolben entriegelt mit Druckluft.",
+  ol:["M5-Einschmelzmutter in den Kolbendeckel setzen.","O-Ring 7 × 1,5 in die Kolbennut, dünn mit Vaseline fetten.","Kolben mit der Stange voran in die große Bohrung schieben.","Deckel mit 2× M3 × 8 verschrauben (eine dünne Dichtscheibe aus TPU oder Silikon hilft)."],
+  ok:"Kolben lässt sich von Hand (Stift durchs Luftloch) eindrücken und federt zurück.",need:"1× O-Ring 7 × 1,5, 1× M5 × 6, 2× M3 × 8, Vaseline"},
+ {t:"Taststift und Taster",cam:[[90,-110,30],[15,10,8]],glass:true,
+  show:Object.assign(Object.fromEntries(ALLC.map(k=>[k,{to:[0,0,0]}])),{P07:{from:[0,0,-40],to:[0,0,0]}}),extra:["orStirn","spring","orKolben","insDeckel","taster"],
+  h:"Meldet der LOGO!, ob ein Greifer gekuppelt ist (I13).",
+  ol:["Taststift aus TPU von unten in die kleine Bohrung stecken (Kopf nach oben).","Kit-Taster mit dem Knopf nach unten in die Tasche oben legen.","Zwei Litzen anlöten und durch die Nut nach außen führen."],
+  ok:"Ohne Flansch steht der Stift 1 mm unten heraus.",need:"Kit-Taster, 2 Litzen (für den Test optional)"},
+ {t:"Funktionstest mit dem Testflansch",cam:[[120,-120,40],[0,0,0]],glass:true,anim:"lock",
+  show:Object.assign(Object.fromEntries(ALLC.map(k=>[k,{to:[0,0,0]}])),{P06:{from:[0,0,-50],to:[0,0,0]}}),extra:["orStirn","spring","orKolben","insDeckel","taster"],
+  h:"Die Animation zeigt den Ablauf: entriegeln, Flansch einführen, Riegel schnappt ein.",
+  ol:["Kolben mit einem Stift (max. Ø 2,5) durchs Luftloch im Kolbendeckel drücken: Riegel öffnet.","Testflansch von unten einführen. Er passt nur in einer Lage (Stifte Ø 4 / Ø 5).","Stift loslassen: Riegel rastet hörbar ein.","Am Flansch ziehen: Er sitzt fest und wackelt nicht.","Gewicht 300–500 g anhängen: hält."],
+  ok:"Rastet ein, löst sich, hält, Taster schaltet (Multimeter).",warn:"Kein Einrasten? Die Riegelnut am Zapfen auf Druckfäden prüfen und säubern.",need:"Stift Ø ≤ 2,5 mm, Gewicht"},
+ {t:"Test-Gabel mit Greiferflansch",cam:[[190,-240,90],[0,0,-25]],glass:false,anim:"fork",
+  show:{P61T:{to:[0,0,0]},P05:{from:[-70,0,8],to:[0,0,8]}},extra:[],
+  h:"Prüft den späteren Revolverplatz: waagerecht einschieben, aufsetzen, herausheben.",
+  ol:["Test-Gabel mit 2 Holzschrauben auf ein Brett schrauben.","Greiferflansch P05 waagerecht in die Gabel schieben, die Schlüsselflächen zeigen zu den Gabelzinken.","Er liegt plan auf und lässt sich nur ca. ±3° verdrehen.","Senkrecht 50 mm herausheben: Der Hals rutscht frei durch."],
+  ok:"Gleitet hinein, liegt plan, verdreht nicht, hebt frei heraus.",need:"2 Holzschrauben"},
+];
+// ---------------- UI ----------------
+const partsEl=document.getElementById('parts');
+Object.entries(PARTS).forEach(([id,p])=>{const b=document.createElement('button');b.className='part';b.type='button';b.dataset.id=id;
+  b.innerHTML=`<span class="nr">${id}</span><span style="min-width:0"><h3>${p.nm}</h3><p>${p.d}</p><div class="meta">${p.m}</div></span>`;
+  b.onclick=()=>showPart(id);partsEl.append(b)});
+const stepsEl=document.getElementById('steps');
+STEPS.forEach((s,i)=>{if(i===0)return;const d=document.createElement('article');d.className='step';d.tabIndex=0;
+  d.innerHTML=`<header><span class="n">${i}</span><h3>${s.t}</h3></header><p style="margin:6px 0 0;font-size:14px">${s.h}</p>`+
+   (s.ol.length?`<ol>${s.ol.map(x=>`<li>${x}</li>`).join('')}</ol>`:'')+(s.need?`<div class="need">Zubehör: ${s.need}</div>`:'')+
+   (s.ok?`<div class="check">✔ Prüfen: ${s.ok}</div>`:'')+(s.warn?`<div class="warn">⚠ ${s.warn}</div>`:'');
+  d.onclick=()=>go(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};stepsEl.append(d)});
+const stepTag=document.getElementById('stepTag'),bGlass=document.getElementById('bGlass'),bPlay=document.getElementById('bPlay');
+let glass=false;bGlass.onclick=()=>{glass=!glass;bGlass.setAttribute('aria-pressed',String(glass));applyGlass()};
+function applyGlass(){if(!meshes.P01)return;const m=meshes.P01.material;m.transparent=glass;m.opacity=glass?.28:1;m.depthWrite=!glass;
+  if(meshes.P08){meshes.P08.material.transparent=glass;meshes.P08.material.opacity=glass?.4:1}}
+
+// ---------------- Animation ----------------
+let cur=0,t0=0,camFrom=null,camTo=null,camT=1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){
+  if(!meshes.P01){return}
+  cur=i;const s=STEPS[i];stepTag.textContent=i?`Schritt ${i} · ${s.t}`:'Übersicht';
+  document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('on',k+1===i));
+  document.querySelectorAll('.part').forEach(e=>e.classList.remove('on'));
+  while(root.children.length)root.remove(root.children[0]);
+  Object.keys(s.show).forEach(id=>{if(meshes[id])root.add(meshes[id])});
+  (s.extra||[]).forEach(k=>root.add(extras[k]));
+  glass=!!s.glass;bGlass.setAttribute('aria-pressed',String(glass));applyGlass();
+  camFrom=[camera.position.clone(),controls.target.clone()];camTo=[V(...s.cam[0]),V(...s.cam[1])];camT=0;
+  t0=performance.now();
+}
+function showPart(id){
+  if(!meshes[id])return;cur=-1;stepTag.textContent=`${id} · ${PARTS[id].nm}`;
+  document.querySelectorAll('.part').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+  document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));
+  while(root.children.length)root.remove(root.children[0]);
+  const m=meshes[id];m.position.set(0,0,0);root.add(m);glass=false;applyGlass();
+  m.geometry.computeBoundingSphere();const c=m.geometry.boundingSphere.center,r=m.geometry.boundingSphere.radius;
+  camFrom=[camera.position.clone(),controls.target.clone()];camTo=[V(c.x+r*2.2,c.y-r*2.8,c.z+r*1.8),c.clone()];camT=0;
+  document.querySelector('.stage').scrollIntoView({block:'nearest'});
+}
+bPlay.onclick=()=>{if(cur>=0)go(cur)};
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function lerp3(a,b,k){return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}
+function update(now){
+  if(cur<0)return;const s=STEPS[cur];if(!s)return;
+  const dur=reduce?1:1300,k=ease(Math.min(1,(now-t0)/dur));
+  let rel=0;   // Entriegelungsweg 0..1 (nur Animation "lock")
+  let flangeLift=0,forkLift=0;
+  if(s.anim==="lock"){ // Takt: 0-1.3s einfahren (entriegelt), dann Riegel schnappt zu, Pause, wieder lösen
+    const T=((now-t0)/1000)%6;
+    if(T<0.6)rel=T/0.6; else if(T<2.2)rel=1; else if(T<2.5)rel=1-(T-2.2)/0.3; else if(T<4.5)rel=0; else if(T<5)rel=(T-4.5)/0.5; else rel=1;
+    flangeLift=T<0.6?-50:T<2.2?-50+50*ease(Math.min(1,(T-0.6)/1.4)):T<5.2?0:-50*ease(Math.min(1,(T-5.2)/0.8));
+  }
+  if(s.anim==="fork"){const T=((now-t0)/1000)%6;
+    if(T<1.5)forkLift=0; else if(T<3)forkLift=0; else if(T<4.2)forkLift=50*ease((T-3)/1.2); else forkLift=50*(1-ease(Math.min(1,(T-4.2)/1.5)));}
+  Object.entries(s.show).forEach(([id,o])=>{const m=meshes[id];if(!m)return;const from=o.from||o.to;let p=lerp3(from,o.to,k);
+    if(s.anim==="lock"){ if(["P03","P03b","P02"].includes(id))p=[p[0],p[1]-6.5*rel,p[2]]; if(id==="P06")p=[p[0],p[1],flangeLift] }
+    if(s.anim==="fork"&&id==="P05"){p=[p[0],p[1],p[2]+forkLift]}
+    m.position.set(...p)});
+  // Zusatzteile
+  if(root.children.includes(extras.ins)){extras.ins.children.forEach(m=>{const h=m.userData.home;const off=(1-k)*14;const a=m.userData.axis;
+    const dir=a==="z"?[0,0,1]:a==="x"?[Math.sign(h[0]),0,0]:[0,Math.sign(h[1]),0];m.position.set(h[0]+dir[0]*off,h[1]+dir[1]*off,h[2]+dir[2]*off);m.visible=!m.userData.top})}
+  if(cur===2)extras.orStirn.position.z=12.95-(1-k)*45; else extras.orStirn.position.z=12.95;
+  const pK=meshes.P02?meshes.P02.position.y:0;extras.orKolben.position.set(0,33+pK,7.5);
+  extras.insDeckel.position.set(0,42+(meshes.P04?meshes.P04.position.y:0),7.5);extras.insDeckel.rotation.set(Math.PI/2,0,0);
+  // Feder zwischen Federdeckel (y=-32.5) und Druckstück-Rückseite (y=-19.3)
+  const dsY=meshes.P03b?meshes.P03b.position.y:0;const capY=meshes.P04b?meshes.P04b.position.y:0;
+  const y0=-32.5+capY,y1=-19.3+dsY;spring.position.set(0,y0,7.5);spring.scale.set(1,Math.max(1,y1-y0),1);
+  extras.taster.position.set(15,10,17+(cur===7?(1-k)*30:0));
+}
+function resize(){const st=document.querySelector('.stage');const w=st.clientWidth,h=st.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(document.querySelector('.stage'));resize();
+camera.position.set(210,-280,190);controls.target.set(0,0,0);
+function frame(now){requestAnimationFrame(frame);
+  if(camT<1&&camTo){camT=Math.min(1,camT+(reduce?1:0.035));const e=ease(camT);camera.position.lerpVectors(camFrom[0],camTo[0],e);controls.target.lerpVectors(camFrom[1],camTo[1],e)}
+  update(now);controls.update();renderer.render(scene,camera)}
+requestAnimationFrame(frame);
+})();
+</script>
