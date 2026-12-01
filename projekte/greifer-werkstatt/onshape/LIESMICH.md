@@ -5,7 +5,7 @@ Zwei eigene Onshape-Features. Alle Maße sind Parameter, die ungeklärten stehen
 | Datei | Feature | Inhalt |
 |---|---|---|
 | `adam_kupplung.fs` | **ADAM Schnellkupplung** | Kupplungsgehäuse P01, Kolben P02, Riegelschieber P03, Druckstück P03b, Deckel P04/P04b, Taststift P07, Seitenleiste P08, Greiferflansch P05. Maßgleich zum CadQuery-Modell `cad/kupplung.py` |
-| `adam_anlage.fs` | **ADAM Anlagen-Layout** | Die ganze Anlage als maßstäbliche Blöcke: Grundplatte, Holzportal, Gleitführung, X1/X2-Zylinder, Wagen, Z-Achse, Schwenk, Kupplung, Greifer, Revolver mit Greifern, Schlitten, Kamera, Ablagen, Ventilinsel, Schaltschrank, Bedienpult, Signalsäule |
+| `adam_anlage.fs` | **ADAM Anlagen-Layout** | Die ganze Anlage, detailliert mit echten Gerätemaßen: Holzportal mit Knotenblechen und Streben, Gleitführung, 2× Festo DSBC-32-80 (Deckel, Kolbenstange, Anschlüsse, Dämpfungsschrauben, Reedschalter), Hubverdopplung mit Zahnstangen und Ritzel, 2× CMPG 16/25 nach Datenblatt (Gehäuse, Jochplatte, Führungsstangen), L-Winkel, Schwenkeinheit, Kupplung, 6 unterschiedliche Greifer, Revolver mit Gabeln, 28BYJ-48 und ULN2003, Teileschlitten mit SG90 und Testteil, Kamera mit Freenove ESP32-S3 und Ringlicht, Rutschen, Ventilinsel mit 6× VUVG und VAVE, LOGO! 8 + DM16 (mit Display, Tasten, Klemmen, LAN), Netzteil, Hutschiene, Bedienpult mit Kit-Tastern und LCD1602, Signalsäule, Steckdosenleiste, Schläuche, Ventilkabel, Energiekette |
 
 ## So kommen sie nach Onshape
 
@@ -33,9 +33,18 @@ Zwei eigene Onshape-Features. Alle Maße sind Parameter, die ungeklärten stehen
 | Holz-Querschnitt | 40 mm | dein Kantholz |
 | Träger Unterkante | 410 mm | ergibt sich aus Holz und Z-Achse |
 | Stütze links / rechts X | −260 / 430 | rechts mindestens 430 (Revolver) |
-| Ventilinsel X/Y, Schaltschrank X | −200/170, −300 | Aufstellung nach Wunsch |
+| Netzteil B × H × T | 54 × 90 × 55 | dein Netzteil nachmessen |
+| Ventil Länge / Höhe (VUVG + VAVE) | 92 / 46 | Näherung, bitte nachmessen |
+| Ventilinsel X, Schaltschrank X | −230, −310 | Aufstellung nach Wunsch |
 
 Die Gruppen darunter (Achsen, Greifer und Revolver, Stationen) enthalten die festgelegten Werte aus dem Plan. Sie lassen sich ebenfalls ändern.
+
+## Detailgrad und Genauigkeit
+
+- **Genau nach Datenblatt:** CMPG 16/25, LOGO! 8 / DM16 (71,5 × 90 × 60), DSBC-Lochbild und Stange, Freenove-Kit-Teile (ESP32-S3 CAM, LCD1602, SG90, 28BYJ-48, ULN2003), Hutschiene 35 mm.
+- **Näherung (in „⚠ Offen“):** Netzteil, Ventil-Länge und -Höhe. Die VUVG-Breite 14 mm ist fest.
+- **Vereinfacht:** Druckteile ohne fertiges CAD (Wagen, Revolver, Rutschen, Greiferkörper) als Blöcke in den geplanten Maßen. Schläuche als gerade Abschnitte.
+- Die Greiferlinie liegt bei Y = −19 mm (direkt vor dem Wagen X2). Alle Stationen sind darauf ausgerichtet. Die Feature-Info zeigt den Wert an.
 
 ## Kollision prüfen
 
