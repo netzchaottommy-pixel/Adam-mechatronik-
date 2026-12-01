@@ -18,8 +18,8 @@ Pneumatisches Portal mit **automatischem Greiferwechsel**. Die Kamera erkennt da
 | 03 | [Schrittkette](docs/03-schrittkette.md) | Ablauf S0–S20, Weiterschaltbedingungen, Überwachungen |
 | 04 | [Verdrahtung](docs/04-verdrahtung.md) | 24-V-Verteilung, Not-Aus, Ventile, Sensoren, ESP32-Pins |
 | 05 | [LOGO!-Programm](docs/05-logo-programm.md) | Umsetzung in LOGO! Soft Comfort, Merker, Modbus-Einstellungen |
-| 06 | [Druckteile](docs/06-druckteile.md) | Alle Teile mit Material und Druckeinstellungen |
-| 07 | [Stückliste](docs/07-stueckliste.md) | Vorhanden / zu kaufen |
+| 06 | [Druckteile](docs/06-druckteile.md) | 73 Druckteile P01–P91 mit Menge, Profil, Zubehör und Druckreihenfolge |
+| 07 | [Stückliste](docs/07-stueckliste.md) | Komplette Stückliste mit Abhaken: vorhanden / kaufen, ca. 290–330 € Zukauf |
 | 08 | [Inbetriebnahme](docs/08-inbetriebnahme.md) | Reihenfolge vom ersten Zylinder bis zum Automatikbetrieb |
 | – | [ESP32-Firmware](firmware/greifer_esp32/) | Kamera mit Teach-in, Revolver, Schlitten, Signalsäule, Web-HMI, Modbus TCP |
 
@@ -51,5 +51,5 @@ Pneumatisches Portal mit **automatischem Greiferwechsel**. Die Kamera erkennt da
 
 - [ ] **Führungszylinder (2 Stück):** Typenschilder fehlen noch. Einer kommt sicher an die **Z-Achse**, der zweite je nach Hub/Durchmesser an X1/X2 oder an den Teileschlitten. Danach wird entschieden, ob die MGN12-Schiene nötig ist.
 - [ ] Hub der vorhandenen Zylinder für X1 (≥ 80 mm) und X2 (≥ 160 mm) bestätigen
-- [ ] Kompressor und 24-V-DC-Netzteil vorhanden?
+- [x] Kompressor und 24-V-DC-Netzteil vorhanden
 - [ ] Reedschalter-Typ (2-Draht oder 3-Draht PNP) prüfen

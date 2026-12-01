@@ -65,6 +65,7 @@ Die Kamera belegt GPIO 4–13, 15–18. Die PSRAM-Pins 35–37 und USB 19/20 sin
 | Revolver Referenz (Reed/Taster gegen GND) | 1 | Taster oder Reedschalter, interner Pull-up |
 | Servo Teileschlitten (Signal) | 47 | SG90 |
 | Signalsäule WS2812 (DIN) | 21 | 8er-RGB-LED-Modul |
+| Kamera-Ringlicht WS2812 | an DOUT des 8er-Moduls | WS2812-Ring 12 LEDs (E02), in Reihe hinter der Signalsäule |
 | LCD1602 I²C SDA | 41 | LCD1602 mit I²C-Adapter |
 | LCD1602 I²C SCL | 42 | |
 | Buzzer (aktiv) | 2 | über Transistor S8050 aus dem Kit |

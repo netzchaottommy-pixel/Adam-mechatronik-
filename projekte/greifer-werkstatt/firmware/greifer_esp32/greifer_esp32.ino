@@ -312,7 +312,8 @@ void towerTask() {
   bool err = S_ERR || !mbOk || bEspErr;
   bool change = S_REV_OLD || S_REV_NEW || (activeStep() >= 3 && activeStep() <= 10);
   bool g = S_AUTO && !err && !change, y = (!S_AUTO && !err) || (change && blink), r = err && blink;
-  for (int i = 0; i < NUM_LEDS; i++) {
+  for (int i = TOWER_LEDS; i < NUM_LEDS; i++) leds.setPixelColor(i, leds.Color(RING_BRIGHT, RING_BRIGHT, RING_BRIGHT));
+  for (int i = 0; i < TOWER_LEDS; i++) {
     uint32_t c = 0;
     if (i < 3 && g) c = leds.Color(0, 160, 40);
     else if (i >= 3 && i < 6 && y) c = leds.Color(200, 140, 0);
@@ -384,7 +385,9 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_REV_HOME, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
-  leds.begin(); leds.setBrightness(80); leds.show();
+  leds.begin(); leds.setBrightness(80);
+  for (int i = TOWER_LEDS; i < NUM_LEDS; i++) leds.setPixelColor(i, leds.Color(RING_BRIGHT, RING_BRIGHT, RING_BRIGHT));
+  leds.show();   // Ringlicht sofort an, damit das Hintergrundbild beleuchtet ist
   Wire.begin(PIN_SDA, PIN_SCL);
   lcd.init(); lcd.backlight(); lcd.print("ADAM Greifer"); lcd.setCursor(0, 1); lcd.print("Start ...");
   trayServo.attach(PIN_SERVO); trayServo.write(SERVO_LOAD);
