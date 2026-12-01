@@ -39,9 +39,10 @@ LOCH_D, SCHLITZ_B = 15.0, 10.4        # Schlüsselloch: großes Loch / Schlitz
 HUB = 6.5                             # Entriegelungsweg
 # Gehäuse
 G_X, G_Y0, G_Y1, G_H = 46.0, -32.5, 40.0, 24.0
-FEDER = (5.0, 15.0)                   # Druckfeder Ø × freie Länge (Bestand); Einbau 13 mm (verriegelt) / 6,5 mm (entriegelt)
+FEDER = (6.16, 17.0)                  # OBI 6,16 x 40,9 x 0,56 auf 17 mm gekürzt; Einbau 13 mm (verriegelt) / 6,5 mm (entriegelt), ca. 2-8 N
+FEDER_TASCHE = 7.0                    # Federtasche Ø (Feder 6,16 + Spiel)
 BOHR_GRUND = 12.2                     # Grund der Zapfenbohrung
-# O-Ringe (an Bestand anpassen)
+# O-Ringe: OBI-Set 393 214 (enthält 6x1,5 und 7x1,5)
 OR_STIRN = (6.0, 1.5)                 # Stirndichtung Luftübergabe: Innen-Ø × Schnur
 OR_KOLBEN = (7.0, 1.5)                # Kolbendichtung
 # Kolben
@@ -130,7 +131,7 @@ def gehaeuse():
         g = g.cut(zyl_x(EINS_M3[0], EINS_M3[1], x=G_X / 2 - EINS_M3[1] + 0.001, y=y, z=16.0))   # Seitenleiste
     zm = RIEGEL_Z0 + RIEGEL_T / 2
     # Federtasche -Y
-    g = g.cut(zyl_y(6.6, -G_Y0 - 16.8 + 1, y=G_Y0 - 0.5, z=zm))
+    g = g.cut(zyl_y(FEDER_TASCHE, -G_Y0 - 16.8 + 1, y=G_Y0 - 0.5, z=zm))
     # Kolbenbohrung +Y und Stangendurchführung
     g = g.cut(zyl_y(STANGE_D + 0.6, KOLB_Y0 - 12.0 + 0.2, y=12.0, z=zm))   # Stangenführung, auch im Schieberkanal (Stange ist höher als der Kanal)
     g = g.cut(zyl_y(KOLB_D + 2 * SP, G_Y1 - KOLB_Y0 + 0.5, y=KOLB_Y0, z=zm))
@@ -176,7 +177,7 @@ def druckstueck():
     """Zylinder läuft in der Federtasche, flache Zunge reicht durch den Schieberkanal bis zum Schieber."""
     zm = RIEGEL_Z0 + RIEGEL_T / 2
     zunge = kasten(-2, 2, -17.3, -9.5, RIEGEL_Z0 + 0.3, RIEGEL_Z0 + RIEGEL_T - 0.3)   # passt in Kanal und Federtasche Ø 6,6
-    zylinder = zyl_y(6.2, 2.0, y=-19.3, z=zm)
+    zylinder = zyl_y(FEDER_TASCHE - 0.6, 2.0, y=-19.3, z=zm)
     nase = zyl_y(3.8, 2.0, y=-21.3, z=zm)          # Feder sitzt auf der Nase
     return zunge.union(zylinder).union(nase)
 

@@ -29,7 +29,7 @@ Neu erzeugen: `pip install cadquery` und `python3 cad/kupplung.py`. Am Ende läu
 | P07 | Taststift | **TPU** | stehend | – |
 | P08 | Seitenleiste | PLA, Profil F | auf der Kopfplatte | 2× M3 × 10 |
 
-Dazu: Druckfeder **Ø 5 × 15 mm** (Einbaulänge 13 mm verriegelt, 6,5 mm entriegelt), O-Ring **6 × 1,5** (Stirndichtung), **ein Kit-Taster 6 × 6**.
+Dazu: Druckfeder **OBI 6,16 × 40,9 × 0,56 mm (Art. 6116561), auf 17 mm gekürzt** (Einbaulänge 13 mm verriegelt, 6,5 mm entriegelt, ca. 2–8 N), O-Ringe aus dem **OBI-Set 393 214** (6 × 1,5 und 7 × 1,5), **ein Kit-Taster 6 × 6**.
 
 Die O-Ring-Maße stehen oben in `kupplung.py` (`OR_STIRN`, `OR_KOLBEN`). Passen deine O-Ringe nicht, dort ändern und neu erzeugen.
 
@@ -79,7 +79,7 @@ Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolve
 | Schraube M3 × 10 | 6 | Deckel und Seitenleiste |
 | O-Ring 6 × 1,5 | 1 | Stirndichtung (Luftübergabe) |
 | O-Ring 7 × 1,5 | 1 | Entriegelungskolben |
-| Druckfeder ca. Ø 5 × 15 mm | 1 | Riegel. Eine Kugelschreiberfeder geht auch |
+| Druckfeder OBI 6,16 × 40,9 × 0,56 (Art. 6116561), auf 17 mm kürzen | 1 | Riegel |
 | Steckverbinder M5 → 4 mm | 3 | Druckluft V4, V5, Prüfanschluss |
 | Schlauch 4 mm + Druckluft (3–5 bar) | | Zum Testen von Hand Schlauch einfach aufstecken bzw. abziehen |
 | Vaseline / Fett | etwas | Kolben-O-Ring |
