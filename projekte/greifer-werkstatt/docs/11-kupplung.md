@@ -112,3 +112,12 @@ Bei Z unten steht das Kupplungsgehäuse auf Höhe der Nachbarflansche im Revolve
 Falls der Pumpenkopf am gedruckten Schaft nicht dicht hält: eine Lage Teflonband um den Schaft wickeln.
 
 **Einschmelzmuttern:** Die Bohrungen sind auf das HOLMOL-Set ausgelegt (M3 × 5 × Ø 5 → Bohrung 4,2 mm, M5 × 6 × Ø 7 → Bohrung 6,4 mm). Sitzen sie zu locker oder zu stramm, in `cad/kupplung.py` `EINS_M3` bzw. `EINS_M5` um 0,1–0,2 mm ändern.
+
+## Alles auf einer Platte
+
+`cad/kupplung/testpaket1_platte_PLA.3mf` enthält alle PLA-Teile, schon in Druckausrichtung angeordnet (Bambu P2S, 256 × 256 mm). Das TPU-Teil P07 wird separat gedruckt.
+
+Einstellungen für die ganze Platte (Kompromiss für alle Teile):
+- Schichthöhe **0,16 mm**, **4 Wände**, Füllung **100 %** (alle Teile sind klein, die Druckzeit steigt kaum)
+- Stützen: **Baum, nur auf dem Druckbett**. Das stützt nur den Flansch von P05, Kanäle und Bohrungen bleiben frei
+- Neu erzeugen: `python3 cad/druckplatte_kupplung.py`
