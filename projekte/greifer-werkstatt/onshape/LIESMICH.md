@@ -41,7 +41,8 @@ Die Gruppen darunter (Achsen, Greifer und Revolver, Stationen) enthalten die fes
 
 ## Detailgrad und Genauigkeit
 
-- **Genau nach Datenblatt:** CMPG 16/25, LOGO! 8 / DM16 (71,5 × 90 × 60), DSBC-Lochbild und Stange, Freenove-Kit-Teile (ESP32-S3 CAM, LCD1602, SG90, 28BYJ-48, ULN2003), Hutschiene 35 mm.
+- **Nach Datenblatt (von dir geschickt):** CMPG 16/25.
+- **Nach typischen Herstellermaßen (nicht nachgemessen, bitte mit dem Messschieber prüfen):** LOGO! 8 / DM16 (71,5 × 90 × 60), DSBC-32 nach ISO 15552 (Profil 45, Stange Ø 12, M10 × 1,25), Freenove-Kit-Teile (ESP32-S3 CAM ca. 63,5 × 25,5, LCD1602 80 × 36, SG90, 28BYJ-48, ULN2003), Hutschiene 35 mm.
 - **Näherung (in „⚠ Offen“):** Netzteil, Ventil-Länge und -Höhe. Die VUVG-Breite 14 mm ist fest.
 - **Vereinfacht:** Druckteile ohne fertiges CAD (Wagen, Revolver, Rutschen, Greiferkörper) als Blöcke in den geplanten Maßen. Schläuche als gerade Abschnitte.
 - Die Greiferlinie liegt bei Y = −19 mm (direkt vor dem Wagen X2). Alle Stationen sind darauf ausgerichtet. Die Feature-Info zeigt den Wert an.
