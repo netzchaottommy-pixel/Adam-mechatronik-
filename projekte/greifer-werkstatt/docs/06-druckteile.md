@@ -70,8 +70,13 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 |---|---|---|---|---|---|
 | ☐ | P40 | Gleitwagen X1 mit Schwalbenschwanz (trägt Zylinder X2) ⚠ | 1 | F | Fett |
 | ☐ | P41 | Gleitwagen X2 mit Schwalbenschwanz (trägt Z-Achse) ⚠ | 1 | F | Fett |
-| ☐ | P42 | Halter Zylinder X1 am Holzträger ⚠ | 1 | S | Holzschrauben |
-| ☐ | P43 | Ausgleichskupplung Kolbenstange (Gabel + Stangenkopf) ⚠ | 3 | F | |
+| ☐ | P42 | Fußhalter DSBC-32 X1 am Holzträger (ISO-Lochbild 32,5 × 32,5, M6) | 2 | S | M6-Schrauben, Holzschrauben |
+| ☐ | P53 | Fußhalter DSBC-32 X2 auf Gleitwagen X1 | 2 | S | M6-Schrauben |
+| ☐ | P54 | **Hubverdopplung:** Ritzel Modul 2, 20 Zähne, Breite 20 mm, mit Achse am Stangenkopf (M10 × 1,25) | 1 | F | M10×1,25-Mutter oder Gewinde der Kolbenstange, M5-Schraube als Achse |
+| ☐ | P55 | Hubverdopplung: feste Zahnstange (auf Gleitwagen X1), Modul 2, 120 mm | 1 | F | |
+| ☐ | P56 | Hubverdopplung: bewegte Zahnstange (an Gleitwagen X2), Modul 2, 200 mm | 1 | F | |
+| ☐ | P57 | Führung Ritzelachse | 1 | F | |
+| ☐ | P43 | Ausgleichskupplung Kolbenstange M10 × 1,25 (Gabel + Stangenkopf) | 1 | F | Mutter M10 × 1,25 (Kolbenstange X1) |
 | ☐ | P44 | Festanschlag mit Stellschraube | 4 | S | D18 |
 | ☐ | P45 | Puffer für Anschläge | 8 | T | |
 | ☐ | P46 | Fußplatte Portal-Stütze | 2 | S | Holzschrauben |
@@ -80,7 +85,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 | ☐ | P49 | Energiekette: Endstücke | 2 | S | |
 | ☐ | P50 | Ablagerinne Energiekette | 1 (in 2 Teilen) | S | |
 | ☐ | P51 | Schlauch-/Kabelclips zum Anschrauben | 20 | S | |
-| ☐ | P52 | **Führungsschiene Portal, Schwalbenschwanz**, 2 Segmente à 250 mm, mit Verbindungszapfen | 2 | F | Holzschrauben, Fett |
+| ☐ | P52 | **Führungsschiene Portal, Schwalbenschwanz**, 2 Segmente à 280 mm, mit Verbindungszapfen | 2 | F | Holzschrauben, Fett |
 
 ## 5 · Stationen (Etappe 5–6)
 
@@ -146,7 +151,7 @@ Einschmelzmuttern M3 überall, wo verschraubt wird, M5 für Steckverbinder in dr
 
 | | Teile gesamt | davon TPU |
 |---|---|---|
-| Positionen | 82 | 11 |
+| Positionen | 87 | 11 |
 | Stückzahl (inkl. Ersatz, Energiekette, Clips) | ca. 260 | ca. 40 |
 | Filament | **ca. 1,6 kg PLA + 0,3 kg TPU + 0,1 kg PLA weiß** | |
 

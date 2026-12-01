@@ -16,8 +16,8 @@ Kompressor (mit Kessel, eingebauter Druckregler + Manometer) — Arbeitsdruck 5 
 
 | Ventil | Ausgang | Arbeitsanschluss | Verbraucher | Drosseln |
 |---|---|---|---|---|
-| V1 | Q1 | 2 → Kolbenseite, 4 → Stangenseite | X1 (doppeltwirkend) | 2× Abluftdrosselung |
-| V2 | Q2 | 2 → Kolbenseite, 4 → Stangenseite | X2 (doppeltwirkend) | 2× Abluftdrosselung |
+| V1 | Q1 | 2 → Kolbenseite, 4 → Stangenseite | X1: Festo DSBC-32-80 | 2× Abluftdrosselung + Endlagendämpfung einstellen |
+| V2 | Q2 | 2 → Kolbenseite, 4 → Stangenseite | X2: Festo DSBC-32-80 mit Hubverdopplung 2:1 | 2× Abluftdrosselung + Endlagendämpfung einstellen |
 | V3 | Q3 | 2 → Kolbenseite (senken), 4 → Stangenseite (heben) | Z: **2× CMPG 16/25 übereinander, pneumatisch parallel** (zusammen 50 mm) | 2× Abluftdrosselung (in der gemeinsamen Leitung) |
 | V4 | Q4 | 2 → Entriegelungskolben, 4 → verschließen | Wechsler (Federriegel) | – |
 | V5 | Q5 | 2 → Luftkanal der Kupplung, 4 → verschließen | aktiver Greifer | Zuluftdrossel zum Einstellen |
@@ -89,3 +89,22 @@ Vorhanden sind 2× **Metal Work CMPG, Ø 16 mm, Hub 25 mm**. Ein Zylinder allein
 - Kraft bei 5 bar: ca. 100 N pro Zylinder, mehr als genug für Greifer und Teil.
 
 **Konstruktionsregel für alle Greifer:** Die ersten 30 mm unter dem Flansch sind ein **schlanker Hals (Ø ≤ 14 mm)**. Die Revolvergabeln sind radial nach außen offen. Damit fährt der Greifer beim Ablegen waagerecht in die Gabel, und es stört kein Greiferkörper.
+
+## X-Achse: zwei Festo DSBC-32-80 und eine Hubverdopplung
+
+Vorhanden sind 2× **Festo DSBC-32-80-PPVA-N3** (ISO 15552, Ø 32, Hub 80, einstellbare pneumatische Endlagendämpfung PPVA, Anschlüsse G1/8, Kolbenstange M10 × 1,25, Befestigung 4× M6 im Quadrat 32,5 mm). Einen Zylinder mit 160 mm Hub gibt es nicht. Deshalb bekommt X2 eine **gedruckte Hubverdopplung**:
+
+```
+  bewegte Zahnstange ══════════════════►  an Gleitwagen X2   (fährt 160 mm)
+                         ( Ritzel )  ◄── Achse am Kolbenstangenkopf X2 (fährt 80 mm)
+  feste Zahnstange   ════════════════     auf Gleitwagen X1
+```
+
+Das Ritzel sitzt am Kopf der Kolbenstange und rollt auf der festen Zahnstange ab. Die obere Zahnstange bewegt sich dadurch **doppelt so weit** wie die Kolbenstange. Die Kraft halbiert sich (bei 5 bar ca. 400 N → 200 N), das ist immer noch viel mehr als nötig.
+
+- **Positionen bleiben wie geplant:** X1 = 80 mm, X2 = 2 × 80 = 160 mm → **0 / 80 / 160 / 240 mm**
+- **Endlagen:** X2 fährt auf die **internen Endlagen des Zylinders**. Keine harten Fremdanschläge am Wagen X2, sonst drückt der Zylinder über das Ritzel mit voller Kraft gegen die Zähne. Das Zahnspiel bringt etwa ±0,3 mm, das ist für die Greifer egal.
+- **Zahnrad:** Modul 2, 20 Zähne, 20 mm breit, druckfein (Profil F). Rechnerisch reicht PLA mit Reserve.
+- **Dämpfung:** Die eingebaute Endlagendämpfung (PPVA) mit den Stellschrauben an den Zylinderdeckeln so einstellen, dass der Wagen weich einfährt. Das schützt die Führungszylinder der Z-Achse (siehe Belastung in docs/09).
+- **Reedschalter:** Festo-Nut, die vorhandenen SME/SMT-8-Schalter passen.
+- **Länge:** Damit der Träger nicht zu lang wird, liegen beide DSBC **seitlich neben** der Führung, nicht in Verlängerung. Träger ca. 600 mm.

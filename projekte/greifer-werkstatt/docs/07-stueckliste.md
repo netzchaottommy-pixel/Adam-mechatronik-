@@ -44,14 +44,15 @@ Das Kit hat nur 4 Taster mit Kappen, aber zusätzlich mehrere kleine Taster ohne
 | ☐ | C02 | Magnetventile Festo VUVG 5/2 monostabil | | 6 | Bestand ✔ |
 | ☐ | C03 | Anschlussplatten VAVE-L1-1K8-LR | | 6 | Bestand ✔ |
 | ☐ | C04 | Ventilinsel / Grundplatte | | 1 | Bestand ✔ |
-| ☐ | C05 | Zylinder X1 | doppeltwirkend, **Hub ≥ 80 mm**, Magnetkolben | 1 | Bestand |
-| ☐ | C06 | Zylinder X2 | doppeltwirkend, **Hub ≥ 160 mm**, Magnetkolben | 1 | Bestand ⚠ |
+| ☐ | C05 | Zylinder X1 | **Festo DSBC-32-80-PPVA-N3** (Ø 32, Hub 80, einstellbare Endlagendämpfung, G1/8) | 1 | Bestand ✔ |
+| ☐ | C06 | Zylinder X2 | **Festo DSBC-32-80-PPVA-N3**, mit gedruckter **Hubverdopplung** (Zahnstangen 2:1) → 160 mm | 1 | Bestand ✔ |
 | ☐ | C07 | Führungszylinder Metal Work CMPG Ø 16, Hub 25 (W143016C025), **beide übereinander als Z-Achse** | + 2 T-Stücke für 4-mm-Schlauch | 2 | Bestand ✔ |
-| ☐ | C08 | Zylinder Schwenkeinheit | doppeltwirkend, **Hub ≥ 16 mm**, Magnetkolben | 1 | Bestand |
+| ☐ | C08 | Zylinder Schwenkeinheit | einer der kleinen mit **Hub 25 mm**, doppeltwirkend, Magnetkolben | 1 | Bestand ✔ |
 | ☐ | C09 | Mini-Zylinder für Greifer T2 und T4 | einfachwirkend mit Feder, Ø 6–10 mm, Hub ca. 10 mm (doppeltwirkend geht auch, dann mit Feder aus dem Bestand) | 2 | Bestand |
 | ☐ | C10 | Drosselrückschlagventile | so viele wie vorhanden (ideal 8). Rest: gedruckte Drosselschrauben (P93) | bis 8 | Bestand / Druck |
 | ☐ | C11 | PU-Schlauch 4 mm | Arbeitsleitungen | ca. 20 m | Bestand |
 | ☐ | C12 | PU-Schlauch 6 oder 8 mm | Versorgung Kompressor → Insel | 3 m + | Bestand |
+| ☐ | C13a | Steckverbinder G1/8 → 4 mm für die DSBC | | 4 | Bestand |
 | ☐ | C13 | Steckverbinder | für Ventile (B14: M5, B18: M7, bitte prüfen) und Zylinder. In Druckteilen geht es auch ohne: Schlauch einpressen + Klemmhülse (P94) | ca. 24 | Bestand / Druck |
 | ☐ | C14 | Schalldämpfer | aus dem Bestand oder gedruckt (P95) | 2 | Bestand / Druck |
 | ☐ | C15 | Blindstopfen für Anschluss 4 an V4 und V5 | aus dem Bestand, oder M5-Schraube mit TPU-Dichtscheibe (P98) | 2 | Bestand / Druck |
@@ -64,7 +65,7 @@ Das Kit hat nur 4 Taster mit Kappen, aber zusätzlich mehrere kleine Taster ohne
 |---|---|---|---|---|---|
 | ☐ | D01 | Grundplatte | Restholz, Regalboden oder alte Tischplatte, mind. **700 × 600 mm**, 15–20 mm stark | 1 | Restholz |
 | ☐ | D02 | Portal-Stützen | Kantholz/Dachlatte ca. 40 × 40 oder 24 × 48 mm, **2 × 350 mm** | 2 | Restholz |
-| ☐ | D03 | Portal-Träger | gleiches Holz, **1 × 500 mm**, möglichst gerade | 1 | Restholz |
+| ☐ | D03 | Portal-Träger | gleiches Holz, **1 × 600 mm**, möglichst gerade | 1 | Restholz |
 | ☐ | D04 | Schrägstreben | Holzleiste, **2 × 200 mm** | 2 | Restholz |
 | ☐ | D05 | Portal-Führung | **gedruckte Schwalbenschwanz-Gleitführung** (P52) auf dem Holzträger, mit Fett/Vaseline | 1 | Druck |
 | ☐ | D06 | Schlitten-Führung | **gedruckte Schwalbenschwanz-Führung** (P68) | 1 | Druck |
